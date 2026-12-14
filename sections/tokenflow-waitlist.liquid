@@ -49,10 +49,10 @@
             data-api-url="{{ earlyaccess_api_url | escape }}"
             data-product-name="{{ earlyaccess_product_name | escape }}"
             data-mailto="{{ contact_email | escape }}"
-            data-msg-submitting="{{ 'tokenflow.waitlist.submitting' | t | escape }}"
-            data-msg-success="{{ 'tokenflow.waitlist.subscribed_success' | t | escape }}"
-            data-msg-error="{{ 'tokenflow.waitlist.submit_error' | t: email: contact_email | escape }}"
-            data-btn-submitting="{{ 'tokenflow.waitlist.submitting_button' | t | escape }}"
+            data-msg-submitting="{{ 'tokenflow.waitlist.submitting' | t }}"
+            data-msg-success="{{ 'tokenflow.waitlist.subscribed_success' | t }}"
+            data-msg-error="{{ 'tokenflow.waitlist.submit_error' | t: email: contact_email }}"
+            data-btn-submitting="{{ 'tokenflow.waitlist.submitting_button' | t }}"
             novalidate
           >
             <input
