@@ -443,6 +443,9 @@
     "waitlist": {
       "email_aria": "Email address",
       "subscribed_success": "You're on the TokenFlow waitlist.",
+      "submitting": "Submitting...",
+      "submitting_button": "Joining...",
+      "submit_error": "Unable to submit right now. Please try again or email {{ email }}.",
       "reader_hint": "Email us to join the launch waitlist.",
       "name_placeholder": "Your name",
       "work_email_placeholder": "Work email",

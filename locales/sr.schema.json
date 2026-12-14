@@ -1281,8 +1281,11 @@
     "waitlist": {
       "name": "TokenFlow waitlist",
       "form_mode": "Submission mode",
+      "mode_earlyaccess_api": "Early access API",
       "mode_mailto": "Mailto email draft",
       "mode_shopify": "Shopify customer waitlist",
+      "earlyaccess_api_url": "Early access API endpoint",
+      "earlyaccess_product_name": "Early access product name",
       "email_placeholder": "Email placeholder",
       "submit_label": "Submit button label",
       "form_hint": "Form helper text",

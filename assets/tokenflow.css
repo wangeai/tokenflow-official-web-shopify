@@ -3586,6 +3586,12 @@ p {
   transform: translateY(-0.5px);
 }
 
+.closing-form button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .form-msg {
   margin-top: 14px;
   min-height: 22px;
@@ -3599,6 +3605,10 @@ p {
 
 .form-msg.error {
   color: #B83A2D;
+}
+
+.form-msg.success {
+  color: #367A38;
 }
 
 .ces-row {

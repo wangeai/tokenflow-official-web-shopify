@@ -1,13 +1,15 @@
 {% comment %}
   Section contract: TokenFlow Closing Waitlist Liquid Glass Card & CES Modal.
-  Supports mailto draft flow (matching reference) or native Shopify customer
-  newsletter signup, plus CES 2027 demo booking modal.
+  Supports Early Access API submission, mailto draft flow, or native Shopify
+  customer newsletter signup, plus CES 2027 demo booking modal.
   @example
   Render inside templates/index.json after tokenflow-faq.
 {% endcomment %}
 
 {%- assign contact_email = section.settings.contact_email | default: 'hello@tokenflow.ai' -%}
 {%- assign press_email = section.settings.press_email | default: 'press@tokenflow.ai' -%}
+{%- assign earlyaccess_api_url = section.settings.earlyaccess_api_url | default: 'https://amis-wifi-backend-947027167514.us-central1.run.app/api/v1/earlyaccess' -%}
+{%- assign earlyaccess_product_name = section.settings.earlyaccess_product_name | default: 'tokenflow' -%}
 
 <section class="section-waitlist">
   <div class="container">
@@ -43,12 +45,20 @@
           <form
             id="waitlistForm"
             class="closing-form"
+            data-mode="{{ section.settings.form_mode | escape }}"
+            data-api-url="{{ earlyaccess_api_url | escape }}"
+            data-product-name="{{ earlyaccess_product_name | escape }}"
             data-mailto="{{ contact_email | escape }}"
+            data-msg-submitting="{{ 'tokenflow.waitlist.submitting' | t | escape }}"
+            data-msg-success="{{ 'tokenflow.waitlist.subscribed_success' | t | escape }}"
+            data-msg-error="{{ 'tokenflow.waitlist.submit_error' | t: email: contact_email | escape }}"
+            data-btn-submitting="{{ 'tokenflow.waitlist.submitting_button' | t | escape }}"
             novalidate
           >
             <input
               id="waitlistEmail"
               type="email"
+              name="user_email"
               autocomplete="email"
               placeholder="{{ section.settings.email_placeholder | escape }}"
               aria-label="{{ 'tokenflow.waitlist.email_aria' | t }}"
@@ -117,6 +127,10 @@
       "label": "t:tokenflow.waitlist.form_mode",
       "options": [
         {
+          "value": "earlyaccess_api",
+          "label": "t:tokenflow.waitlist.mode_earlyaccess_api"
+        },
+        {
           "value": "mailto",
           "label": "t:tokenflow.waitlist.mode_mailto"
         },
@@ -125,7 +139,21 @@
           "label": "t:tokenflow.waitlist.mode_shopify"
         }
       ],
-      "default": "mailto"
+      "default": "earlyaccess_api"
+    },
+    {
+      "type": "text",
+      "id": "earlyaccess_api_url",
+      "label": "t:tokenflow.waitlist.earlyaccess_api_url",
+      "default": "https://amis-wifi-backend-947027167514.us-central1.run.app/api/v1/earlyaccess",
+      "visible_if": "{{ section.settings.form_mode == 'earlyaccess_api' }}"
+    },
+    {
+      "type": "text",
+      "id": "earlyaccess_product_name",
+      "label": "t:tokenflow.waitlist.earlyaccess_product_name",
+      "default": "tokenflow",
+      "visible_if": "{{ section.settings.form_mode == 'earlyaccess_api' }}"
     },
     {
       "type": "text",
@@ -137,13 +165,13 @@
       "type": "text",
       "id": "submit_label",
       "label": "t:tokenflow.waitlist.submit_label",
-      "default": "Draft email"
+      "default": "Join waitlist"
     },
     {
       "type": "text",
       "id": "form_hint",
       "label": "t:tokenflow.waitlist.form_hint",
-      "default": "Send the draft to hello@tokenflow.ai to request a spot."
+      "default": "Enter your email to request early access."
     },
     {
       "type": "text",

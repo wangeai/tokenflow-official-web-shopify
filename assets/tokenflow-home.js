@@ -368,25 +368,179 @@
       );
     }
 
-    /* Mailto draft forms (waitlist & CES) */
-    for (const id of ['waitlistForm', 'cesForm']) {
-      const form = $('#' + id);
-      if (!form) continue;
-      form.addEventListener(
+    /* Waitlist (Early Access API or mailto draft) & CES booking form */
+    const waitlistForm = $('#waitlistForm');
+    if (waitlistForm) {
+      const waitlistEmailInput = waitlistForm.querySelector('[type="email"]');
+      const waitlistSubmitBtn = waitlistForm.querySelector('[type="submit"]');
+      const waitlistMsg = $('#waitlistMsg');
+      let waitlistSubmitting = false;
+      /** @type {AbortController | null} */
+      let waitlistRequestController = null;
+
+      signal.addEventListener(
+        'abort',
+        () => {
+          if (waitlistRequestController) {
+            waitlistRequestController.abort();
+            waitlistRequestController = null;
+          }
+        },
+        { once: true }
+      );
+
+      if (waitlistEmailInput && waitlistMsg) {
+        waitlistEmailInput.addEventListener(
+          'input',
+          () => {
+            waitlistMsg.classList.remove('error');
+          },
+          { signal }
+        );
+      }
+
+      waitlistForm.addEventListener(
+        'submit',
+        async (e) => {
+          e.preventDefault();
+          if (waitlistEmailInput) {
+            waitlistEmailInput.value = waitlistEmailInput.value.trim();
+          }
+          if (!waitlistForm.reportValidity()) return;
+
+          const email = waitlistEmailInput ? waitlistEmailInput.value : '';
+          const targetEmail = waitlistForm.dataset.mailto || 'hello@tokenflow.ai';
+          const mode = waitlistForm.dataset.mode || 'earlyaccess_api';
+
+          if (mode === 'mailto') {
+            if (waitlistMsg) {
+              waitlistMsg.classList.remove('error', 'success');
+              waitlistMsg.textContent =
+                'Send the draft in your mail app or email ' + targetEmail + ' directly.';
+            }
+            window.location.href =
+              'mailto:' +
+              encodeURIComponent(targetEmail) +
+              '?subject=' +
+              encodeURIComponent('TokenFlow waitlist request') +
+              '&body=' +
+              encodeURIComponent('Please add me to the TokenFlow launch waitlist.\nEmail: ' + email);
+            return;
+          }
+
+          if (waitlistSubmitting) return;
+
+          const apiUrl =
+            waitlistForm.dataset.apiUrl ||
+            'https://amis-wifi-backend-947027167514.us-central1.run.app/api/v1/earlyaccess';
+          const productName = waitlistForm.dataset.productName || 'tokenflow';
+          const originalBtnLabel = waitlistSubmitBtn ? waitlistSubmitBtn.textContent : '';
+
+          if (waitlistRequestController) {
+            waitlistRequestController.abort();
+          }
+          const requestController = new AbortController();
+          waitlistRequestController = requestController;
+          waitlistSubmitting = true;
+
+          if (waitlistSubmitBtn) {
+            waitlistSubmitBtn.disabled = true;
+            waitlistSubmitBtn.setAttribute('aria-busy', 'true');
+            if (waitlistForm.dataset.btnSubmitting) {
+              waitlistSubmitBtn.textContent = waitlistForm.dataset.btnSubmitting;
+            }
+          }
+          if (waitlistMsg) {
+            waitlistMsg.classList.remove('error', 'success');
+            waitlistMsg.textContent = waitlistForm.dataset.msgSubmitting || 'Submitting...';
+          }
+
+          try {
+            const response = await fetch(apiUrl, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                user_email: email,
+                product_name: productName,
+              }),
+              signal: requestController.signal,
+            });
+
+            let payload = null;
+            try {
+              payload = await response.json();
+            } catch {
+              payload = null;
+            }
+
+            if (requestController.signal.aborted) return;
+
+            if (response.ok) {
+              if (waitlistMsg) {
+                waitlistMsg.classList.remove('error');
+                waitlistMsg.classList.add('success');
+                waitlistMsg.textContent =
+                  waitlistForm.dataset.msgSuccess || "You're on the TokenFlow waitlist.";
+              }
+              waitlistForm.reset();
+            } else {
+              const serverMessage =
+                payload && typeof payload === 'object'
+                  ? [payload.message, payload.detail, payload.error].find(
+                      (val) => typeof val === 'string' && val.trim().length > 0
+                    )
+                  : '';
+              if (waitlistMsg) {
+                waitlistMsg.classList.remove('success');
+                waitlistMsg.classList.add('error');
+                waitlistMsg.textContent =
+                  serverMessage ||
+                  waitlistForm.dataset.msgError ||
+                  'Unable to submit right now. Please try again or email ' + targetEmail + '.';
+              }
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+            if (waitlistMsg) {
+              waitlistMsg.classList.remove('success');
+              waitlistMsg.classList.add('error');
+              waitlistMsg.textContent =
+                waitlistForm.dataset.msgError ||
+                'Unable to submit right now. Please try again or email ' + targetEmail + '.';
+            }
+          } finally {
+            if (waitlistRequestController === requestController) {
+              waitlistRequestController = null;
+              waitlistSubmitting = false;
+              if (waitlistSubmitBtn) {
+                waitlistSubmitBtn.disabled = false;
+                waitlistSubmitBtn.removeAttribute('aria-busy');
+                waitlistSubmitBtn.textContent = originalBtnLabel;
+              }
+            }
+          }
+        },
+        { signal }
+      );
+    }
+
+    const cesForm = $('#cesForm');
+    if (cesForm) {
+      cesForm.addEventListener(
         'submit',
         (e) => {
           e.preventDefault();
-          if (!form.reportValidity()) return;
-          const emailInput = form.querySelector('[type="email"]');
-          const email = emailInput ? emailInput.value : '';
-          const targetEmail = form.dataset.mailto || 'hello@tokenflow.ai';
-          const booking = id === 'cesForm';
-          const subject = booking ? 'TokenFlow CES 2027 demo request' : 'TokenFlow waitlist request';
-          const nameInput = form.querySelector('[type="text"]');
-          const body = booking
-            ? 'Please arrange a product demo during CES 2027.\nName: ' + (nameInput ? nameInput.value : '')
-            : 'Please add me to the TokenFlow launch waitlist.';
-          const msg = $(booking ? '#cesFormMsg' : '#waitlistMsg');
+          if (!cesForm.reportValidity()) return;
+          const emailInput = cesForm.querySelector('[type="email"]');
+          const email = emailInput ? emailInput.value.trim() : '';
+          const targetEmail = cesForm.dataset.mailto || 'hello@tokenflow.ai';
+          const nameInput = cesForm.querySelector('[type="text"]');
+          const body =
+            'Please arrange a product demo during CES 2027.\nName: ' +
+            (nameInput ? nameInput.value.trim() : '');
+          const msg = $('#cesFormMsg');
           if (msg) {
             msg.textContent =
               'Send the draft in your mail app or email ' + targetEmail + ' directly.';
@@ -395,7 +549,7 @@
             'mailto:' +
             encodeURIComponent(targetEmail) +
             '?subject=' +
-            encodeURIComponent(subject) +
+            encodeURIComponent('TokenFlow CES 2027 demo request') +
             '&body=' +
             encodeURIComponent(body + '\nEmail: ' + email);
         },
