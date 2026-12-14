@@ -1,0 +1,126 @@
+{% doc %}
+  Renders a responsive image with multi-resolution srcset and sizes.
+  When a merchant picks a Shopify image via `image_picker`, uses Shopify's CDN
+  responsive `image_url` widths. Otherwise, renders a `<picture>` with bundled
+  multi-resolution WebP assets and fallback image from `assets/`.
+
+  @param {object} [image] - Optional Shopify image object from a section setting.
+  @param {string} asset_base - Bundled asset prefix without width/extension (e.g. 'tf-hero-duo').
+  @param {string} widths - Comma-separated list of generated widths (e.g. '480,960,1440,2200').
+  @param {string} [fallback_ext] - Fallback extension ('jpg' or 'webp', defaults to 'webp').
+  @param {string} [fallback_width] - Width used for fallback `src` (defaults to largest width).
+  @param {string} sizes - HTML `sizes` attribute matching the rendered image layout.
+  @param {number} width - Intrinsic pixel width of the image.
+  @param {number} height - Intrinsic pixel height of the image.
+  @param {string} [alt] - Accessible alternative text.
+  @param {string} [class] - CSS classes applied to the `<img>` element.
+  @param {string} [id] - Optional HTML `id` attribute applied to the `<img>` element.
+  @param {string} [loading] - Loading strategy ('lazy' or 'eager', defaults to 'lazy').
+  @param {string} [fetchpriority] - Optional fetch priority ('high', 'low', 'auto').
+  @param {boolean} [draggable] - Set false to output `draggable="false"`.
+
+  @example
+  {% render 'tokenflow-responsive-image',
+    image: section.settings.hero_image,
+    asset_base: 'tf-hero-duo',
+    widths: '480,960,1440,2200',
+    fallback_ext: 'jpg',
+    fallback_width: '1440',
+    sizes: '(max-width: 740px) 100vw, 100vw',
+    width: 2200,
+    height: 1238,
+    alt: 'TokenFlow floating duo',
+    class: 'hero-bg',
+    id: 'heroBg',
+    loading: 'eager',
+    fetchpriority: 'high',
+    draggable: false
+  %}
+{% enddoc %}
+
+{%- liquid
+  assign img_loading = loading | default: 'lazy'
+  assign img_alt = alt | default: ''
+  assign ext = fallback_ext | default: 'webp'
+  assign width_list = widths | split: ','
+  assign default_fallback_width = width_list | last | strip
+  assign fb_width = fallback_width | default: default_fallback_width
+-%}
+
+{%- if image != blank -%}
+  {%- liquid
+    assign max_w = default_fallback_width | plus: 0
+    if max_w == 0
+      assign max_w = image.width | default: 1440
+    endif
+    assign resolved_alt = img_alt
+    if resolved_alt == blank
+      assign resolved_alt = image.alt | default: ''
+    endif
+  -%}
+  {%- capture cdn_srcset -%}
+    {%- assign emitted = false -%}
+    {%- for w_raw in width_list -%}
+      {%- assign w = w_raw | strip | plus: 0 -%}
+      {%- if w > 0 and w <= image.width -%}
+        {%- if emitted -%}, {% endif -%}
+        {{- image | image_url: width: w }} {{ w }}w
+        {%- assign emitted = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if image.width > max_w -%}
+      {%- if emitted -%}, {% endif -%}
+      {{- image | image_url: width: image.width }} {{ image.width }}w
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- assign cdn_srcset_clean = cdn_srcset | strip -%}
+  {%- if cdn_srcset_clean == blank -%}
+    {%- assign cdn_srcset_clean = image | image_url: width: image.width | append: ' ' | append: image.width | append: 'w' -%}
+  {%- endif -%}
+  <img
+    {% if id != blank %}id="{{ id | escape }}"{% endif %}
+    {% if class != blank %}class="{{ class | escape }}"{% endif %}
+    src="{{ image | image_url: width: max_w }}"
+    srcset="{{ cdn_srcset_clean }}"
+    sizes="{{ sizes | escape }}"
+    width="{{ image.width | default: width }}"
+    height="{{ image.height | default: height }}"
+    alt="{{ resolved_alt | escape }}"
+    loading="{{ img_loading }}"
+    decoding="async"
+    {% if fetchpriority != blank %}fetchpriority="{{ fetchpriority }}"{% endif %}
+    {% if draggable == false %}draggable="false"{% endif %}
+  >
+{%- else -%}
+  {%- capture webp_srcset -%}
+    {%- for w_raw in width_list -%}
+      {%- assign w = w_raw | strip -%}
+      {%- assign file_name = asset_base | append: '-' | append: w | append: 'w.webp' -%}
+      {{- file_name | asset_url }} {{ w }}w{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign fb_file = asset_base | append: '-' | append: fb_width | append: 'w.' | append: ext -%}
+  <picture class="tf-picture">
+    <source
+      type="image/webp"
+      srcset="{{ webp_srcset | strip }}"
+      sizes="{{ sizes | escape }}"
+    >
+    <img
+      {% if id != blank %}id="{{ id | escape }}"{% endif %}
+      {% if class != blank %}class="{{ class | escape }}"{% endif %}
+      src="{{ fb_file | asset_url }}"
+      {% if ext == 'webp' %}
+        srcset="{{ webp_srcset | strip }}"
+        sizes="{{ sizes | escape }}"
+      {% endif %}
+      width="{{ width }}"
+      height="{{ height }}"
+      alt="{{ img_alt | escape }}"
+      loading="{{ img_loading }}"
+      decoding="async"
+      {% if fetchpriority != blank %}fetchpriority="{{ fetchpriority }}"{% endif %}
+      {% if draggable == false %}draggable="false"{% endif %}
+    >
+  </picture>
+{%- endif -%}

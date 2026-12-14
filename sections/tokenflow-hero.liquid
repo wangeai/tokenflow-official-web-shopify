@@ -1,0 +1,219 @@
+{% comment %}
+  Section contract: TokenFlow Screen 1 Hero Runway + Pure-White Studio Hero.
+  Scroll-scrubbed transition from dark reveal video to the floating dual-pebble
+  studio sculpture, using multi-resolution responsive images across screen sizes.
+  @example
+  Place immediately after tokenflow-nav in templates/index.json.
+{% endcomment %}
+
+{%- liquid
+  assign reveal_video_desktop = 'tf-reveal.mp4' | asset_url
+  if section.settings.desktop_video != blank
+    assign first_desktop_source = section.settings.desktop_video.sources | where: 'format', 'mp4' | first
+    if first_desktop_source != blank
+      assign reveal_video_desktop = first_desktop_source.url
+    endif
+  endif
+
+  assign reveal_video_mobile = 'tf-reveal-small.mp4' | asset_url
+  if section.settings.mobile_video != blank
+    assign first_mobile_source = section.settings.mobile_video.sources | where: 'format', 'mp4' | first
+    if first_mobile_source != blank
+      assign reveal_video_mobile = first_mobile_source.url
+    endif
+  endif
+
+  if section.settings.poster_image != blank
+    assign poster_sm = section.settings.poster_image | image_url: width: 480
+    assign poster_md = section.settings.poster_image | image_url: width: 960
+    assign poster_lg = section.settings.poster_image | image_url: width: 1440
+    assign poster_xl = section.settings.poster_image | image_url: width: 2880
+  else
+    assign poster_sm = 'tf-reveal-480w.webp' | asset_url
+    assign poster_md = 'tf-reveal-960w.webp' | asset_url
+    assign poster_lg = 'tf-reveal-1440w.webp' | asset_url
+    assign poster_xl = 'tf-reveal-2880w.webp' | asset_url
+  endif
+-%}
+
+<div class="hero-runway" id="hero">
+  <header class="hero">
+    <div class="film-layer">
+      {% render 'tokenflow-responsive-image',
+        image: section.settings.poster_image,
+        asset_base: 'tf-reveal',
+        widths: '480,960,1440,1920,2880',
+        fallback_ext: 'jpg',
+        fallback_width: '1440',
+        sizes: '100vw',
+        width: 2880,
+        height: 1280,
+        alt: '',
+        class: 'film-cover',
+        loading: 'eager',
+        fetchpriority: 'high'
+      %}
+
+      <video
+        id="reveal"
+        muted
+        playsinline
+        preload="none"
+        poster="{{ poster_md }}"
+        data-poster-sm="{{ poster_sm }}"
+        data-poster-md="{{ poster_md }}"
+        data-poster-lg="{{ poster_lg }}"
+        data-poster-xl="{{ poster_xl }}"
+        aria-label="{{ section.settings.film_title | escape }}"
+        webkit-playsinline
+      ></video>
+
+      <div class="film-intro">
+        <strong>{{ section.settings.film_title | escape }}</strong>
+        <p>{{ section.settings.film_subtitle | escape }}</p>
+      </div>
+
+      <button
+        type="button"
+        class="film-next"
+        aria-label="{{ 'tokenflow.hero.scroll_overview' | t }}"
+      >
+        {% render 'tokenflow-icon', name: 'arrow-down' %}
+      </button>
+
+      <button
+        type="button"
+        class="transport"
+        id="replay"
+        data-play="{{ 'tokenflow.controls.replay' | t }}"
+        data-pause="{{ 'tokenflow.controls.pause' | t }}"
+        data-resume="{{ 'tokenflow.controls.resume' | t }}"
+        aria-label="{{ 'tokenflow.controls.replay' | t }}"
+      >
+        {% render 'tokenflow-icon', name: 'rotate-ccw' %}
+        {% render 'tokenflow-icon', name: 'pause' %}
+        {% render 'tokenflow-icon', name: 'play' %}
+      </button>
+    </div>
+
+    {% render 'tokenflow-responsive-image',
+      image: section.settings.hero_image,
+      asset_base: 'tf-hero-duo',
+      widths: '480,960,1440,2200',
+      fallback_ext: 'jpg',
+      fallback_width: '1440',
+      sizes: '(max-width: 740px) 150vw, 100vw',
+      width: 2200,
+      height: 1238,
+      alt: section.settings.hero_image_alt,
+      class: 'hero-bg',
+      id: 'heroBg',
+      loading: 'eager',
+      fetchpriority: 'high',
+      draggable: false
+    %}
+
+    <div class="container">
+      <div class="hero-head">
+        <h1 class="hero-title">
+          {{ section.settings.headline_before | escape }}
+          <span class="brand-ink">{{ section.settings.headline_accent | escape }}</span>
+          {{ section.settings.headline_after | escape }}
+        </h1>
+        <div class="hero-actions" id="heroActions">
+          <div class="hero-cta-wrap">
+            <span class="hero-btn-halo" aria-hidden="true"></span>
+            <a href="{{ section.settings.cta_link | default: '#waitlist' }}" class="btn-liquid">
+              <span>{{ section.settings.cta_label | escape }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<template id="media-reveal"><source src="{{ reveal_video_desktop }}"></template>
+<template id="media-reveal-small"><source src="{{ reveal_video_mobile }}"></template>
+
+{% schema %}
+{
+  "name": "t:tokenflow.hero.name",
+  "tag": "div",
+  "class": "tf-section-hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "film_title",
+      "label": "t:tokenflow.hero.film_title",
+      "default": "TokenFlow"
+    },
+    {
+      "type": "text",
+      "id": "film_subtitle",
+      "label": "t:tokenflow.hero.film_subtitle",
+      "default": "One local AI gateway for your whole network."
+    },
+    {
+      "type": "video",
+      "id": "desktop_video",
+      "label": "t:tokenflow.hero.desktop_video"
+    },
+    {
+      "type": "video",
+      "id": "mobile_video",
+      "label": "t:tokenflow.hero.mobile_video"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_image",
+      "label": "t:tokenflow.hero.poster_image"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "t:tokenflow.hero.hero_image"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_alt",
+      "label": "t:tokenflow.hero.hero_image_alt",
+      "default": "TokenFlow matte charcoal and ceramic-white dual pebble sculpture floating on pure white"
+    },
+    {
+      "type": "text",
+      "id": "headline_before",
+      "label": "t:tokenflow.hero.headline_before",
+      "default": "Own Your"
+    },
+    {
+      "type": "text",
+      "id": "headline_accent",
+      "label": "t:tokenflow.hero.headline_accent",
+      "default": "Local"
+    },
+    {
+      "type": "text",
+      "id": "headline_after",
+      "label": "t:tokenflow.hero.headline_after",
+      "default": "Intelligence"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:tokenflow.hero.cta_label",
+      "default": "Join the waitlist"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "t:tokenflow.hero.cta_link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:tokenflow.hero.name"
+    }
+  ]
+}
+{% endschema %}

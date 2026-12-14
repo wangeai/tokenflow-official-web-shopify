@@ -1,0 +1,123 @@
+{% comment %}
+  Section contract: TokenFlow FAQ Accordion (#faq).
+  Merchant-editable question/answer blocks rendered with native <details> and
+  paired with synchronized FAQPage JSON-LD structured data.
+  @example
+  Render inside templates/index.json after tokenflow-family.
+{% endcomment %}
+
+<div class="section-faq fusion">
+  <section id="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">{{ section.settings.heading | escape }}</h2>
+    <div>
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}>
+          <summary>
+            {{ block.settings.question | escape }}
+            {% render 'tokenflow-icon', name: 'plus' %}
+          </summary>
+          <p>{{ block.settings.answer | escape }}</p>
+        </details>
+      {%- endfor -%}
+    </div>
+  </section>
+</div>
+
+{%- if section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.question | json }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ block.settings.answer | json }}
+            }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:tokenflow.faq.name",
+  "tag": "div",
+  "class": "tf-section-faq",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:tokenflow.common.heading",
+      "default": "Common questions"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "t:tokenflow.faq.block_name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "t:tokenflow.faq.question",
+          "default": "Do I need both devices?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "t:tokenflow.faq.answer",
+          "default": "No. Choose TokenFlow to share local models across your network, or Tokkey for a personal agent on a compatible Mac."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:tokenflow.faq.name",
+      "blocks": [
+        {
+          "type": "question",
+          "settings": {
+            "question": "Do I need both devices?",
+            "answer": "No. Choose TokenFlow to share local models across your network, or Tokkey for a personal agent on a compatible Mac. Each works independently. Sharing memory between them is planned for a future update."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Do I pay for tokens?",
+            "answer": "There are no per-token fees for models you run on your own hardware. Optional cloud models are off by default. If you enable one, its provider may charge for usage."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Where does my data go?",
+            "answer": "Local requests run on your Mac with Tokkey or on your network with TokenFlow. Tokkey keeps Personal Memory encrypted on the key. Enabling a cloud service may send request data to that provider."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Which Macs support Tokkey?",
+            "answer": "The initial release is designed for MacBook Air, MacBook Pro and Mac mini with Apple silicon and at least 16 GB of memory. Larger models may need more memory."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "When can I order?",
+            "answer": "Both products are planned for Kickstarter, with direct orders to follow. Pricing and shipping dates have not been announced."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

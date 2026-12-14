@@ -1,0 +1,203 @@
+{% comment %}
+  Section contract: TokenFlow Closing Waitlist Liquid Glass Card & CES Modal.
+  Supports mailto draft flow (matching reference) or native Shopify customer
+  newsletter signup, plus CES 2027 demo booking modal.
+  @example
+  Render inside templates/index.json after tokenflow-faq.
+{% endcomment %}
+
+{%- assign contact_email = section.settings.contact_email | default: 'hello@tokenflow.ai' -%}
+{%- assign press_email = section.settings.press_email | default: 'press@tokenflow.ai' -%}
+
+<section class="section-waitlist">
+  <div class="container">
+    <div id="waitlist" class="closing-block reveal">
+      <div class="closing-aura" aria-hidden="true"></div>
+      <div id="waitlistCard" class="waitlist-glass-card">
+        <h2 class="closing-title" data-typewriter>{{ section.settings.heading | escape }}</h2>
+
+        {%- if section.settings.form_mode == 'shopify_customer' -%}
+          {%- form 'customer', id: 'waitlistShopifyForm' -%}
+            <div class="closing-form">
+              <input type="hidden" name="contact[tags]" value="waitlist">
+              <input
+                id="waitlistEmail"
+                type="email"
+                name="contact[email]"
+                autocomplete="email"
+                placeholder="{{ section.settings.email_placeholder | escape }}"
+                aria-label="{{ 'tokenflow.waitlist.email_aria' | t }}"
+                required
+              >
+              <button type="submit">{{ section.settings.submit_label | escape }}</button>
+            </div>
+            <div id="waitlistMsg" class="form-msg" aria-live="polite">
+              {%- if form.posted_successfully? -%}
+                {{ 'tokenflow.waitlist.subscribed_success' | t }}
+              {%- else -%}
+                {{ section.settings.form_hint | escape }}
+              {%- endif -%}
+            </div>
+          {%- endform -%}
+        {%- else -%}
+          <form
+            id="waitlistForm"
+            class="closing-form"
+            data-mailto="{{ contact_email | escape }}"
+            novalidate
+          >
+            <input
+              id="waitlistEmail"
+              type="email"
+              autocomplete="email"
+              placeholder="{{ section.settings.email_placeholder | escape }}"
+              aria-label="{{ 'tokenflow.waitlist.email_aria' | t }}"
+              required
+            >
+            <button type="submit">{{ section.settings.submit_label | escape }}</button>
+          </form>
+          <a class="reader-email" href="mailto:{{ contact_email | escape }}?subject=TokenFlow%20waitlist">
+            {{ contact_email | escape }}
+          </a>
+          <div id="waitlistMsg" class="form-msg" aria-live="polite">
+            {{ section.settings.form_hint | escape }}
+          </div>
+          <p class="reader-email">{{ 'tokenflow.waitlist.reader_hint' | t }}</p>
+        {%- endif -%}
+
+        <div class="ces-row">
+          <span>{{ section.settings.event_label | escape }}</span>
+          <span class="sep">·</span>
+          <a class="reader-email" href="mailto:{{ contact_email | escape }}?subject=CES%202027%20demo">
+            {{ section.settings.demo_cta | escape }}
+          </a>
+          <button type="button" id="openCesModal">{{ section.settings.demo_cta | escape }}</button>
+          <span class="sep">·</span>
+          <a href="mailto:{{ press_email | escape }}?subject=TokenFlow%20CES%202027%20Press%20Kit">
+            {{ section.settings.press_label | escape }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} Minimal CES Demo Booking Modal {%- endcomment -%}
+<div id="cesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cesTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="cesTitle">{{ section.settings.ces_modal_title | escape }}</h3>
+      <button type="button" class="modal-close" id="closeCesModal" aria-label="{{ 'tokenflow.controls.close' | t }}">×</button>
+    </div>
+    <p>{{ section.settings.ces_modal_body | escape }}</p>
+    <form id="cesForm" data-mailto="{{ contact_email | escape }}">
+      <input type="text" placeholder="{{ 'tokenflow.waitlist.name_placeholder' | t }}" aria-label="{{ 'tokenflow.waitlist.name_placeholder' | t }}" required>
+      <input type="email" placeholder="{{ 'tokenflow.waitlist.work_email_placeholder' | t }}" aria-label="{{ 'tokenflow.waitlist.work_email_placeholder' | t }}" required>
+      <button type="submit" class="modal-submit">{{ section.settings.ces_submit_label | escape }}</button>
+      <div id="cesFormMsg" class="form-msg" aria-live="polite">{{ 'tokenflow.waitlist.ces_form_hint' | t }}</div>
+    </form>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:tokenflow.waitlist.name",
+  "tag": "div",
+  "class": "tf-section-waitlist",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:tokenflow.common.heading",
+      "default": "Follow what we’re building."
+    },
+    {
+      "type": "select",
+      "id": "form_mode",
+      "label": "t:tokenflow.waitlist.form_mode",
+      "options": [
+        {
+          "value": "mailto",
+          "label": "t:tokenflow.waitlist.mode_mailto"
+        },
+        {
+          "value": "shopify_customer",
+          "label": "t:tokenflow.waitlist.mode_shopify"
+        }
+      ],
+      "default": "mailto"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "t:tokenflow.waitlist.email_placeholder",
+      "default": "you@domain.com"
+    },
+    {
+      "type": "text",
+      "id": "submit_label",
+      "label": "t:tokenflow.waitlist.submit_label",
+      "default": "Draft email"
+    },
+    {
+      "type": "text",
+      "id": "form_hint",
+      "label": "t:tokenflow.waitlist.form_hint",
+      "default": "Send the draft to hello@tokenflow.ai to request a spot."
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "t:tokenflow.common.contact_email",
+      "default": "hello@tokenflow.ai"
+    },
+    {
+      "type": "text",
+      "id": "press_email",
+      "label": "t:tokenflow.waitlist.press_email",
+      "default": "press@tokenflow.ai"
+    },
+    {
+      "type": "text",
+      "id": "event_label",
+      "label": "t:tokenflow.waitlist.event_label",
+      "default": "CES 2027 · Las Vegas"
+    },
+    {
+      "type": "text",
+      "id": "demo_cta",
+      "label": "t:tokenflow.waitlist.demo_cta",
+      "default": "Book a demo"
+    },
+    {
+      "type": "text",
+      "id": "press_label",
+      "label": "t:tokenflow.waitlist.press_label",
+      "default": "Press kit"
+    },
+    {
+      "type": "text",
+      "id": "ces_modal_title",
+      "label": "t:tokenflow.waitlist.ces_modal_title",
+      "default": "Meet us at CES 2027"
+    },
+    {
+      "type": "textarea",
+      "id": "ces_modal_body",
+      "label": "t:tokenflow.waitlist.ces_modal_body",
+      "default": "Venetian Expo, Eureka Park, Booth 63837 · Jan 6–9, 2027. Hands-on demos of Tokkey and our working TokenFlow prototype."
+    },
+    {
+      "type": "text",
+      "id": "ces_submit_label",
+      "label": "t:tokenflow.waitlist.ces_submit_label",
+      "default": "Draft a meeting request"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:tokenflow.waitlist.name"
+    }
+  ]
+}
+{% endschema %}

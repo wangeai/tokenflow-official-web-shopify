@@ -1,0 +1,239 @@
+{% comment %}
+  Section contract: TokenFlow Screen 2 3D Spatial Liquid Glass Value Pyramid.
+  Scroll-pinned and clickable 3-layer glass prism highlighting Private,
+  Unmetered, and Yours with live micro-visualizations.
+  @example
+  Render inside templates/index.json after tokenflow-mobile.
+{% endcomment %}
+
+<section id="thesis" class="section-thesis">
+  <div class="thesis-sticky">
+    <div class="container">
+      <div class="thesis-grid">
+        <div class="thesis-copy">
+          <h2 class="thesis-headline" data-typewriter>
+            <span class="muted nowrap-desktop"><span class="brand-ink">{{ section.settings.headline_accent | escape }}</span> {{ section.settings.headline_line_1_rest | escape }}</span><br>
+            <span class="nowrap-desktop">{{ section.settings.headline_line_2 | escape }}</span>
+          </h2>
+
+          <div class="pyramid-list">
+            <div class="pillar-row" data-pillar="0" role="button" tabindex="0">
+              <span class="pillar-dot" aria-hidden="true"></span>
+              <div class="pillar-mask">
+                <p class="pillar-inner">
+                  <span class="pillar-lead">{{ section.settings.pillar_1_lead | escape }}</span><span class="pillar-sub">{{ section.settings.pillar_1_sub | escape }}</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="pillar-row" data-pillar="1" role="button" tabindex="0">
+              <span class="pillar-dot" aria-hidden="true"></span>
+              <div class="pillar-mask">
+                <p class="pillar-inner">
+                  <span class="pillar-lead">{{ section.settings.pillar_2_lead | escape }}</span><span class="pillar-sub">{{ section.settings.pillar_2_sub | escape }}</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="pillar-row" data-pillar="2" role="button" tabindex="0">
+              <span class="pillar-dot" aria-hidden="true"></span>
+              <div class="pillar-mask">
+                <p class="pillar-inner">
+                  <span class="pillar-lead">{{ section.settings.pillar_3_lead | escape }}</span><span class="pillar-sub">{{ section.settings.pillar_3_sub | escape }}</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pyramid-visual">
+          <div class="prism-aura" id="prismAura" aria-hidden="true"></div>
+          <div class="prism-stage" id="prismStage" data-stage="0">
+            <div class="prism-rig" id="prismRig">
+              {%- comment -%} Plate 1: Private {%- endcomment -%}
+              <div class="glass-plate" data-plate="0">
+                <div class="plate-body">
+                  <div class="plate-head">
+                    <span class="plate-title"><span class="signal-dot"></span> Private</span>
+                  </div>
+
+                  <div class="priv-diagram">
+                    <div class="priv-room">
+                      <div class="priv-files">
+                        <div class="priv-file-chip sending" data-priv-file="0">
+                          <span>Contracts</span>
+                          <span class="priv-file-dot"></span>
+                        </div>
+                        <div class="priv-file-chip" data-priv-file="1">
+                          <span>Notes</span>
+                          <span class="priv-file-dot"></span>
+                        </div>
+                        <div class="priv-file-chip" data-priv-file="2">
+                          <span>Code</span>
+                          <span class="priv-file-dot"></span>
+                        </div>
+                      </div>
+                      <div class="priv-link-track" aria-hidden="true">
+                        <div class="priv-pulse"></div>
+                      </div>
+                      <div class="priv-hub">
+                        <span class="signal-dot"></span>
+                        <span class="priv-hub-name">TokenFlow</span>
+                      </div>
+                    </div>
+
+                    <div class="priv-wall" aria-hidden="true">
+                      <div class="priv-wall-line"></div>
+                      <div class="priv-wall-lock">×</div>
+                      <div class="priv-wall-line"></div>
+                    </div>
+
+                    <div class="priv-cloud">
+                      <div class="priv-cloud-box">Cloud</div>
+                      <span class="priv-cloud-sub">0 KB</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {%- comment -%} Plate 2: Unmetered {%- endcomment -%}
+              <div class="glass-plate" data-plate="1">
+                <div class="plate-body">
+                  <div class="plate-head">
+                    <span class="plate-title"><span class="signal-dot"></span> Unmetered</span>
+                    <span class="plate-status" id="liveTokenCount">120K tokens</span>
+                  </div>
+
+                  <div class="meter-stage">
+                    <div class="meter-card">
+                      <div class="meter-row-top">
+                        <span class="meter-label">Cloud example</span>
+                        <span class="meter-price" id="liveCloudBill">$14.40</span>
+                      </div>
+                      <div class="meter-bar-track">
+                        <div class="meter-bar-fill" id="cloudBarFill"></div>
+                      </div>
+                    </div>
+
+                    <div class="meter-card is-tokenwifi">
+                      <div class="meter-row-top">
+                        <span class="meter-label"><span class="signal-dot"></span> TokenFlow</span>
+                        <span class="meter-price">$0.00</span>
+                      </div>
+                      <div class="meter-bar-track">
+                        <div class="meter-bar-fill" id="localBarFill"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {%- comment -%} Plate 3: Yours {%- endcomment -%}
+              <div class="glass-plate" data-plate="2">
+                <div class="plate-body">
+                  <div class="plate-head">
+                    <span class="plate-title"><span class="signal-dot"></span> Yours</span>
+                  </div>
+
+                  <div class="mem-stage">
+                    <div class="mem-list">
+                      <div class="mem-chip lit" data-mem="0">
+                        <span class="mem-chip-title">Writing voice</span>
+                        <span class="mem-chip-time">Day 1</span>
+                      </div>
+                      <div class="mem-chip" data-mem="1">
+                        <span class="mem-chip-title">Project history</span>
+                        <span class="mem-chip-time">Month 3</span>
+                      </div>
+                      <div class="mem-chip" data-mem="2">
+                        <span class="mem-chip-title">Personal habits</span>
+                        <span class="mem-chip-time">Year 1</span>
+                      </div>
+                    </div>
+
+                    <div class="mem-curve-wrap" aria-hidden="true">
+                      <svg class="mem-curve-svg" viewBox="0 0 380 54" preserveAspectRatio="none">
+                        <line x1="0" y1="48" x2="380" y2="48" stroke="rgba(17,17,16,0.08)" stroke-width="1"/>
+                        <path id="memCurvePath" class="mem-curve-path" d="M 4 46 C 95 45, 175 34, 250 20 C 305 10, 345 6, 376 4" fill="none" stroke="#111110" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="376" cy="4" r="4" fill="#4ABE18"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:tokenflow.thesis.name",
+  "tag": "div",
+  "class": "tf-section-thesis",
+  "settings": [
+    {
+      "type": "text",
+      "id": "headline_accent",
+      "label": "t:tokenflow.thesis.headline_accent",
+      "default": "Stop renting"
+    },
+    {
+      "type": "text",
+      "id": "headline_line_1_rest",
+      "label": "t:tokenflow.thesis.headline_line_1_rest",
+      "default": "your intelligence."
+    },
+    {
+      "type": "text",
+      "id": "headline_line_2",
+      "label": "t:tokenflow.thesis.headline_line_2",
+      "default": "Put local AI on your desk."
+    },
+    {
+      "type": "text",
+      "id": "pillar_1_lead",
+      "label": "t:tokenflow.thesis.pillar_1_lead",
+      "default": "Private."
+    },
+    {
+      "type": "text",
+      "id": "pillar_1_sub",
+      "label": "t:tokenflow.thesis.pillar_1_sub",
+      "default": "Local by default."
+    },
+    {
+      "type": "text",
+      "id": "pillar_2_lead",
+      "label": "t:tokenflow.thesis.pillar_2_lead",
+      "default": "Unmetered."
+    },
+    {
+      "type": "text",
+      "id": "pillar_2_sub",
+      "label": "t:tokenflow.thesis.pillar_2_sub",
+      "default": "No fee per local token."
+    },
+    {
+      "type": "text",
+      "id": "pillar_3_lead",
+      "label": "t:tokenflow.thesis.pillar_3_lead",
+      "default": "Yours."
+    },
+    {
+      "type": "text",
+      "id": "pillar_3_sub",
+      "label": "t:tokenflow.thesis.pillar_3_sub",
+      "default": "Memory that grows with you."
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:tokenflow.thesis.name"
+    }
+  ]
+}
+{% endschema %}

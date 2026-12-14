@@ -1,0 +1,115 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "tokenflow",
+  "sections": {
+    "tokenflow_nav": {
+      "type": "tokenflow-nav",
+      "settings": {}
+    },
+    "tokenflow_hero": {
+      "type": "tokenflow-hero",
+      "settings": {}
+    },
+    "tokenflow_mobile": {
+      "type": "tokenflow-mobile",
+      "settings": {}
+    },
+    "tokenflow_thesis": {
+      "type": "tokenflow-thesis",
+      "settings": {}
+    },
+    "tokenflow_software": {
+      "type": "tokenflow-software",
+      "settings": {}
+    },
+    "tokenflow_craft": {
+      "type": "tokenflow-craft",
+      "settings": {}
+    },
+    "tokenflow_stories": {
+      "type": "tokenflow-stories",
+      "settings": {}
+    },
+    "tokenflow_family": {
+      "type": "tokenflow-family",
+      "settings": {}
+    },
+    "tokenflow_faq": {
+      "type": "tokenflow-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need both devices?",
+            "answer": "No. Choose TokenFlow to share local models across your network, or Tokkey for a personal agent on a compatible Mac. Each works independently. Sharing memory between them is planned for a future update."
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Do I pay for tokens?",
+            "answer": "There are no per-token fees for models you run on your own hardware. Optional cloud models are off by default. If you enable one, its provider may charge for usage."
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Where does my data go?",
+            "answer": "Local requests run on your Mac with Tokkey or on your network with TokenFlow. Tokkey keeps Personal Memory encrypted on the key. Enabling a cloud service may send request data to that provider."
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Which Macs support Tokkey?",
+            "answer": "The initial release is designed for MacBook Air, MacBook Pro and Mac mini with Apple silicon and at least 16 GB of memory. Larger models may need more memory."
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "When can I order?",
+            "answer": "Both products are planned for Kickstarter, with direct orders to follow. Pricing and shipping dates have not been announced."
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "settings": {}
+    },
+    "tokenflow_waitlist": {
+      "type": "tokenflow-waitlist",
+      "settings": {}
+    },
+    "tokenflow_footer": {
+      "type": "tokenflow-footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "tokenflow_nav",
+    "tokenflow_hero",
+    "tokenflow_mobile",
+    "tokenflow_thesis",
+    "tokenflow_software",
+    "tokenflow_craft",
+    "tokenflow_stories",
+    "tokenflow_family",
+    "tokenflow_faq",
+    "tokenflow_waitlist",
+    "tokenflow_footer"
+  ]
+}

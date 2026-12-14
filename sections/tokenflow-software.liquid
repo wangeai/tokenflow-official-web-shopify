@@ -1,0 +1,165 @@
+{% comment %}
+  Section contract: TokenFlow Software Workflow Carousel (#software).
+  4 interactive desktop concept scenes (Gateway, Router, Activity, Memory) in a
+  scroll-snap horizontal rail with auto-cycle and pause/resume controls.
+  @example
+  Render inside templates/index.json after tokenflow-thesis.
+{% endcomment %}
+
+{%- liquid
+  assign logo_url = 'tf-logo.svg' | asset_url
+  assign mark_url = 'tf-mark.svg' | asset_url
+-%}
+
+<div class="fusion">
+  <section id="software" aria-label="{{ section.settings.heading | escape }}">
+    <h2>{{ section.settings.heading | escape }}</h2>
+
+    <div class="rail">
+      <figure class="scene gateway" data-slide="0" aria-label="Gateway">
+        <div class="desktop">
+          <div class="menubar">
+            <img src="{{ logo_url }}" width="110" height="23" alt="TokenFlow" loading="lazy">
+            {% render 'tokenflow-icon', name: 'wifi' %} 09:41
+          </div>
+          <div class="network">
+            <div class="hub">
+              <img src="{{ mark_url }}" width="46" height="46" alt="TokenFlow" loading="lazy">
+              <strong>TokenFlow</strong>
+              <span>Local network</span>
+            </div>
+            <div class="peer">{% render 'tokenflow-icon', name: 'laptop' %}<span>MacBook</span><i></i></div>
+            <div class="peer">{% render 'tokenflow-icon', name: 'bot' %}<span>Code agent</span><i></i></div>
+            <div class="peer">{% render 'tokenflow-icon', name: 'monitor' %}<span>Studio PC</span><i></i></div>
+          </div>
+          <div class="preview">{{ section.settings.preview_note | escape }}</div>
+        </div>
+        <figcaption>{{ section.settings.caption_gateway | escape }}</figcaption>
+      </figure>
+
+      <figure class="scene router" data-slide="1" aria-label="Router">
+        <div class="desktop">
+          <div class="menubar">
+            <img src="{{ logo_url }}" width="110" height="23" alt="TokenFlow" loading="lazy">
+            {% render 'tokenflow-icon', name: 'wifi' %} 09:41
+          </div>
+          <div class="window">
+            <b>Token Router</b>
+            <div class="prompt">Summarize the design review.</div>
+            <div class="item">{% render 'tokenflow-icon', name: 'server' %}<span>Local model</span><em>Selected</em></div>
+            <div class="item">{% render 'tokenflow-icon', name: 'cloud-off' %}<span>Cloud models</span><em>Off</em></div>
+          </div>
+          <div class="preview">{{ section.settings.preview_note | escape }}</div>
+        </div>
+        <figcaption>{{ section.settings.caption_router | escape }}</figcaption>
+      </figure>
+
+      <figure class="scene jobs" data-slide="2" aria-label="Activity">
+        <div class="desktop">
+          <div class="menubar">
+            <img src="{{ logo_url }}" width="110" height="23" alt="TokenFlow" loading="lazy">
+            {% render 'tokenflow-icon', name: 'wifi' %} 09:41
+          </div>
+          <div class="window">
+            <b>Local activity</b>
+            <div class="item">{% render 'tokenflow-icon', name: 'code-xml' %}<span>Review code</span><em>Running</em></div>
+            <div class="progress"></div>
+            <div class="item">{% render 'tokenflow-icon', name: 'file-text' %}<span>Project brief</span><em>Done</em></div>
+            <div class="item">{% render 'tokenflow-icon', name: 'book-open' %}<span>Research notes</span><em>Done</em></div>
+          </div>
+          <div class="preview">{{ section.settings.preview_note | escape }}</div>
+        </div>
+        <figcaption>{{ section.settings.caption_activity | escape }}</figcaption>
+      </figure>
+
+      <figure class="scene memory" data-slide="3" aria-label="Memory">
+        <div class="desktop">
+          <div class="menubar">
+            <img src="{{ logo_url }}" width="110" height="23" alt="TokenFlow" loading="lazy">
+            {% render 'tokenflow-icon', name: 'wifi' %} 07:00
+          </div>
+          <div class="window">
+            <b>Overnight memory</b>
+            <div class="item">{% render 'tokenflow-icon', name: 'moon' %}<span>23:00</span><em>Collect notes</em></div>
+            <div class="item">{% render 'tokenflow-icon', name: 'layers' %}<span>01:00</span><em>Merge duplicates</em></div>
+            <div class="item">{% render 'tokenflow-icon', name: 'network' %}<span>03:00</span><em>Link projects</em></div>
+            <div class="item">{% render 'tokenflow-icon', name: 'sunrise' %}<span>07:00</span><em>Ready on Mac</em></div>
+          </div>
+          <div class="preview">{{ section.settings.preview_note | escape }}</div>
+        </div>
+        <figcaption>{{ section.settings.caption_memory | escape }}</figcaption>
+      </figure>
+    </div>
+
+    <div class="controls">
+      <div class="selector">
+        <button type="button" data-view="gateway" aria-label="Gateway" title="Gateway" aria-pressed="true"><span>Gateway</span></button>
+        <button type="button" data-view="router" aria-label="Router" title="Router" aria-pressed="false"><span>Router</span></button>
+        <button type="button" data-view="jobs" aria-label="Activity" title="Activity" aria-pressed="false"><span>Activity</span></button>
+        <button type="button" data-view="memory" aria-label="Memory" title="Memory" aria-pressed="false"><span>Memory</span></button>
+      </div>
+      <button
+        type="button"
+        class="transport"
+        id="cycle"
+        data-pause="{{ 'tokenflow.controls.pause_slideshow' | t }}"
+        data-resume="{{ 'tokenflow.controls.play_slideshow' | t }}"
+        aria-label="{{ 'tokenflow.controls.pause_slideshow' | t }}"
+      >
+        {% render 'tokenflow-icon', name: 'pause' %}
+        {% render 'tokenflow-icon', name: 'play' %}
+      </button>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "t:tokenflow.software.name",
+  "tag": "div",
+  "class": "tf-section-software",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:tokenflow.common.heading",
+      "default": "How TokenFlow works"
+    },
+    {
+      "type": "text",
+      "id": "preview_note",
+      "label": "t:tokenflow.software.preview_note",
+      "default": "Desktop concept · In development"
+    },
+    {
+      "type": "textarea",
+      "id": "caption_gateway",
+      "label": "t:tokenflow.software.caption_gateway",
+      "default": "Pair your computers and agents once. They can all reach TokenFlow through a single local API."
+    },
+    {
+      "type": "textarea",
+      "id": "caption_router",
+      "label": "t:tokenflow.software.caption_router",
+      "default": "Requests stay on your network by default. A cloud model only receives work when you enable it."
+    },
+    {
+      "type": "textarea",
+      "id": "caption_activity",
+      "label": "t:tokenflow.software.caption_activity",
+      "default": "Close your laptop. Jobs already queued on TokenFlow keep running without per-token fees."
+    },
+    {
+      "type": "textarea",
+      "id": "caption_memory",
+      "label": "t:tokenflow.software.caption_memory",
+      "default": "While the network is quiet, TokenFlow links the day’s notes and saves them back to your computer."
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:tokenflow.software.name"
+    }
+  ]
+}
+{% endschema %}

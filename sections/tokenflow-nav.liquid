@@ -1,0 +1,135 @@
+{% comment %}
+  Section contract: TokenFlow Floating Liquid Glass Navigation.
+  Renders the top floating capsule navigation bar, mobile drawer menu, and
+  Organization/WebPage JSON-LD structured data.
+  @example
+  Included as the first section in templates/index.json using layout/tokenflow.liquid.
+{% endcomment %}
+
+<nav id="siteNav" class="nav" aria-label="{{ 'tokenflow.nav.aria_primary' | t }}">
+  <div class="nav-inner">
+    <a href="#hero" class="brand">
+      <svg viewBox="0 0 111 111" width="20" height="20" aria-hidden="true"><use href="#tf-mark"></use></svg>
+      <span>{{ section.settings.brand_name | escape }}</span>
+    </a>
+
+    <div class="nav-right">
+      <a href="#craft">{{ section.settings.link_hardware | escape }}</a>
+      <a href="#mobile" class="try">{{ section.settings.link_everyday | escape }}</a>
+      <a href="#family">{{ section.settings.link_products | escape }}</a>
+      <a href="#tokkey" data-open="tokkey">{{ section.settings.link_tokkey | escape }}</a>
+      <a href="#waitlist" class="nav-cta">{{ section.settings.cta_label | escape }}</a>
+      <button
+        type="button"
+        class="hamb"
+        aria-label="{{ 'tokenflow.nav.menu_label' | t }}"
+        aria-expanded="false"
+        aria-controls="links"
+      >
+        {% render 'tokenflow-icon', name: 'menu' %}
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="links" hidden>
+  <a href="#craft">{{ section.settings.link_hardware | escape }}</a>
+  <a href="#mobile" class="try">{{ section.settings.link_everyday | escape }}</a>
+  <a href="#family">{{ section.settings.link_products | escape }}</a>
+  <a href="#tokkey" data-open="tokkey">{{ section.settings.link_tokkey | escape }}</a>
+  <a href="#waitlist" class="nav-cta">{{ section.settings.cta_label | escape }}</a>
+  <a href="#software">{{ section.settings.link_software | escape }}</a>
+  <a href="#stories">{{ section.settings.link_stories | escape }}</a>
+  <a href="#faq">{{ section.settings.link_faq | escape }}</a>
+</div>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "{{ shop.url }}/#brand",
+        "name": {{ section.settings.brand_name | json }},
+        "url": {{ shop.url | json }},
+        "logo": {{ 'tf-logo.svg' | asset_url | prepend: 'https:' | json }}
+      },
+      {
+        "@type": "WebPage",
+        "name": {{ page_title | default: 'TokenFlow — Own Your Local Intelligence' | json }},
+        "description": {{ page_description | default: 'TokenFlow is a local AI gateway for your home, lab or office. Tokkey is a personal agent key for Apple silicon Macs. Run local models without per-token fees.' | json }},
+        "inLanguage": {{ request.locale.iso_code | json }},
+        "publisher": { "@id": "{{ shop.url }}/#brand" }
+      }
+    ]
+  }
+</script>
+
+{% schema %}
+{
+  "name": "t:tokenflow.nav.name",
+  "tag": "header",
+  "class": "tf-section-nav",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "t:tokenflow.common.brand_name",
+      "default": "TokenFlow"
+    },
+    {
+      "type": "text",
+      "id": "link_hardware",
+      "label": "t:tokenflow.nav.link_hardware",
+      "default": "Hardware"
+    },
+    {
+      "type": "text",
+      "id": "link_everyday",
+      "label": "t:tokenflow.nav.link_everyday",
+      "default": "Everyday"
+    },
+    {
+      "type": "text",
+      "id": "link_products",
+      "label": "t:tokenflow.nav.link_products",
+      "default": "Products"
+    },
+    {
+      "type": "text",
+      "id": "link_tokkey",
+      "label": "t:tokenflow.nav.link_tokkey",
+      "default": "Tokkey ↗"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:tokenflow.nav.cta_label",
+      "default": "Join Waitlist"
+    },
+    {
+      "type": "text",
+      "id": "link_software",
+      "label": "t:tokenflow.nav.link_software",
+      "default": "Software"
+    },
+    {
+      "type": "text",
+      "id": "link_stories",
+      "label": "t:tokenflow.nav.link_stories",
+      "default": "Use cases"
+    },
+    {
+      "type": "text",
+      "id": "link_faq",
+      "label": "t:tokenflow.nav.link_faq",
+      "default": "FAQ"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:tokenflow.nav.name"
+    }
+  ]
+}
+{% endschema %}

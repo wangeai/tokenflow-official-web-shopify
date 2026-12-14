@@ -1,0 +1,310 @@
+{% comment %}
+  Section contract: TokenFlow Screen 3 Scroll-Driven Exterior -> X-Ray Cinema.
+  Uses matched multi-resolution exterior & interior hardware images locked to
+  identical aspect ratio, with scroll-scrubbed X-Ray wipe on desktop, sticky
+  scrubber on mobile/tablet, and interactive Engine Architecture visualization.
+  @example
+  Render inside templates/index.json after tokenflow-software.
+{% endcomment %}
+
+<section id="craft" class="section-craft">
+  <div class="craft-sticky">
+    <div class="container">
+      <div class="scan-track">
+        <div class="scan-pin">
+          <div class="scan-controls">
+            <button type="button">{{ 'tokenflow.craft.exterior' | t }}</button>
+            <span aria-hidden="true"></span>
+            <button type="button">{{ 'tokenflow.craft.inside' | t }}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="craft-topbar">
+        <div class="craft-heading">
+          <h2 class="tw-done">
+            {{ section.settings.heading_before | escape }}
+            <span class="metaphor-wrap">
+              <span class="meta-quote">“</span>{{ section.settings.heading_metaphor | escape }}<span class="meta-quote">”</span>
+              <svg class="wifi-ornament" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path class="arc-1" d="M6 14C9.5 14 12.5 16.8 12.5 20.5" stroke="#4ABE18" stroke-width="2.1" stroke-linecap="round"/>
+                <path class="arc-2" d="M6 8C12.8 8 18.5 13.6 18.5 20.5" stroke="#4ABE18" stroke-width="2.1" stroke-linecap="round"/>
+              </svg>
+            </span>
+            {{ section.settings.heading_middle | escape }}
+            <span class="brand-ink">{{ section.settings.heading_accent | escape }}</span>.
+          </h2>
+        </div>
+      </div>
+
+      <div class="craft-stage" id="craftStage">
+        <div id="xrayViewport" class="xray-viewport" style="--split: 0%; --hw-shift: -9%;">
+          {% render 'tokenflow-responsive-image',
+            image: section.settings.exterior_image,
+            asset_base: 'tf-exterior',
+            widths: '480,960,1440,2048',
+            fallback_ext: 'jpg',
+            fallback_width: '1440',
+            sizes: '(max-width: 740px) 94vw, (max-width: 1440px) 84vw, 1440px',
+            width: 2048,
+            height: 1152,
+            alt: section.settings.exterior_alt,
+            class: 'xray-layer',
+            loading: 'lazy',
+            draggable: false
+          %}
+
+          <div class="xray-clip-mask">
+            {% render 'tokenflow-responsive-image',
+              image: section.settings.inside_image,
+              asset_base: 'tf-inside',
+              widths: '480,960,1440,2048',
+              fallback_ext: 'jpg',
+              fallback_width: '1440',
+              sizes: '(max-width: 740px) 94vw, (max-width: 1440px) 84vw, 1440px',
+              width: 2048,
+              height: 1152,
+              alt: section.settings.inside_alt,
+              class: 'xray-layer',
+              loading: 'lazy',
+              draggable: false
+            %}
+          </div>
+
+          <div class="xray-scanline" aria-hidden="true"></div>
+        </div>
+
+        {%- comment -%} Floating Card A: Exterior Highlights {%- endcomment -%}
+        <aside id="panelExterior" class="overlay-panel panel-exterior" aria-label="{{ 'tokenflow.craft.exterior_aria' | t }}">
+          <div class="overlay-topbar">
+            <span class="deck-eyebrow">{{ section.settings.exterior_eyebrow | escape }}</span>
+          </div>
+
+          <div class="ext-list">
+            <div class="ext-item">
+              <div class="ext-item-head">
+                <h3>{{ section.settings.ext_1_title | escape }}</h3>
+              </div>
+              <p>{{ section.settings.ext_1_body | escape }}</p>
+            </div>
+
+            <div class="ext-item">
+              <div class="ext-item-head">
+                <h3>{{ section.settings.ext_2_title | escape }}</h3>
+              </div>
+              <p>{{ section.settings.ext_2_body | escape }}</p>
+            </div>
+
+            <div class="ext-item">
+              <div class="ext-item-head">
+                <h3>{{ section.settings.ext_3_title | escape }}</h3>
+              </div>
+              <p>{{ section.settings.ext_3_body | escape }}</p>
+            </div>
+          </div>
+        </aside>
+
+        {%- comment -%} Floating Card B: X-Ray Engine Architecture {%- endcomment -%}
+        <aside id="panelXray" class="overlay-panel panel-xray" aria-label="{{ 'tokenflow.craft.engine_aria' | t }}">
+          <div class="overlay-topbar">
+            <span class="deck-eyebrow"><span class="signal-dot"></span> {{ section.settings.engine_eyebrow | escape }}</span>
+          </div>
+
+          <div class="viz-header">
+            <span class="viz-title">{{ section.settings.viz_title | escape }}</span>
+            <div class="budget-toggle" role="group" aria-label="{{ 'tokenflow.craft.budget_aria' | t }}">
+              <button type="button" id="btnBudgetFull">100% Budget</button>
+              <button type="button" id="btnBudgetHalf" class="active">50% Budget</button>
+            </div>
+          </div>
+
+          <div class="curve-box">
+            <svg class="curve-svg" viewBox="0 0 460 142" role="img" aria-label="{{ 'tokenflow.craft.chart_aria' | t }}">
+              <line x1="36" y1="18" x2="438" y2="18" stroke="#EBEAE6" stroke-width="1"/>
+              <line x1="36" y1="52" x2="438" y2="52" stroke="#EBEAE6" stroke-width="1"/>
+              <line x1="36" y1="86" x2="438" y2="86" stroke="#EBEAE6" stroke-width="1"/>
+              <line x1="36" y1="116" x2="438" y2="116" stroke="#D8D7D1" stroke-width="1.2"/>
+
+              <text x="28" y="22" text-anchor="end" font-family="Geist Mono, monospace" font-size="9" fill="#A4A39D">100%</text>
+              <text x="28" y="56" text-anchor="end" font-family="Geist Mono, monospace" font-size="9" fill="#A4A39D">65%</text>
+              <text x="28" y="90" text-anchor="end" font-family="Geist Mono, monospace" font-size="9" fill="#A4A39D">30%</text>
+              <text x="28" y="120" text-anchor="end" font-family="Geist Mono, monospace" font-size="9" fill="#A4A39D">0%</text>
+
+              <text x="58" y="134" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="#666660">100% RAM</text>
+              <text x="236" y="134" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="#666660">50% BUDGET (RGE 0.5)</text>
+              <text x="414" y="134" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="#A4A39D">TIGHT</text>
+
+              <line id="probeLine" x1="236" y1="12" x2="236" y2="116" stroke="#111110" stroke-width="1" stroke-dasharray="3 4" opacity="0.35"/>
+
+              <path d="M 58 25 L 130 28 C 158 30, 172 98, 206 107 L 424 111" fill="none" stroke="#B6B5AE" stroke-width="1.5" stroke-dasharray="5 5"/>
+              <text x="248" y="103" font-family="Geist, sans-serif" font-size="9.5" fill="#9A9992">Conventional mmap (cliff drop)</text>
+
+              <path d="M 58 18 C 142 19, 202 21, 236 22 C 310 26, 368 35, 424 46" fill="none" stroke="#111110" stroke-width="2.1" stroke-linecap="round"/>
+              <text x="280" y="15" font-family="Geist, sans-serif" font-size="9.5" font-weight="500" fill="#111110">TokenFlow · Prefill</text>
+
+              <path d="M 58 20 C 138 28, 192 40, 236 46 C 308 58, 368 69, 424 81" fill="none" stroke="#666660" stroke-width="1.7" stroke-linecap="round"/>
+              <text x="280" y="75" font-family="Geist, sans-serif" font-size="9.5" fill="#666660">TokenFlow · Decode</text>
+
+              <circle id="dotPrefill" cx="236" cy="22" r="4.5" fill="#4ABE18" stroke="#FFFFFF" stroke-width="2"/>
+              <circle id="dotDecode" cx="236" cy="46" r="4" fill="#111110" stroke="#FFFFFF" stroke-width="2"/>
+            </svg>
+
+            <div class="viz-metrics">
+              <div>
+                <div class="viz-stat-val" id="valPrefill">96.1%</div>
+                <div class="viz-stat-label">Prefill retained</div>
+                <div class="viz-stat-sub" id="subPrefill">2,716.9 / 2,828.1 tok/s</div>
+              </div>
+              <div>
+                <div class="viz-stat-val" id="valDecode">72.1%</div>
+                <div class="viz-stat-label">Decode retained</div>
+                <div class="viz-stat-sub" id="subDecode">82.2 / 114.0 tok/s</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mech-tabs" role="tablist" aria-label="{{ 'tokenflow.craft.mechanisms_aria' | t }}">
+            <button type="button" class="mech-tab active" data-desc="Routes parallel prompt ingestion (Prefill) and streaming generation (Decode) onto distinct hardware-native kernels for sparse MoE models.">
+              <span class="mech-tab-q">HOW TO COMPUTE</span>
+              <span class="mech-tab-name">Phase Kernels</span>
+            </button>
+            <button type="button" class="mech-tab" data-desc="Predicts upcoming expert weights and stages them half a step ahead of compute — overlapping transfer with math to eliminate stalls.">
+              <span class="mech-tab-q">WHEN TO MOVE</span>
+              <span class="mech-tab-name">Lookahead Prefetch</span>
+            </button>
+            <button type="button" class="mech-tab" data-desc="Organizes weights at expert granularity under a live memory budget, ranking by reuse to avoid mmap cliff-edge paging collapse.">
+              <span class="mech-tab-q">WHAT TO KEEP</span>
+              <span class="mech-tab-name">Budgeted Residency</span>
+            </button>
+          </div>
+
+          <p class="mech-detail" id="mechDetail">
+            Routes parallel prompt ingestion (Prefill) and streaming generation (Decode) onto distinct hardware-native kernels for sparse MoE models.
+          </p>
+          <div class="viz-footnote">{{ section.settings.viz_footnote | escape }}</div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:tokenflow.craft.name",
+  "tag": "div",
+  "class": "tf-section-craft",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_before",
+      "label": "t:tokenflow.craft.heading_before",
+      "default": "Your space’s"
+    },
+    {
+      "type": "text",
+      "id": "heading_metaphor",
+      "label": "t:tokenflow.craft.heading_metaphor",
+      "default": "Wi-Fi"
+    },
+    {
+      "type": "text",
+      "id": "heading_middle",
+      "label": "t:tokenflow.craft.heading_middle",
+      "default": "for"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "t:tokenflow.craft.heading_accent",
+      "default": "local tokens"
+    },
+    {
+      "type": "image_picker",
+      "id": "exterior_image",
+      "label": "t:tokenflow.craft.exterior_image"
+    },
+    {
+      "type": "text",
+      "id": "exterior_alt",
+      "label": "t:tokenflow.craft.exterior_alt",
+      "default": "TokenFlow matte exterior industrial design"
+    },
+    {
+      "type": "image_picker",
+      "id": "inside_image",
+      "label": "t:tokenflow.craft.inside_image"
+    },
+    {
+      "type": "text",
+      "id": "inside_alt",
+      "label": "t:tokenflow.craft.inside_alt",
+      "default": "TokenFlow X-ray cutaway showing silent thermal core and mainboard"
+    },
+    {
+      "type": "text",
+      "id": "exterior_eyebrow",
+      "label": "t:tokenflow.craft.exterior_eyebrow",
+      "default": "TokenFlow"
+    },
+    {
+      "type": "text",
+      "id": "ext_1_title",
+      "label": "t:tokenflow.craft.ext_1_title",
+      "default": "Plug in once. Power every screen."
+    },
+    {
+      "type": "text",
+      "id": "ext_1_body",
+      "label": "t:tokenflow.craft.ext_1_body",
+      "default": "Pair compatible devices to share one local AI endpoint."
+    },
+    {
+      "type": "text",
+      "id": "ext_2_title",
+      "label": "t:tokenflow.craft.ext_2_title",
+      "default": "Local by default. Cloud on command."
+    },
+    {
+      "type": "text",
+      "id": "ext_2_body",
+      "label": "t:tokenflow.craft.ext_2_body",
+      "default": "Cloud models and remote access stay off until you enable them."
+    },
+    {
+      "type": "text",
+      "id": "ext_3_title",
+      "label": "t:tokenflow.craft.ext_3_title",
+      "default": "Ready for overnight jobs."
+    },
+    {
+      "type": "text",
+      "id": "ext_3_body",
+      "label": "t:tokenflow.craft.ext_3_body",
+      "default": "Jobs queued on TokenFlow keep running even when you close your laptop."
+    },
+    {
+      "type": "text",
+      "id": "engine_eyebrow",
+      "label": "t:tokenflow.craft.engine_eyebrow",
+      "default": "TokenFlow Engine"
+    },
+    {
+      "type": "text",
+      "id": "viz_title",
+      "label": "t:tokenflow.craft.viz_title",
+      "default": "Effective Memory vs. Throughput"
+    },
+    {
+      "type": "text",
+      "id": "viz_footnote",
+      "label": "t:tokenflow.craft.viz_footnote",
+      "default": "Engine reference · M5 Pro 48 GB · Qwen3.6-35B-A3B · Not a device benchmark"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:tokenflow.craft.name"
+    }
+  ]
+}
+{% endschema %}

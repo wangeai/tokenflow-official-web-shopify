@@ -1,0 +1,243 @@
+{% comment %}
+  Section contract: TokenFlow Screen 4 Everyday Life Stories (#stories).
+  Tabbed 3-scene showcase (At home, At work, Overnight) with multi-resolution
+  responsive photography and floating glass status badges.
+  @example
+  Render inside templates/index.json after tokenflow-craft.
+{% endcomment %}
+
+<section id="stories" class="section-stories">
+  <div class="container">
+    <div class="story-tabs" role="group" aria-label="{{ 'tokenflow.stories.tabs_aria' | t }}">
+      <button type="button" aria-pressed="true">{{ section.settings.tab_1_label | escape }}</button>
+      <button type="button" aria-pressed="false">{{ section.settings.tab_2_label | escape }}</button>
+      <button type="button" aria-pressed="false">{{ section.settings.tab_3_label | escape }}</button>
+    </div>
+
+    <div class="stories-stack">
+      {%- comment -%} Scene 1: At home {%- endcomment -%}
+      <article class="story-row">
+        <div class="story-media-wrap">
+          <div class="story-media">
+            {% render 'tokenflow-responsive-image',
+              image: section.settings.scene_1_image,
+              asset_base: 'tf-home',
+              widths: '480,800,1344',
+              fallback_ext: 'jpg',
+              fallback_width: '800',
+              sizes: '(max-width: 1024px) 92vw, (max-width: 1600px) 52vw, 840px',
+              width: 1344,
+              height: 756,
+              alt: section.settings.scene_1_alt,
+              loading: 'lazy'
+            %}
+          </div>
+          <div class="float-card story-float">
+            <span class="signal-dot"></span>
+            <span>{{ section.settings.scene_1_badge | escape }}</span>
+            <span class="sub">· {{ section.settings.scene_1_badge_sub | escape }}</span>
+          </div>
+        </div>
+        <div class="story-copy">
+          <h2 class="story-title">{{ section.settings.scene_1_title | escape | newline_to_br }}</h2>
+          <p class="story-body">{{ section.settings.scene_1_body | escape }}</p>
+        </div>
+      </article>
+
+      {%- comment -%} Scene 2: At work {%- endcomment -%}
+      <article class="story-row reverse" hidden>
+        <div class="story-media-wrap">
+          <div class="story-media">
+            {% render 'tokenflow-responsive-image',
+              image: section.settings.scene_2_image,
+              asset_base: 'tf-studio',
+              widths: '480,800,1344',
+              fallback_ext: 'jpg',
+              fallback_width: '800',
+              sizes: '(max-width: 1024px) 92vw, (max-width: 1600px) 52vw, 840px',
+              width: 1344,
+              height: 756,
+              alt: section.settings.scene_2_alt,
+              loading: 'lazy'
+            %}
+          </div>
+          <div class="float-card story-float">
+            <span>{{ section.settings.scene_2_badge | escape }}</span>
+            <span class="sub">· {{ section.settings.scene_2_badge_sub | escape }}</span>
+          </div>
+        </div>
+        <div class="story-copy">
+          <h2 class="story-title">{{ section.settings.scene_2_title | escape | newline_to_br }}</h2>
+          <p class="story-body">{{ section.settings.scene_2_body | escape }}</p>
+        </div>
+      </article>
+
+      {%- comment -%} Scene 3: Overnight {%- endcomment -%}
+      <article class="story-row" hidden>
+        <div class="story-media-wrap">
+          <div class="story-media">
+            {% render 'tokenflow-responsive-image',
+              image: section.settings.scene_3_image,
+              asset_base: 'tf-overnight',
+              widths: '480,800,1344',
+              fallback_ext: 'jpg',
+              fallback_width: '800',
+              sizes: '(max-width: 1024px) 92vw, (max-width: 1600px) 52vw, 840px',
+              width: 1344,
+              height: 756,
+              alt: section.settings.scene_3_alt,
+              loading: 'lazy'
+            %}
+          </div>
+          <div class="float-card story-float">
+            <span class="signal-dot"></span>
+            <span>{{ section.settings.scene_3_badge | escape }}</span>
+            <span class="sub">· {{ section.settings.scene_3_badge_sub | escape }}</span>
+          </div>
+        </div>
+        <div class="story-copy">
+          <h2 class="story-title">{{ section.settings.scene_3_title | escape | newline_to_br }}</h2>
+          <p class="story-body">{{ section.settings.scene_3_body | escape }}</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:tokenflow.stories.name",
+  "tag": "div",
+  "class": "tf-section-stories",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tab_1_label",
+      "label": "t:tokenflow.stories.tab_1_label",
+      "default": "At home"
+    },
+    {
+      "type": "image_picker",
+      "id": "scene_1_image",
+      "label": "t:tokenflow.stories.scene_1_image"
+    },
+    {
+      "type": "text",
+      "id": "scene_1_alt",
+      "label": "t:tokenflow.stories.scene_1_alt",
+      "default": "Wide sunlit minimalist living room with TokenFlow on an oak sideboard powering a laptop and tablet across the room"
+    },
+    {
+      "type": "text",
+      "id": "scene_1_badge",
+      "label": "t:tokenflow.stories.scene_1_badge",
+      "default": "Whole-home AI"
+    },
+    {
+      "type": "text",
+      "id": "scene_1_badge_sub",
+      "label": "t:tokenflow.stories.scene_1_badge_sub",
+      "default": "Shared like Wi-Fi"
+    },
+    {
+      "type": "textarea",
+      "id": "scene_1_title",
+      "label": "t:tokenflow.stories.scene_1_title",
+      "default": "Set it down.\nEverything connects."
+    },
+    {
+      "type": "textarea",
+      "id": "scene_1_body",
+      "label": "t:tokenflow.stories.scene_1_body",
+      "default": "Your phone, laptop and tablet share one local AI gateway over your network."
+    },
+    {
+      "type": "text",
+      "id": "tab_2_label",
+      "label": "t:tokenflow.stories.tab_2_label",
+      "default": "At work"
+    },
+    {
+      "type": "image_picker",
+      "id": "scene_2_image",
+      "label": "t:tokenflow.stories.scene_2_image"
+    },
+    {
+      "type": "text",
+      "id": "scene_2_alt",
+      "label": "t:tokenflow.stories.scene_2_alt",
+      "default": "High-angle workspace close-up of hands coding and writing on a silver laptop beside TokenFlow"
+    },
+    {
+      "type": "text",
+      "id": "scene_2_badge",
+      "label": "t:tokenflow.stories.scene_2_badge",
+      "default": "Local routing"
+    },
+    {
+      "type": "text",
+      "id": "scene_2_badge_sub",
+      "label": "t:tokenflow.stories.scene_2_badge_sub",
+      "default": "Private by default"
+    },
+    {
+      "type": "textarea",
+      "id": "scene_2_title",
+      "label": "t:tokenflow.stories.scene_2_title",
+      "default": "Use the tools you\nalready love."
+    },
+    {
+      "type": "textarea",
+      "id": "scene_2_body",
+      "label": "t:tokenflow.stories.scene_2_body",
+      "default": "Draft, code and review documents with compatible tools. Choose which services can access your files."
+    },
+    {
+      "type": "text",
+      "id": "tab_3_label",
+      "label": "t:tokenflow.stories.tab_3_label",
+      "default": "Overnight"
+    },
+    {
+      "type": "image_picker",
+      "id": "scene_3_image",
+      "label": "t:tokenflow.stories.scene_3_image"
+    },
+    {
+      "type": "text",
+      "id": "scene_3_alt",
+      "label": "t:tokenflow.stories.scene_3_alt",
+      "default": "Low-angle nighttime walnut table with closed laptop, eyeglasses, and TokenFlow softly glowing green overnight"
+    },
+    {
+      "type": "text",
+      "id": "scene_3_badge",
+      "label": "t:tokenflow.stories.scene_3_badge",
+      "default": "Overnight mode"
+    },
+    {
+      "type": "text",
+      "id": "scene_3_badge_sub",
+      "label": "t:tokenflow.stories.scene_3_badge_sub",
+      "default": "Ready by morning"
+    },
+    {
+      "type": "textarea",
+      "id": "scene_3_title",
+      "label": "t:tokenflow.stories.scene_3_title",
+      "default": "Close your laptop.\nIt keeps working."
+    },
+    {
+      "type": "textarea",
+      "id": "scene_3_body",
+      "label": "t:tokenflow.stories.scene_3_body",
+      "default": "Queue a long task before bed. When idle, TokenFlow can organize notes for your next morning."
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:tokenflow.stories.name"
+    }
+  ]
+}
+{% endschema %}

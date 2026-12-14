@@ -1,0 +1,480 @@
+{% comment %}
+  Section contract: TokenFlow Screen 5 Product Family & Modals (#family).
+  Displays TokenFlow & Tokkey cards with responsive multi-resolution images,
+  product films, native comparison/detail dialogs, and Product JSON-LD.
+  @example
+  Render inside templates/index.json after tokenflow-stories.
+{% endcomment %}
+
+{%- liquid
+  assign wifi_video_url = 'tf-wifi.mp4' | asset_url
+  if section.settings.wifi_video != blank
+    assign first_wifi_src = section.settings.wifi_video.sources | where: 'format', 'mp4' | first
+    if first_wifi_src != blank
+      assign wifi_video_url = first_wifi_src.url
+    endif
+  endif
+
+  assign key_video_url = 'tf-key.mp4' | asset_url
+  if section.settings.key_video != blank
+    assign first_key_src = section.settings.key_video.sources | where: 'format', 'mp4' | first
+    if first_key_src != blank
+      assign key_video_url = first_key_src.url
+    endif
+  endif
+-%}
+
+<section id="family" class="section-family">
+  <div class="container">
+    <div class="section-head family-head reveal">
+      <h2 class="section-title" data-typewriter>
+        {{ section.settings.heading_line_1 | escape }}<br>
+        <span class="brand-ink">{{ section.settings.heading_accent | escape }}</span> {{ section.settings.heading_line_2_rest | escape }}
+      </h2>
+    </div>
+
+    <div class="film-links">
+      <button type="button" class="restart-film">{{ 'tokenflow.family.replay_intro' | t }}</button>
+      <button type="button" class="full-film" data-film="wifi" aria-label="{{ 'tokenflow.family.play_full_film' | t }}">
+        {% render 'tokenflow-icon', name: 'play' %}
+        {{ 'tokenflow.family.watch_film' | t }}
+      </button>
+    </div>
+
+    <div class="product-gallery reveal">
+      <article class="product-item">
+        <div class="product-stage">
+          <div class="product-frame tokenwifi-frame">
+            {% render 'tokenflow-responsive-image',
+              image: section.settings.tokenflow_image,
+              asset_base: 'tf-tokenflow',
+              widths: '480,800,1400',
+              fallback_ext: 'jpg',
+              fallback_width: '800',
+              sizes: '(max-width: 1024px) 92vw, (max-width: 1600px) 42vw, 680px',
+              width: 1400,
+              height: 1050,
+              alt: section.settings.tokenflow_alt,
+              loading: 'lazy'
+            %}
+          </div>
+          <div class="float-card product-float-card">
+            <div class="product-card-top">
+              <h3 class="product-name">{{ section.settings.tokenflow_name | escape }}</h3>
+              <span class="product-scale-label">{{ section.settings.tokenflow_scale | escape }}</span>
+            </div>
+            <p class="product-line">
+              <strong>{{ section.settings.tokenflow_lead | escape }}</strong>
+              {{ section.settings.tokenflow_desc | escape }}
+            </p>
+            <button type="button" class="quiet-link" data-open="wifi">
+              {{ 'tokenflow.family.explore_tokenflow' | t }}
+              {% render 'tokenflow-icon', name: 'arrow-right' %}
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-item">
+        <div class="product-stage">
+          <div class="product-frame tokkey-frame">
+            {% render 'tokenflow-responsive-image',
+              image: section.settings.tokkey_image,
+              asset_base: 'tf-tokkey',
+              widths: '480,800,1200',
+              fallback_ext: 'jpg',
+              fallback_width: '800',
+              sizes: '(max-width: 1024px) 92vw, (max-width: 1600px) 42vw, 680px',
+              width: 1200,
+              height: 1200,
+              alt: section.settings.tokkey_alt,
+              loading: 'lazy'
+            %}
+          </div>
+          <div class="float-card product-float-card">
+            <div class="product-card-top">
+              <h3 class="product-name">{{ section.settings.tokkey_name | escape }}</h3>
+              <span class="product-scale-label">{{ section.settings.tokkey_scale | escape }}</span>
+            </div>
+            <p class="product-line">
+              <strong>{{ section.settings.tokkey_lead | escape }}</strong>
+              {{ section.settings.tokkey_desc | escape }}
+            </p>
+            <a href="#tokkey" data-open="tokkey" class="quiet-link">
+              {{ 'tokenflow.family.explore_tokkey' | t }}
+              {% render 'tokenflow-icon', name: 'arrow-right' %}
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="fusion">
+      <button type="button" class="pill comparison" data-open="compare">
+        {{ 'tokenflow.family.compare_products' | t }}
+        {% render 'tokenflow-icon', name: 'columns-2' %}
+      </button>
+
+      {%- comment -%} Compare Dialog {%- endcomment -%}
+      <details class="reader-detail">
+        <summary>Compare products</summary>
+        <dialog id="compare" aria-labelledby="ct">
+          <button type="button" class="close circle" aria-label="{{ 'tokenflow.controls.close' | t }}" data-close>
+            {% render 'tokenflow-icon', name: 'x' %}
+          </button>
+          <div class="pad">
+            <h2 id="ct">Compare products</h2>
+            <div class="two">
+              <h3>TokenFlow</h3>
+              <h3>Tokkey</h3>
+            </div>
+            <div class="row">
+              <small>Best for</small>
+              <div class="two">
+                <div>Coding agents, long documents and shared workloads</div>
+                <div>Personal drafts, summaries and recurring tasks</div>
+              </div>
+            </div>
+            <div class="row">
+              <small>Models run</small>
+              <div class="two">
+                <div>On the TokenFlow gateway</div>
+                <div>On your Mac</div>
+              </div>
+            </div>
+            <div class="row">
+              <small>Requires</small>
+              <div class="two">
+                <div>A local network and a compatible client</div>
+                <div>Apple silicon MacBook or Mac mini with 16 GB or more</div>
+              </div>
+            </div>
+            <div class="two">
+              <button type="button" class="pill" data-open="wifi">
+                TokenFlow {% render 'tokenflow-icon', name: 'arrow-right' %}
+              </button>
+              <a class="pill" href="#tokkey" data-open="tokkey">
+                Tokkey {% render 'tokenflow-icon', name: 'arrow-right' %}
+              </a>
+            </div>
+          </div>
+        </dialog>
+      </details>
+
+      {%- comment -%} TokenFlow Detail Dialog {%- endcomment -%}
+      <details class="reader-detail">
+        <summary>TokenFlow</summary>
+        <dialog id="wifi" aria-labelledby="wifititle">
+          <button type="button" class="close circle" aria-label="{{ 'tokenflow.controls.close' | t }}" data-close>
+            {% render 'tokenflow-icon', name: 'x' %}
+          </button>
+          {% render 'tokenflow-responsive-image',
+            image: section.settings.wifi_detail_image,
+            asset_base: 'tf-wifi-detail',
+            widths: '480,960',
+            fallback_ext: 'webp',
+            fallback_width: '960',
+            sizes: '(max-width: 600px) 94vw, 560px',
+            width: 960,
+            height: 540,
+            alt: 'Silver TokenFlow local AI gateway with a rounded metal shell',
+            class: 'detail',
+            loading: 'lazy'
+          %}
+          <div class="pad">
+            <small>In development</small>
+            <h2 id="wifititle">TokenFlow</h2>
+            <p>Keep one TokenFlow gateway running at home, in the lab or at work. Computers and agents on the same network can send it tasks, even when your laptop is closed.</p>
+            <dl>
+              <div><dt>Best for</dt><dd>Coding agents, long documents and shared workloads</dd></div>
+              <div><dt>Models run</dt><dd>On the TokenFlow gateway</dd></div>
+              <div><dt>Requires</dt><dd>A local network and a compatible client</dd></div>
+            </dl>
+            <a class="pill" href="mailto:{{ section.settings.contact_email | escape }}?subject=TokenFlow%20launch%20inquiry">
+              Ask about TokenFlow {% render 'tokenflow-icon', name: 'arrow-up-right' %}
+            </a>
+            <button type="button" data-open="launch" class="plan">
+              Launch plans {% render 'tokenflow-icon', name: 'arrow-right' %}
+            </button>
+          </div>
+        </dialog>
+      </details>
+
+      {%- comment -%} Tokkey Detail Dialog {%- endcomment -%}
+      <details class="reader-detail">
+        <summary>Tokkey</summary>
+        <dialog id="tokkey" aria-label="Tokkey">
+          <button type="button" class="close circle" aria-label="{{ 'tokenflow.controls.close' | t }}" data-close>
+            {% render 'tokenflow-icon', name: 'x' %}
+          </button>
+          <div class="tokkey-dialog-body">
+            <section class="key-intro">
+              <h2>Tokkey</h2>
+              <p>Turn your Mac into a local AI computer.</p>
+              {% render 'tokenflow-responsive-image',
+                image: section.settings.tokkey_modal_image,
+                asset_base: 'tf-key',
+                widths: '440,880',
+                fallback_ext: 'webp',
+                fallback_width: '880',
+                sizes: '(max-width: 600px) 68vw, 390px',
+                width: 880,
+                height: 636,
+                alt: 'Tokkey Personal Agent Key with a silver case and transparent face',
+                loading: 'lazy'
+              %}
+              <div class="actions">
+                <a class="pill" href="mailto:{{ section.settings.contact_email | escape }}?subject=Tokkey%20launch%20inquiry">
+                  Ask about Tokkey {% render 'tokenflow-icon', name: 'arrow-up-right' %}
+                </a>
+                <button type="button" class="film circle" data-film="key" aria-label="{{ 'tokenflow.family.play_tokkey_film' | t }}">
+                  {% render 'tokenflow-icon', name: 'play' %}
+                </button>
+              </div>
+              <button type="button" class="to-spec">Check Mac compatibility ↓</button>
+            </section>
+
+            <section class="key-guide">
+              <h2>A personal agent on the Mac you own.</h2>
+              <div>
+                <article>
+                  <small>01</small>
+                  <h3>Plug in Tokkey</h3>
+                  <p>The key holds a starter model and your agent settings. Your Mac supplies the computing power.</p>
+                </article>
+                <article>
+                  <small>02</small>
+                  <h3>Run a local model</h3>
+                  <p>Start with quick replies and summaries. For longer documents or code, choose a larger model that fits your Mac’s memory.</p>
+                </article>
+                <article>
+                  <small>03</small>
+                  <h3>Keep your preferences</h3>
+                  <p>Tokkey stores your preferences and task history in encrypted memory. Restore them on your next compatible Mac.</p>
+                </article>
+              </div>
+            </section>
+
+            <section id="compatibility">
+              {% render 'tokenflow-responsive-image',
+                image: section.settings.tokkey_compat_image,
+                asset_base: 'tf-key-detail',
+                widths: '480,960',
+                fallback_ext: 'webp',
+                fallback_width: '960',
+                sizes: '(max-width: 740px) 90vw, 460px',
+                width: 960,
+                height: 802,
+                alt: 'Tokkey plugged into a MacBook',
+                loading: 'lazy'
+              %}
+              <div>
+                <h2>Will it work with my Mac?</h2>
+                <p>The first release is designed for MacBook Air, MacBook Pro and Mac mini with Apple silicon and at least 16 GB of memory.</p>
+                <p>Tokkey works independently. For shared AI across multiple devices, explore TokenFlow.</p>
+                <button type="button" class="pill" data-open="wifi">
+                  TokenFlow {% render 'tokenflow-icon', name: 'arrow-right' %}
+                </button>
+              </div>
+            </section>
+          </div>
+          <a class="official" target="_blank" rel="noopener noreferrer" href="https://tokkey.ai">tokkey.ai ↗</a>
+        </dialog>
+      </details>
+
+      {%- comment -%} Coming Soon / Launch Dialog {%- endcomment -%}
+      <details class="reader-detail">
+        <summary>Coming soon</summary>
+        <dialog id="launch" aria-labelledby="lt">
+          <button type="button" class="close circle" aria-label="{{ 'tokenflow.controls.close' | t }}" data-close>
+            {% render 'tokenflow-icon', name: 'x' %}
+          </button>
+          <div class="pad">
+            <small>Kickstarter</small>
+            <h2 id="lt">Coming soon</h2>
+            <p>Both products are planned for Kickstarter, with direct orders to follow. Pricing and shipping dates have not been announced.</p>
+            <p>CES 2027 · Eureka Park · Booth 63837</p>
+            <div class="inquiries">
+              <a class="pill" href="mailto:{{ section.settings.contact_email | escape }}?subject=TokenFlow%20launch%20inquiry">
+                Ask about TokenFlow {% render 'tokenflow-icon', name: 'arrow-up-right' %}
+              </a>
+              <a class="pill" href="mailto:{{ section.settings.contact_email | escape }}?subject=Tokkey%20launch%20inquiry">
+                Ask about Tokkey {% render 'tokenflow-icon', name: 'arrow-up-right' %}
+              </a>
+            </div>
+            <p>{{ section.settings.contact_email | escape }}</p>
+          </div>
+        </dialog>
+      </details>
+
+      {%- comment -%} Video Player Dialog {%- endcomment -%}
+      <dialog id="player">
+        <button type="button" class="close circle" aria-label="{{ 'tokenflow.controls.close' | t }}" data-close>
+          {% render 'tokenflow-icon', name: 'x' %}
+        </button>
+        <video playsinline controls preload="none"></video>
+      </dialog>
+    </div>
+  </div>
+</section>
+
+<template id="media-wifi"><source src="{{ wifi_video_url }}"></template>
+<template id="media-key"><source src="{{ key_video_url }}"></template>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": "{{ shop.url }}/#wifi",
+        "name": {{ section.settings.tokenflow_name | json }},
+        "brand": { "@id": "{{ shop.url }}/#brand" },
+        "image": {{ 'tf-wifi-og-1320w.webp' | asset_url | prepend: 'https:' | json }},
+        "description": "Keep one TokenFlow gateway running at home, in the lab or at work. Computers and agents on the same network can send it tasks, even when your laptop is closed."
+      },
+      {
+        "@type": "Product",
+        "@id": "{{ shop.url }}/#key",
+        "name": {{ section.settings.tokkey_name | json }},
+        "brand": { "@id": "{{ shop.url }}/#brand" },
+        "image": {{ 'tf-key-880w.webp' | asset_url | prepend: 'https:' | json }},
+        "description": "Plug Tokkey into your Mac to draft replies, summarize notes and pick up where you left off. Your Mac runs the models. The key stores your preferences and task history in encrypted memory."
+      }
+    ]
+  }
+</script>
+
+{% schema %}
+{
+  "name": "t:tokenflow.family.name",
+  "tag": "div",
+  "class": "tf-section-family",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "t:tokenflow.family.heading_line_1",
+      "default": "One engine."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "t:tokenflow.family.heading_accent",
+      "default": "Two ways"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2_rest",
+      "label": "t:tokenflow.family.heading_line_2_rest",
+      "default": "to own AI."
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "t:tokenflow.common.contact_email",
+      "default": "hello@tokenflow.ai"
+    },
+    {
+      "type": "image_picker",
+      "id": "tokenflow_image",
+      "label": "t:tokenflow.family.tokenflow_image"
+    },
+    {
+      "type": "text",
+      "id": "tokenflow_alt",
+      "label": "t:tokenflow.family.tokenflow_alt",
+      "default": "TokenFlow bead-blasted silver aluminum studio macro"
+    },
+    {
+      "type": "text",
+      "id": "tokenflow_name",
+      "label": "t:tokenflow.family.tokenflow_name",
+      "default": "TokenFlow"
+    },
+    {
+      "type": "text",
+      "id": "tokenflow_scale",
+      "label": "t:tokenflow.family.tokenflow_scale",
+      "default": "For homes & studios"
+    },
+    {
+      "type": "text",
+      "id": "tokenflow_lead",
+      "label": "t:tokenflow.family.tokenflow_lead",
+      "default": "Dedicated 24/7 AI for every device."
+    },
+    {
+      "type": "textarea",
+      "id": "tokenflow_desc",
+      "label": "t:tokenflow.family.tokenflow_desc",
+      "default": "One always-on hub shared across every laptop, phone, and overnight agent in your space."
+    },
+    {
+      "type": "image_picker",
+      "id": "wifi_detail_image",
+      "label": "t:tokenflow.family.wifi_detail_image"
+    },
+    {
+      "type": "video",
+      "id": "wifi_video",
+      "label": "t:tokenflow.family.wifi_video"
+    },
+    {
+      "type": "image_picker",
+      "id": "tokkey_image",
+      "label": "t:tokenflow.family.tokkey_image"
+    },
+    {
+      "type": "text",
+      "id": "tokkey_alt",
+      "label": "t:tokenflow.family.tokkey_alt",
+      "default": "Tokkey USB-C personal agent key plugged seamlessly into a Mac"
+    },
+    {
+      "type": "text",
+      "id": "tokkey_name",
+      "label": "t:tokenflow.family.tokkey_name",
+      "default": "Tokkey"
+    },
+    {
+      "type": "text",
+      "id": "tokkey_scale",
+      "label": "t:tokenflow.family.tokkey_scale",
+      "default": "For your Mac"
+    },
+    {
+      "type": "text",
+      "id": "tokkey_lead",
+      "label": "t:tokenflow.family.tokkey_lead",
+      "default": "Turn your Mac into a local AI computer."
+    },
+    {
+      "type": "textarea",
+      "id": "tokkey_desc",
+      "label": "t:tokenflow.family.tokkey_desc",
+      "default": "Plug in Tokkey to run a personal agent and local models on a compatible Mac."
+    },
+    {
+      "type": "image_picker",
+      "id": "tokkey_modal_image",
+      "label": "t:tokenflow.family.tokkey_modal_image"
+    },
+    {
+      "type": "image_picker",
+      "id": "tokkey_compat_image",
+      "label": "t:tokenflow.family.tokkey_compat_image"
+    },
+    {
+      "type": "video",
+      "id": "key_video",
+      "label": "t:tokenflow.family.key_video"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:tokenflow.family.name"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,389 @@
+{% comment %}
+  Section contract: TokenFlow Everyday Mobile & Multi-Device Showcase.
+  Interactive iMessage, Gmail, and Stripe demos across Laptop, Handset, and
+  Tablet mockups with accessible Source dialogs and privacy reassurance.
+  @example
+  Render inside templates/index.json after tokenflow-hero.
+{% endcomment %}
+
+{%- assign logo_url = 'tf-logo.svg' | asset_url -%}
+
+<div class="fusion">
+  <section id="mobile" aria-labelledby="phone-heading">
+    <h2 id="phone-heading">
+      {{ section.settings.heading_line_1 | escape }}<br>
+      {{ section.settings.heading_line_2 | escape }}
+    </h2>
+
+    <div class="apps" role="group" aria-label="{{ 'tokenflow.mobile.apps_aria' | t }}">
+      <button type="button" aria-pressed="true" data-app="0">
+        {% render 'tokenflow-icon', name: 'message-circle' %}
+        iMessage
+      </button>
+      <button type="button" aria-pressed="false" data-app="1">
+        {% render 'tokenflow-icon', name: 'mail' %}
+        Gmail
+      </button>
+      <button type="button" aria-pressed="false" data-app="2">
+        {% render 'tokenflow-icon', name: 'credit-card' %}
+        Stripe
+      </button>
+    </div>
+
+    <div class="showcase" aria-live="polite" aria-atomic="true">
+      {%- comment -%} Demo 0: iMessage {%- endcomment -%}
+      <div class="devices demo-0">
+        <div class="devices-inner">
+          <div class="laptop" aria-hidden="true">
+            <div class="laptop-ui">
+              <div class="app-bar">
+                <img class="wordmark" src="{{ logo_url }}" width="104" height="22" alt="TokenFlow" loading="lazy">
+                {% render 'tokenflow-icon', name: 'search' %}
+                {% render 'tokenflow-icon', name: 'panel-right' %}
+              </div>
+              <div class="source">
+                <span>{% render 'tokenflow-icon', name: 'message-circle' %} iMessage</span>
+                <h3>Dinner plans</h3>
+                <div class="thread"><b>Maya</b>Olive on Friday at 6:30?</div>
+                <div class="thread"><b>You</b>I finish work at 6:30.</div>
+                <div class="thread"><b>Maya</b>Let’s make it 7 then.</div>
+                <div class="thread"><b>You</b>Perfect. See you there!</div>
+              </div>
+              <aside>
+                <b>Ask TokenFlow</b>
+                <div class="query">When did we agree to meet for dinner?</div>
+                {% render 'tokenflow-icon', name: 'check-check' %} iMessage
+                <p>Friday at 7 PM, at Olive. Maya suggested meeting half an hour later.</p>
+                <div class="desktop-input">
+                  {% render 'tokenflow-icon', name: 'plus' %}
+                  {% render 'tokenflow-icon', name: 'mic' %}
+                  {% render 'tokenflow-icon', name: 'circle-arrow-up' %}
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <div class="handset">
+            <div class="glass">
+              <div class="signals">
+                9:41<i></i>
+                {% render 'tokenflow-icon', name: 'signal' %}
+                {% render 'tokenflow-icon', name: 'wifi' %}
+                {% render 'tokenflow-icon', name: 'battery-full' %}
+              </div>
+              <div class="app-bar">
+                <img class="wordmark" src="{{ logo_url }}" width="104" height="22" alt="TokenFlow" loading="lazy">
+                {% render 'tokenflow-icon', name: 'ellipsis' %}
+              </div>
+              <div class="chat">
+                <div class="ask">When did we agree to meet for dinner?</div>
+                <div class="reply">
+                  <b>{% render 'tokenflow-icon', name: 'message-circle' %} iMessage</b>
+                  Friday at 7 PM, at Olive. Maya suggested meeting half an hour later.
+                </div>
+                <div class="resolution">
+                  <b>Dinner with Maya</b>
+                  Fri, Dec 18 · 7 PM
+                  <span>{% render 'tokenflow-icon', name: 'check' %} Ready to add</span>
+                </div>
+              </div>
+              <button type="button" class="sources" data-open="source-0">
+                {% render 'tokenflow-icon', name: 'layers' %}
+                {{ 'tokenflow.mobile.view_sources' | t }}
+                {% render 'tokenflow-icon', name: 'chevron-right' %}
+              </button>
+              <div class="local">
+                {% render 'tokenflow-icon', name: 'lock-keyhole' %}
+                {{ 'tokenflow.mobile.processed_locally' | t }}
+              </div>
+            </div>
+          </div>
+
+          <div class="tablet" aria-hidden="true">
+            <div class="app-bar">
+              <img class="wordmark" src="{{ logo_url }}" width="104" height="22" alt="TokenFlow" loading="lazy">
+              iMessage
+            </div>
+            <h3>December 2026</h3>
+            <div class="month">
+              <span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+            </div>
+            <div class="record"><b>Dinner with Maya</b>Fri, Dec 18 · 7 PM</div>
+            <p>Ready to add</p>
+          </div>
+        </div>
+      </div>
+
+      <details class="reader-detail">
+        <summary>iMessage · Sample data</summary>
+        <dialog id="source-0" aria-labelledby="label-0">
+          <button type="button" class="circle close" aria-label="{{ 'tokenflow.controls.close' | t }}" data-close>
+            {% render 'tokenflow-icon', name: 'x' %}
+          </button>
+          <div class="pad">
+            <small>iMessage · Sample data</small>
+            <h2 id="label-0">Dinner plans</h2>
+            <div class="thread"><b>Maya</b>Olive on Friday at 6:30?</div>
+            <div class="thread"><b>You</b>I finish work at 6:30.</div>
+            <div class="thread"><b>Maya</b>Let’s make it 7 then.</div>
+            <div class="thread"><b>You</b>Perfect. See you there!</div>
+          </div>
+        </dialog>
+      </details>
+
+      {%- comment -%} Demo 1: Gmail {%- endcomment -%}
+      <div class="devices demo-1" hidden>
+        <div class="devices-inner">
+          <div class="laptop" aria-hidden="true">
+            <div class="laptop-ui">
+              <div class="app-bar">
+                <img class="wordmark" src="{{ logo_url }}" width="104" height="22" alt="TokenFlow" loading="lazy">
+                {% render 'tokenflow-icon', name: 'search' %}
+                {% render 'tokenflow-icon', name: 'panel-right' %}
+              </div>
+              <div class="source">
+                <span>{% render 'tokenflow-icon', name: 'mail' %} Gmail</span>
+                <h3>Studio samples</h3>
+                <div class="thread"><b>Leo Park</b>The new samples are in.</div>
+                <div class="thread"><b>Nina Chen</b>My pick is matte silver.</div>
+                <div class="thread"><b>Leo Park</b>Can you confirm by noon?</div>
+              </div>
+              <aside>
+                <b>Ask TokenFlow</b>
+                <div class="query">What does Leo need? Draft a reply.</div>
+                {% render 'tokenflow-icon', name: 'check-check' %} Gmail
+                <p>Leo needs your finish choice by noon. Here’s a draft for review.</p>
+                <div class="desktop-input">
+                  {% render 'tokenflow-icon', name: 'plus' %}
+                  {% render 'tokenflow-icon', name: 'mic' %}
+                  {% render 'tokenflow-icon', name: 'circle-arrow-up' %}
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <div class="handset">
+            <div class="glass">
+              <div class="signals">
+                9:41<i></i>
+                {% render 'tokenflow-icon', name: 'signal' %}
+                {% render 'tokenflow-icon', name: 'wifi' %}
+                {% render 'tokenflow-icon', name: 'battery-full' %}
+              </div>
+              <div class="app-bar">
+                <img class="wordmark" src="{{ logo_url }}" width="104" height="22" alt="TokenFlow" loading="lazy">
+                {% render 'tokenflow-icon', name: 'ellipsis' %}
+              </div>
+              <div class="chat">
+                <div class="ask">What does Leo need? Draft a reply.</div>
+                <div class="reply">
+                  <b>{% render 'tokenflow-icon', name: 'mail' %} Gmail</b>
+                  Leo needs your finish choice by noon. Here’s a draft for review.
+                </div>
+                <div class="resolution">
+                  <b>Draft to Leo</b>
+                  Let’s go with matte silver. Thanks, Leo!
+                  <span>{% render 'tokenflow-icon', name: 'check' %} Not sent</span>
+                </div>
+              </div>
+              <button type="button" class="sources" data-open="source-1">
+                {% render 'tokenflow-icon', name: 'layers' %}
+                {{ 'tokenflow.mobile.view_sources' | t }}
+                {% render 'tokenflow-icon', name: 'chevron-right' %}
+              </button>
+              <div class="local">
+                {% render 'tokenflow-icon', name: 'lock-keyhole' %}
+                {{ 'tokenflow.mobile.processed_locally' | t }}
+              </div>
+            </div>
+          </div>
+
+          <div class="tablet" aria-hidden="true">
+            <div class="app-bar">
+              <img class="wordmark" src="{{ logo_url }}" width="104" height="22" alt="TokenFlow" loading="lazy">
+              Gmail
+            </div>
+            <h3>Reply draft</h3>
+            <div class="mail-line">To&emsp;Leo Park</div>
+            <div class="mail-line">Re · Studio samples</div>
+            <div class="record"><b>Draft to Leo</b>Let’s go with matte silver. Thanks, Leo!</div>
+            <p>Not sent</p>
+          </div>
+        </div>
+      </div>
+
+      <details class="reader-detail">
+        <summary>Gmail · Sample data</summary>
+        <dialog id="source-1" aria-labelledby="label-1">
+          <button type="button" class="circle close" aria-label="{{ 'tokenflow.controls.close' | t }}" data-close>
+            {% render 'tokenflow-icon', name: 'x' %}
+          </button>
+          <div class="pad">
+            <small>Gmail · Sample data</small>
+            <h2 id="label-1">Studio samples</h2>
+            <div class="thread"><b>Leo Park</b>The new samples are in.</div>
+            <div class="thread"><b>Nina Chen</b>My pick is matte silver.</div>
+            <div class="thread"><b>Leo Park</b>Can you confirm by noon?</div>
+          </div>
+        </dialog>
+      </details>
+
+      {%- comment -%} Demo 2: Stripe {%- endcomment -%}
+      <div class="devices demo-2" hidden>
+        <div class="devices-inner">
+          <div class="laptop" aria-hidden="true">
+            <div class="laptop-ui">
+              <div class="app-bar">
+                <img class="wordmark" src="{{ logo_url }}" width="104" height="22" alt="TokenFlow" loading="lazy">
+                {% render 'tokenflow-icon', name: 'search' %}
+                {% render 'tokenflow-icon', name: 'panel-right' %}
+              </div>
+              <div class="source">
+                <span>{% render 'tokenflow-icon', name: 'credit-card' %} Stripe</span>
+                <h3>Today’s payments</h3>
+                <div class="thread"><b>$240.00</b>Succeeded</div>
+                <div class="thread"><b>$440.00</b>Succeeded</div>
+                <div class="thread"><b>$120.00</b>Pending</div>
+                <div class="thread"><b>$180.00</b>Succeeded</div>
+              </div>
+              <aside>
+                <b>Ask TokenFlow</b>
+                <div class="query">How much came in today? Skip pending payments.</div>
+                {% render 'tokenflow-icon', name: 'check-check' %} Stripe
+                <p>Three payments succeeded for $860 in total. One $120 payment is still pending.</p>
+                <div class="desktop-input">
+                  {% render 'tokenflow-icon', name: 'plus' %}
+                  {% render 'tokenflow-icon', name: 'mic' %}
+                  {% render 'tokenflow-icon', name: 'circle-arrow-up' %}
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <div class="handset">
+            <div class="glass">
+              <div class="signals">
+                9:41<i></i>
+                {% render 'tokenflow-icon', name: 'signal' %}
+                {% render 'tokenflow-icon', name: 'wifi' %}
+                {% render 'tokenflow-icon', name: 'battery-full' %}
+              </div>
+              <div class="app-bar">
+                <img class="wordmark" src="{{ logo_url }}" width="104" height="22" alt="TokenFlow" loading="lazy">
+                {% render 'tokenflow-icon', name: 'ellipsis' %}
+              </div>
+              <div class="chat">
+                <div class="ask">How much came in today? Skip pending payments.</div>
+                <div class="reply">
+                  <b>{% render 'tokenflow-icon', name: 'credit-card' %} Stripe</b>
+                  Three payments succeeded for $860 in total. One $120 payment is still pending.
+                </div>
+                <div class="resolution">
+                  <b>Successful payments</b>
+                  $860.00
+                  <span>{% render 'tokenflow-icon', name: 'check' %} Read only</span>
+                </div>
+              </div>
+              <button type="button" class="sources" data-open="source-2">
+                {% render 'tokenflow-icon', name: 'layers' %}
+                {{ 'tokenflow.mobile.view_sources' | t }}
+                {% render 'tokenflow-icon', name: 'chevron-right' %}
+              </button>
+              <div class="local">
+                {% render 'tokenflow-icon', name: 'lock-keyhole' %}
+                {{ 'tokenflow.mobile.processed_locally' | t }}
+              </div>
+            </div>
+          </div>
+
+          <div class="tablet" aria-hidden="true">
+            <div class="app-bar">
+              <img class="wordmark" src="{{ logo_url }}" width="104" height="22" alt="TokenFlow" loading="lazy">
+              Stripe
+            </div>
+            <h3>Today’s payments</h3>
+            <div class="bars">
+              <i style="height:42%"></i>
+              <i style="height:76%"></i>
+              <i style="height:18%"></i>
+              <i style="height:32%"></i>
+            </div>
+            <div class="record"><b>Successful payments</b>$860.00</div>
+            <p>Read only</p>
+          </div>
+        </div>
+      </div>
+
+      <details class="reader-detail">
+        <summary>Stripe · Sample data</summary>
+        <dialog id="source-2" aria-labelledby="label-2">
+          <button type="button" class="circle close" aria-label="{{ 'tokenflow.controls.close' | t }}" data-close>
+            {% render 'tokenflow-icon', name: 'x' %}
+          </button>
+          <div class="pad">
+            <small>Stripe · Sample data</small>
+            <h2 id="label-2">Today’s payments</h2>
+            <div class="thread"><b>$240.00</b>Succeeded</div>
+            <div class="thread"><b>$440.00</b>Succeeded</div>
+            <div class="thread"><b>$120.00</b>Pending</div>
+            <div class="thread"><b>$180.00</b>Succeeded</div>
+          </div>
+        </dialog>
+      </details>
+    </div>
+
+    <div class="privacy">
+      <strong>
+        {% render 'tokenflow-icon', name: 'shield-check' %}
+        {{ section.settings.privacy_title | escape }}
+      </strong>
+      <p>{{ section.settings.privacy_body | escape }}</p>
+      <span>{{ section.settings.privacy_note | escape }}</span>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "t:tokenflow.mobile.name",
+  "tag": "div",
+  "class": "tf-section-mobile",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "t:tokenflow.mobile.heading_line_1",
+      "default": "Ask from your phone."
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "t:tokenflow.mobile.heading_line_2",
+      "default": "TokenFlow runs it locally."
+    },
+    {
+      "type": "text",
+      "id": "privacy_title",
+      "label": "t:tokenflow.mobile.privacy_title",
+      "default": "You choose what to share."
+    },
+    {
+      "type": "textarea",
+      "id": "privacy_body",
+      "label": "t:tokenflow.mobile.privacy_body",
+      "default": "TokenFlow runs the model on your network. Cloud AI and remote access are off by default. Connected apps still handle data under their own privacy policies."
+    },
+    {
+      "type": "text",
+      "id": "privacy_note",
+      "label": "t:tokenflow.mobile.privacy_note",
+      "default": "Concept demo with sample data. App support is subject to change."
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:tokenflow.mobile.name"
+    }
+  ]
+}
+{% endschema %}
