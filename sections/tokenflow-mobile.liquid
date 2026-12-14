@@ -332,6 +332,18 @@
       </details>
     </div>
 
+    <div class="device-controls" role="group" aria-label="{{ 'tokenflow.mobile.devices_aria' | t }}">
+      <button type="button" data-device="0" aria-pressed="false">
+        {{ 'tokenflow.mobile.device_laptop' | t }}
+      </button>
+      <button type="button" data-device="1" aria-pressed="true">
+        {{ 'tokenflow.mobile.device_phone' | t }}
+      </button>
+      <button type="button" data-device="2" aria-pressed="false">
+        {{ 'tokenflow.mobile.device_tablet' | t }}
+      </button>
+    </div>
+
     <div class="privacy">
       <strong>
         {% render 'tokenflow-icon', name: 'shield-check' %}

@@ -405,6 +405,10 @@
     },
     "mobile": {
       "apps_aria": "App examples",
+      "devices_aria": "Device previews",
+      "device_laptop": "Laptop",
+      "device_phone": "Phone",
+      "device_tablet": "Tablet",
       "view_sources": "View sources",
       "processed_locally": "Processed locally"
     },

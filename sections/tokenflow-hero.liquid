@@ -24,14 +24,8 @@
   endif
 
   if section.settings.poster_image != blank
-    assign poster_sm = section.settings.poster_image | image_url: width: 480
-    assign poster_md = section.settings.poster_image | image_url: width: 960
-    assign poster_lg = section.settings.poster_image | image_url: width: 1440
     assign poster_xl = section.settings.poster_image | image_url: width: 2880
   else
-    assign poster_sm = 'tf-reveal-480w.webp' | asset_url
-    assign poster_md = 'tf-reveal-960w.webp' | asset_url
-    assign poster_lg = 'tf-reveal-1440w.webp' | asset_url
     assign poster_xl = 'tf-reveal-2880w.webp' | asset_url
   endif
 -%}
@@ -42,10 +36,10 @@
       {% render 'tokenflow-responsive-image',
         image: section.settings.poster_image,
         asset_base: 'tf-reveal',
-        widths: '480,960,1440,1920,2880',
+        widths: '1440,1920,2880',
         fallback_ext: 'jpg',
         fallback_width: '1440',
-        sizes: '100vw',
+        sizes: '(max-width: 740px) 320vw, 100vw',
         width: 2880,
         height: 1280,
         alt: '',
@@ -56,17 +50,25 @@
 
       <video
         id="reveal"
+        autoplay
         muted
         playsinline
-        preload="none"
-        poster="{{ poster_md }}"
-        data-poster-sm="{{ poster_sm }}"
-        data-poster-md="{{ poster_md }}"
-        data-poster-lg="{{ poster_lg }}"
+        preload="auto"
+        poster="{{ poster_xl }}"
+        data-poster-sm="{{ poster_xl }}"
+        data-poster-md="{{ poster_xl }}"
+        data-poster-lg="{{ poster_xl }}"
         data-poster-xl="{{ poster_xl }}"
         aria-label="{{ section.settings.film_title | escape }}"
         webkit-playsinline
-      ></video>
+      >
+        <source
+          src="{{ reveal_video_mobile }}"
+          type="video/mp4"
+          media="(max-width: 700px) and (orientation: portrait)"
+        >
+        <source src="{{ reveal_video_desktop }}" type="video/mp4">
+      </video>
 
       <div class="film-intro">
         <strong>{{ section.settings.film_title | escape }}</strong>
@@ -109,7 +111,7 @@
       class: 'hero-bg',
       id: 'heroBg',
       loading: 'eager',
-      fetchpriority: 'high',
+      fetchpriority: 'low',
       draggable: false
     %}
 

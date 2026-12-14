@@ -669,6 +669,9 @@ p {
   z-index: 4;
   background: #030309;
   overflow: hidden;
+}
+
+.film-layer.is-wiping {
   -webkit-mask-image: linear-gradient(transparent calc(var(--edge) - 48%), black calc(var(--edge) + 48%));
   mask-image: linear-gradient(transparent calc(var(--edge) - 48%), black calc(var(--edge) + 48%));
 }
@@ -676,19 +679,21 @@ p {
 .film-cover {
   position: absolute;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   transform: scale(1.22);
 }
 
-html:not(.reader) .film-cover {
+.film-layer.is-playing .film-cover {
   display: none;
 }
 
 #reveal {
   position: absolute;
   inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -698,6 +703,7 @@ html:not(.reader) .film-cover {
 
 .film-intro {
   position: absolute;
+  z-index: 2;
   inset: var(--top) 0 auto;
   opacity: var(--intro);
   text-align: center;
@@ -1403,7 +1409,7 @@ html:not(.reader) .film-cover {
 .fusion .month {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  width: 266px;
+  width: min(266px, 100%);
   text-align: center;
   gap: 6px 0;
 }
@@ -1420,7 +1426,7 @@ html:not(.reader) .film-cover {
 
 .fusion .record {
   margin: 20px 0 6px;
-  width: 270px;
+  width: min(270px, 100%);
 }
 
 .fusion .mail-line {
@@ -1432,7 +1438,7 @@ html:not(.reader) .film-cover {
   height: 152px;
   display: flex;
   align-items: flex-end;
-  width: 268px;
+  width: min(268px, 100%);
   gap: 16px;
   background: repeating-linear-gradient(rgb(255, 255, 255) 0, rgb(255, 255, 255) 36px, rgb(238, 238, 238) 37px, rgb(238, 238, 238) 38px);
 }
@@ -1444,6 +1450,10 @@ html:not(.reader) .film-cover {
 
 .fusion .bars i:nth-child(3) {
   background: rgb(221, 221, 221);
+}
+
+.fusion .device-controls {
+  display: none;
 }
 
 .fusion .privacy {
@@ -4026,20 +4036,101 @@ html:not(.reader) .film-cover {
 }
 
 @media (max-width: 1000px) {
-  .fusion .laptop,
-  .fusion .tablet {
-    display: none;
-  }
   .fusion .showcase {
     --stage-scale: 1;
+    width: 100%;
   }
-  .fusion .devices,
+  .fusion .devices {
+    display: block;
+    min-height: auto;
+  }
   .fusion .devices-inner {
-    min-height: 556px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: clamp(18px, 4.5vw, 32px);
+    min-height: auto;
+    transform: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-block: 18px 38px;
+    padding-inline: max(36px, calc(50% - 260px));
+  }
+  .fusion .devices-inner::-webkit-scrollbar {
+    display: none;
+  }
+  .fusion .laptop,
+  .fusion .handset,
+  .fusion .tablet {
+    position: relative;
+    inset: auto;
+    flex: 0 0 auto;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    pointer-events: auto;
+  }
+  .fusion .laptop {
+    display: block;
+    width: min(600px, calc(100vw - 72px));
+    height: 470px;
+    padding: 18px 16px 16px;
+    border-width: 10px;
+  }
+  .fusion .laptop::after {
+    bottom: -26px;
+    left: -4%;
+    width: 108%;
+    height: 18px;
+    border-radius: 3px 3px 16px 16px;
+  }
+  .fusion .laptop-ui {
+    grid-template-columns: 1fr 245px;
+  }
+  .fusion .source {
+    align-items: flex-start;
   }
   .fusion .handset {
-    width: min(286px, calc(100vw - 32px));
+    width: min(286px, calc(100vw - 56px));
     height: 546px;
+  }
+  .fusion .tablet {
+    display: block;
+    width: min(520px, calc(100vw - 72px));
+    height: 470px;
+    border-width: 14px;
+    border-radius: 26px;
+    padding: 8px 28px 20px;
+  }
+  .fusion .device-controls {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 4px auto 0;
+    padding: 3px;
+    background: rgb(243, 243, 243);
+    border-radius: 40px;
+    gap: 2px;
+  }
+  .fusion .device-controls button {
+    min-height: 44px;
+    min-width: 72px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 32px;
+    background: transparent;
+    color: rgb(85, 85, 85);
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .fusion .device-controls button[aria-pressed="true"] {
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(17, 17, 16, 0.1);
   }
   .fusion .key-guide > div {
     grid-template-columns: 1fr;
@@ -4094,9 +4185,18 @@ html:not(.reader) .film-cover {
   #reveal,
   .film-cover {
     height: 89%;
-    transform: none;
-    -webkit-mask-image: linear-gradient(black 88%, transparent);
-    mask-image: linear-gradient(black 88%, transparent);
+    transform: translate3d(0, 0, 0);
+  }
+  .film-layer::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 76%;
+    height: 15%;
+    background: linear-gradient(transparent, #030309 88%);
+    pointer-events: none;
+    z-index: 1;
   }
 
   .fusion #software {
@@ -4151,6 +4251,96 @@ html:not(.reader) .film-cover {
   }
 }
 
+/* Narrow Mobile Showcase (<= 640px) */
+@media (max-width: 640px) {
+  .fusion .devices-inner {
+    gap: 18px;
+    padding-inline: max(24px, calc(50% - 156px));
+  }
+  .fusion .laptop {
+    width: min(332px, calc(100vw - 48px));
+    height: 536px;
+    padding: 12px 10px 10px;
+    border-width: 8px;
+    border-radius: 18px 18px 3px 3px;
+  }
+  .fusion .laptop::before {
+    height: 12px;
+    width: 18%;
+    left: 41%;
+  }
+  .fusion .laptop::after {
+    bottom: -22px;
+    left: -3.5%;
+    width: 107%;
+    height: 14px;
+    border-radius: 2px 2px 12px 12px;
+  }
+  .fusion .laptop-ui {
+    grid-template-columns: 1fr;
+    grid-template-rows: 38px auto 1fr;
+    font-size: 12px;
+  }
+  .fusion .laptop .app-bar {
+    grid-column: 1;
+    padding: 0 12px;
+    gap: 10px;
+  }
+  .fusion .laptop .wordmark {
+    width: 86px;
+  }
+  .fusion .source {
+    padding: 10px 14px;
+  }
+  .fusion .source > * {
+    width: 100%;
+  }
+  .fusion .source h3 {
+    font-size: 16px;
+    margin: 5px 0 8px;
+  }
+  .fusion .source .thread {
+    padding: 5px 0;
+    font-size: 11.5px;
+    line-height: 1.28;
+  }
+  .fusion aside {
+    border-left: 0;
+    border-top: 1px solid rgb(236, 236, 234);
+    padding: 10px 14px 12px;
+  }
+  .fusion .query {
+    width: 94%;
+    margin: 8px 0 10px auto;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .fusion aside p {
+    margin: 6px 0;
+    font-size: 12px;
+    line-height: 1.38;
+  }
+  .fusion .desktop-input {
+    padding: 7px 10px;
+  }
+  .fusion .handset {
+    width: min(278px, calc(100vw - 68px));
+    height: 536px;
+  }
+  .fusion .tablet {
+    width: min(318px, calc(100vw - 48px));
+    height: 536px;
+    border-width: 12px;
+    border-radius: 24px;
+    padding: 8px 20px 18px;
+    font-size: 13.5px;
+  }
+  .fusion .tablet h3 {
+    font-size: 20px;
+    margin: 18px 0;
+  }
+}
+
 /* Ultra-Small Phones (<= 380px) */
 @media (max-width: 380px) {
   .closing-form {
@@ -4172,7 +4362,9 @@ html:not(.reader) .film-cover {
   .fusion .apps svg {
     width: 16px;
   }
-  .fusion .handset {
+  .fusion .laptop,
+  .fusion .handset,
+  .fusion .tablet {
     height: 520px;
   }
 }
@@ -4205,7 +4397,8 @@ html:not(.reader) .film-cover {
 /* ============================================================
    NO-JS READER MODE (PROGRESSIVE ENHANCEMENT BASELINE)
 ============================================================ */
-.reader-email {
+.reader-email,
+html:not(.reader) .reader-detail {
   display: none;
 }
 
@@ -4243,6 +4436,7 @@ html:not(.reader) .film-cover {
 .reader #reveal,
 .reader .film-next,
 .reader .apps,
+.reader .device-controls,
 .reader .sources,
 .reader .controls,
 .reader .story-tabs,
