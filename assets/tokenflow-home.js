@@ -219,15 +219,52 @@
       );
     }
 
-    /* Stories tabs */
+    /* Stories tabs + background preload of inactive tab images while viewing */
+    const storiesSection = $('#stories');
     const storyTabs = Array.from(document.querySelectorAll('.story-tabs button'));
     const storyRows = Array.from(document.querySelectorAll('.story-row'));
+    const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+    let storiesPreloaded = false;
+
+    function warmStoryImage(img, priority) {
+      if (!img) return;
+      if (priority) img.fetchPriority = priority;
+      if (img.loading === 'lazy') img.loading = 'eager';
+      if (typeof img.decode === 'function') {
+        const decodeImg = () => img.decode().catch(() => {});
+        if (img.complete && img.naturalWidth > 0) {
+          decodeImg();
+        } else {
+          img.addEventListener('load', decodeImg, { once: true, signal });
+        }
+      }
+    }
+
+    function preloadInactiveStories() {
+      if (storiesPreloaded || saveData) return;
+      storiesPreloaded = true;
+      for (const row of storyRows) {
+        if (!row.hidden) continue;
+        for (const img of row.querySelectorAll('img')) {
+          warmStoryImage(img, 'low');
+        }
+      }
+    }
+
     function showStory(index) {
       storyTabs.forEach((btn, i) => btn.setAttribute('aria-pressed', String(index === i)));
       storyRows.forEach((row, i) => {
-        row.hidden = index !== i;
+        const isTarget = index === i;
+        row.hidden = !isTarget;
+        if (isTarget) {
+          for (const img of row.querySelectorAll('img')) {
+            warmStoryImage(img, 'auto');
+          }
+        }
       });
+      preloadInactiveStories();
     }
+
     storyTabs.forEach((btn, index) => {
       btn.addEventListener('click', () => showStory(index), { signal });
       btn.addEventListener(
@@ -242,6 +279,28 @@
         { signal }
       );
     });
+
+    if (storiesSection && storyRows.length > 1 && !saveData && 'IntersectionObserver' in window) {
+      const storiesObs = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          storiesObs.disconnect();
+
+          const activeRow = storyRows.find((row) => !row.hidden);
+          const activeImg = activeRow ? activeRow.querySelector('img') : null;
+          if (!activeImg || activeImg.complete) {
+            preloadInactiveStories();
+          } else {
+            if (activeImg.loading === 'lazy') activeImg.loading = 'eager';
+            activeImg.addEventListener('load', preloadInactiveStories, { once: true, signal });
+            activeImg.addEventListener('error', preloadInactiveStories, { once: true, signal });
+          }
+        },
+        { rootMargin: '100px 0px', threshold: 0.01 }
+      );
+      storiesObs.observe(storiesSection);
+      observers.push(storiesObs);
+    }
 
     /* CES booking modal */
     const modal = $('#cesModal');
