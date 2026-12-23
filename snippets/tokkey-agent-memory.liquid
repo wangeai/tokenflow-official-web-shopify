@@ -1,0 +1,49 @@
+{% doc %}
+  Renders "It learns you. You decide what it keeps.": the memory saved on the key (each item with its
+  source and a Forget button), the prompt that asks before saving a preference, and a second Mac
+  showing "Welcome back" after unlock. Per the PRD, memory is opt-in, stored encrypted on the key and
+  unlocked on a trusted Mac; folders are chosen again on each Mac. Render it after tokkey-cost-compare.
+  Styles live in assets/tokkey-agent.css; Forget and Undo in assets/tokkey-agent.js.
+
+  @example
+  {% render 'tokkey-agent-memory' %}
+{% enddoc %}
+
+<section class="ag ag-memory" aria-labelledby="ag-memory-title">
+  <div class="ag-c">
+    <h2 class="ag-h" id="ag-memory-title" data-tk-words>
+      <span>It</span> <span>learns</span> <span>you.</span>
+      <span class="ag-obj ag-obj--mem" aria-hidden="true">Remember this? <b>Yes</b></span>
+      <b>You</b> <b>decide</b> <b>what</b> <b>it</b> <b>keeps</b><i class="ag-dot">.</i>
+    </h2>
+    <p class="ag-lede" data-tk-reveal>The more you work with it, the less you repeat yourself. It saves a preference only when you say yes, and it lives on your key, so it comes with you.</p>
+
+    <div class="ag-memory__grid">
+      <div class="ag-mem ag-card" data-tk-reveal data-ag-memory>
+        <div class="ag-mem__head"><h4>Saved on your key</h4><span class="ag-badge ag-badge--built">Encrypted</span></div>
+        <ul class="ag-mem__list">
+          <li class="ag-mem__item"><p>Reports: conclusion first, then the evidence.</p><small>From the Q4 review · saved Dec 2</small><button type="button">Forget</button></li>
+          <li class="ag-mem__item"><p>Keep emails to Dana short and direct.</p><small>You added this · Nov 28</small><button type="button">Forget</button></li>
+          <li class="ag-mem__item"><p>Emma's birthday is March 12. She likes tulips.</p><small>You added this · Nov 20</small><button type="button">Forget</button></li>
+          <li class="ag-mem__item"><p>Weekly sync is Mondays at 10:00.</p><small>From weekly-sync-transcript.txt · Nov 18</small><button type="button">Forget</button></li>
+        </ul>
+        <div class="ag-mem__ask" aria-hidden="true">Save this for next time? “Write report summaries in English, under 200 words.”<span><b>Save</b><em>Not now</em></span></div>
+        <p class="ag-fine">Nothing is saved without a yes. Forget something and it stops being used in future tasks.</p>
+      </div>
+
+      <div class="ag-mac2 ag-card" data-tk-reveal>
+        <div class="ag-mem__head"><h4>On another Mac</h4><span class="ag-badge ag-badge--built">Mac to Mac</span></div>
+        <div class="ag-win" aria-hidden="true">
+          <div class="ag-win__bar"><span class="ag-win__dots"><i></i><i></i><i></i></span>Tokkey · Office Mac mini<em class="ag-on">Unlocked</em></div>
+          <div class="ag-win__body">
+            <div>
+              <p class="ag-mac2__hi">Welcome back.<span>Your preferences are here. Pick the folders it can read on this Mac.</span></p>
+              <div class="ag-mac2__steps"><span class="is-done">Plugged in</span><span class="is-done">Unlocked</span><span>Choose folders</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="ag-fine">You unlock your memory on each new Mac, so a borrowed or shared computer can't read it just by having the key plugged in. Big models and your files stay on each Mac.</p>
+      </div>
+    </div>
+  </div>
+</section>

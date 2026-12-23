@@ -215,6 +215,7 @@
     "work_quickly_to_ship": "<p>Traballaremos rapidamente para enviar o teu pedido o antes posible. Unha vez que se envíe o pedido, recibirás un correo electrónico con máis información. Os prazos de entrega varían en función da túa localización.</p>"
   },
   "info": {
+    "tokkey_quickstart_url": "Used by the quickstart buttons, the header pill and the Docs links. Leave blank to use the Docs page.",
     "actions_display_style": "As iconas úsanse sempre nos móbiles",
     "applies_on_image_only": "Aplica só a imaxes",
     "aspect_ratio_adjusted": "Axustado nalgúns deseños",
@@ -246,6 +247,9 @@
     "show_physical_stores_help": "Listar tamén as localizacións marcadas como escaparate físico que teñan o produto en stock, aínda que non ofrezan a recollida."
   },
   "names": {
+    "tokkey_landing": "Tokkey landing page",
+    "tokkey_about": "Tokkey about page",
+    "tokkey_blog": "Tokkey blog page",
     "column": "Columna",
     "product_title": "Título do produto",
     "custom_liquid": "Liquid personalizado",
@@ -690,6 +694,7 @@
     "below_media": "Baixo o elemento multimedia"
   },
   "settings": {
+    "tokkey_quickstart_url": "Quickstart link",
     "accordion": "Acordeón",
     "account": "Conta",
     "actions_display_style": "Estilo do menú",
@@ -1156,6 +1161,8 @@
       "link_everyday": "Everyday link label",
       "link_products": "Products link label",
       "link_tokkey": "Tokkey link label",
+      "link_about": "About link label",
+      "link_blog": "Blog link label",
       "cta_label": "CTA button label",
       "link_software": "Software drawer link",
       "link_stories": "Use cases drawer link",

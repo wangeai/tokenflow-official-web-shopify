@@ -205,36 +205,6 @@
       observers.push(resizeObs);
     }
 
-    /* Mobile navigation drawer */
-    const linksEl = $('#links');
-    const hambEl = $('.hamb');
-    const setMenu = (open) => {
-      if (!linksEl || !hambEl) return;
-      linksEl.hidden = !open;
-      hambEl.setAttribute('aria-expanded', String(open));
-    };
-
-    document.addEventListener(
-      'click',
-      (e) => {
-        if (!linksEl || !hambEl) return;
-        const clickedHamb = Boolean(e.target.closest('.hamb'));
-        setMenu(clickedHamb && linksEl.hidden);
-      },
-      { signal }
-    );
-
-    document.addEventListener(
-      'keydown',
-      (e) => {
-        if (e.key === 'Escape' && linksEl && !linksEl.hidden) {
-          setMenu(false);
-          if (hambEl) hambEl.focus();
-        }
-      },
-      { signal }
-    );
-
     /* Tokkey modal internal compatibility scroll */
     const toSpecBtn = $('.to-spec');
     const compatEl = $('#compatibility');

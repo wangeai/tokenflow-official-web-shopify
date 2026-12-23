@@ -10,10 +10,6 @@
 {
   "layout": "tokenflow",
   "sections": {
-    "tokenflow_nav": {
-      "type": "tokenflow-nav",
-      "settings": {}
-    },
     "tokenflow_hero": {
       "type": "tokenflow-hero",
       "settings": {}
@@ -100,7 +96,6 @@
     }
   },
   "order": [
-    "tokenflow_nav",
     "tokenflow_hero",
     "tokenflow_mobile",
     "tokenflow_thesis",

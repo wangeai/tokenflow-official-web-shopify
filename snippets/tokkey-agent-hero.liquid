@@ -1,0 +1,30 @@
+{% doc %}
+  Renders the homepage hero: the hand-held key photo with the Personal Agent Key headline set in HTML
+  (the previous hero had its headline drawn into the image). Keeps id="hero" so the sticky curtain in
+  sections/tokkey-landing.liquid still pins it while the plug hero scrolls over. Below 768px the copy
+  sits above the photo. Styles live in assets/tokkey-agent.css.
+
+  @example
+  {% render 'tokkey-agent-hero' %}
+{% enddoc %}
+
+<section class="sec ag ag-hero" id="hero" aria-labelledby="ag-hero-title">
+  <div class="ag-hero__stage">
+    <picture>
+      <source media="(max-width: 768px)" srcset="{{ 'tk-dp-hand-m.webp' | asset_url }}" width="1200" height="670">
+      <img src="{{ 'tk-dp-hand.webp' | asset_url }}" width="2400" height="1340" alt="Tokkey, a small aluminum key, held between two fingers" fetchpriority="high">
+    </picture>
+    <div class="ag-hero__copy">
+      <p class="ag-hero__eye"><i aria-hidden="true"></i>Personal Agent Key</p>
+      <h1 id="ag-hero-title">Your own agent. <b>On a key.</b></h1>
+      <p class="ag-hero__sub">Plug into your Mac. It works on your files, asks before anything leaves, and remembers only what you let it.</p>
+      <div class="ag-hero__row">
+        <a class="ag-cta" href="/products/tokkey-deposit-reservation">Reserve for $5 <span aria-hidden="true">→</span></a>
+        <div class="ag-hero__facts">
+          <span class="ag-badge ag-badge--built">Model built in</span>
+          <span class="ag-badge ag-badge--built">Works offline</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

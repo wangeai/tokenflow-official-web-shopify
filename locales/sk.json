@@ -8,6 +8,14 @@
  * ------------------------------------------------------------
  */
 {
+  "tokkey_desk": {
+    "choose": "Choose a task preview",
+    "notes": "Meeting notes",
+    "contract": "Contracts",
+    "email": "Email",
+    "sensitive": "Sensitive tasks",
+    "calendar": "Calendar"
+  },
   "blocks": {
     "load_video": "Načítať video: {{ description }}",
     "sold_out": "Vypredané",

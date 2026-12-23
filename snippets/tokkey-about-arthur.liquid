@@ -1,0 +1,227 @@
+{% doc %}
+  Renders Chapter III of the Tokkey About page (Arthur): the sword hero, the hardware sheet (exploded view with
+  selectable parts, then the "Local AI. Just plug in." comparison), and the board of three real-world scenarios with
+  the FAQ. Clips render through tokkey-about-clip (MP4s in Shopify Files); scenarios 02 and 03 still use CSS mocks
+  in their 16:10 .scn-media frames until footage exists. Behaviour: TokkeySceneFx (sword), initHardware and lazy chapters in
+  assets/tokkey-about.js.
+
+  @example
+  {% render 'tokkey-about-arthur' %}
+{% enddoc %}
+<div class="chapter" id="ch3" data-img="{{ 'tk-about-king-sketch.webp' | asset_url }}">
+  <section class="scene" data-fx="sword">
+    <img class="color" data-src="{{ 'tk-about-king.webp' | asset_url }}" alt="" draggable="false" decoding="async" />
+    <img class="charcoal" data-src="{{ 'tk-about-king-sketch.webp' | asset_url }}" alt="" draggable="false" decoding="async" />
+    <div class="veil"></div>
+    <canvas class="fx-canvas"></canvas>
+    <div class="spot"></div>
+    {% render 'tokkey-about-focus-box', up: true, label: 'Made for one owner', px: 0.318, py: 0.892, pw: 0.036, ph: 0.036 %}
+  </section>
+  <div class="copy">
+    <div class="headline">
+      <div class="eyebrow">Your agent</div>
+      <h1>The sword that <em>answers</em> to one hand<span class="p">.</span></h1>
+      <p class="lede">
+        A cloud assistant works for whoever pays the subscription, under the provider's rules. Tokkey gives you an
+        agent that lives on your Mac, keeps its memory on a key you own, and does only what you allow.
+      </p>
+    </div>
+    <div class="foot"><span>Move to tilt the scene.</span><span><em>Scroll</em></span></div>
+  </div>
+  <div class="hold" aria-hidden="true"></div>
+
+  <section class="mask">
+    {% render 'tokkey-about-tear' %}
+    <div class="inner">
+      <div class="kicker">The hardware</div>
+      <h2>A future of <em>your own</em><span class="p">.</span></h2>
+
+      <div class="xv-sheet">
+        <section class="xv" data-xv aria-label="Inside Tokkey">
+          <div class="xv-stage">
+            <img
+              class="xv-img"
+              src="{{ 'tk-arthur-exploded.webp' | asset_url }}"
+              width="1440"
+              height="728"
+              loading="lazy"
+              decoding="async"
+              alt="Exploded view of Tokkey: USB-C connector and shell, controller board with the scheduling chip, memory storage module, frame, and front cap with the status light">
+            <button type="button" class="xv-hot is-main" data-xv-part="scheduler" style="--x:50%;--y:41%" aria-pressed="true">
+              <i aria-hidden="true">01</i><span>Scheduling chip</span>
+            </button>
+            <button type="button" class="xv-hot is-main" data-xv-part="memory" style="--x:55.5%;--y:60%" aria-pressed="false">
+              <i aria-hidden="true">02</i><span>Personal Memory</span>
+            </button>
+            <button type="button" class="xv-hot" data-xv-part="usb" style="--x:6%;--y:31%" aria-pressed="false">
+              <i aria-hidden="true">03</i><span>USB-C</span>
+            </button>
+            <button type="button" class="xv-hot is-left" data-xv-part="light" style="--x:91%;--y:64%" aria-pressed="false">
+              <i aria-hidden="true">04</i><span>Status light</span>
+            </button>
+          </div>
+          <div class="xv-tabs" role="group" aria-label="Parts of Tokkey">
+            <button type="button" data-xv-part="scheduler" aria-pressed="true">Scheduling chip</button>
+            <button type="button" data-xv-part="memory" aria-pressed="false">Personal Memory</button>
+            <button type="button" data-xv-part="usb" aria-pressed="false">USB-C</button>
+            <button type="button" data-xv-part="light" aria-pressed="false">Status light</button>
+          </div>
+
+          <div class="xv-body">
+            <div class="xv-detail" aria-live="polite">
+              <article data-xv-panel="scheduler">
+                <small>01 / Scheduling chip</small>
+                <h3>Keeps your agent organized.</h3>
+                <p>It decides which parts of a large model your Mac loads next, queues your agent's tasks, and asks your permission before anything leaves the Mac. The model itself runs on your Mac's own chip, so Tokkey needs no fan and no battery.</p>
+              </article>
+              <article data-xv-panel="memory" hidden>
+                <small>02 / Personal Memory</small>
+                <h3>What your agent knows about you, kept on the key.</h3>
+                <p>Preferences, people and project summaries are stored encrypted on Tokkey. Move to a new Mac or a different agent and unlock it to continue where you left off. You can see and delete every item.</p>
+              </article>
+              <article data-xv-panel="usb" hidden>
+                <small>03 / USB-C</small>
+                <h3>Plugs straight into your Mac.</h3>
+                <p>No cable, no charger, no account to create. Tokkey draws its power from the Mac and sets up the agent the first time you plug it in.</p>
+              </article>
+              <article data-xv-panel="light" hidden>
+                <small>04 / Status light</small>
+                <h3>See what your agent is doing.</h3>
+                <p>The light shows when the agent is ready, when it is working, and when it is waiting for your approval.</p>
+              </article>
+            </div>
+            <dl class="xv-specs">
+              <div><dt>Connector</dt><dd>USB-C, plugs in directly</dd></div>
+              <div><dt>Onboard storage</dt><dd>4 GB</dd></div>
+              <div><dt>Personal Memory</dt><dd>Encrypted on the key</dd></div>
+              <div><dt>Power</dt><dd>From your Mac, no battery</dd></div>
+              <div><dt>Wireless radios</dt><dd>None</dd></div>
+              <div><dt>Works with</dt><dd>Apple Silicon Macs, 16 GB+ recommended</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <div class="clip-row clip-2">
+          {% render 'tokkey-about-clip', name: 'tk-ab-key-product', alt: 'Tokkey resting on a dark desk as light moves across it', caption: '<b>The key.</b> About the size of a thumbnail, with a window onto the board inside.' %}
+          {% render 'tokkey-about-clip', name: 'tk-ab-key-hand', alt: 'Tokkey held between two fingers in front of the Tokkey app on a Mac', caption: '<b>Actual size.</b> It fits between two fingers.' %}
+        </div>
+
+        <div class="xv-plug">
+          {% render 'tokkey-plug-in', lead: 'Local AI.', title: 'Just plug in' %}
+        </div>
+
+        <div class="clip-row clip-3">
+          {% render 'tokkey-about-clip', name: 'tk-ab-plug-macbook', alt: 'Tokkey plugged into the USB-C port of a MacBook Air', caption: '<b>MacBook.</b> Into any USB-C port.' %}
+          {% render 'tokkey-about-clip', name: 'tk-ab-plug-macmini', alt: 'Tokkey plugged into the front USB-C port of a Mac mini while the Tokkey app shows Key connected', caption: '<b>Mac mini.</b> The app shows it connected.' %}
+          {% render 'tokkey-about-clip', name: 'tk-ab-desk', alt: 'A desk with a monitor showing the Tokkey app and a Mac mini with Tokkey plugged in', caption: '<b>Then leave it in.</b> It stays plugged in like any other accessory.' %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="run" aria-hidden="true"></div>
+  <div class="row">
+    <section class="board scn-board">
+      <div class="kicker">Real situations</div>
+      <h2>Three moments where cloud AI <em>lets you down</em><span class="p">.</span></h2>
+      <p class="intro">Each one is a common reason people stop short of using AI for the work that matters most. Here is what a personal agent on your own Mac does instead.</p>
+
+      <div class="scn-list">
+        <article class="scn scn-offline">
+          {% render 'tokkey-about-clip', name: 'tk-ab-confidential', class: 'scn-media scn-clip', alt: 'Tokkey held up in front of a supply agreement marked Confidential on a Mac screen' %}
+          <div class="scn-copy">
+            <small class="scn-n">01 / Confidential work</small>
+            <p class="scn-pain">“This file can't go into a chatbot.”</p>
+            <h3>Turn off Wi-Fi. Your agent still does the work.</h3>
+            <p>Contracts, board decks, medical and legal files often can't be pasted into a cloud AI. Tokkey's agent runs on your Mac, so it can read, redact and draft with the network off. Nothing is uploaded.</p>
+          </div>
+        </article>
+
+        <article class="scn scn-remote">
+          <figure class="scn-media" aria-hidden="true">
+            <div class="scn-phone">
+              <div class="scn-msg me">Send Maya the launch brief and book a review for tomorrow.</div>
+              <div class="scn-msg ag">Draft is ready. Send it?</div>
+              <div class="scn-approve"><span>Approve</span><span>Edit</span></div>
+            </div>
+            <div class="scn-mac">
+              <div class="scn-bar"><span class="led"></span><span>Working on your Mac</span></div>
+              <ol>
+                <li>Found “Launch brief v4” in Documents</li>
+                <li>Drafted the email</li>
+                <li>Waiting for your approval</li>
+                <li>Sent. Review booked for 10:30</li>
+              </ol>
+            </div>
+          </figure>
+          <div class="scn-copy">
+            <small class="scn-n">02 / Away from your desk</small>
+            <p class="scn-pain">“The files are on my Mac, and I'm not.”</p>
+            <h3>Send the task from your phone. It runs on your Mac.</h3>
+            <p>Message your agent from your iPhone. It works with the files and apps on your Mac, asks you before it sends anything, and reports back when it is done. Your Mac just needs to stay on.</p>
+          </div>
+        </article>
+
+        <article class="scn scn-memory">
+          <figure class="scn-media" aria-hidden="true">
+            <div class="scn-macs">
+              <div class="scn-screen old"><small>Old Mac</small><span>Claude Code</span></div>
+              <div class="scn-key"><b>Tokkey</b><small>Personal Memory</small></div>
+              <div class="scn-screen new"><small>New Mac</small><span class="scn-swap"><em>Codex</em><em>OpenClaw</em></span></div>
+            </div>
+            <ul class="scn-chips">
+              <li>Writes in short bullet points</li>
+              <li>Maya leads design</li>
+              <li>Q1 launch: March 12</li>
+            </ul>
+          </figure>
+          <div class="scn-copy">
+            <small class="scn-n">03 / New agent, new Mac</small>
+            <p class="scn-pain">“Every new tool makes me explain myself again.”</p>
+            <h3>Switch agents or computers. Tokkey remembers you.</h3>
+            <p>Your preferences, the people you work with and your project context are backed up, encrypted, in Tokkey's Personal Memory. Change agents or move to a new Mac and pick up where you left off. You choose what is saved.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="see-work">
+        <div class="kicker">Recorded on a Mac</div>
+        <h3>See it work, with nothing sent to the cloud.</h3>
+        <div class="clip-row clip-3">
+          {% render 'tokkey-about-clip', name: 'tk-ab-invoices', alt: 'The Tokkey app extracting fields from 100 PDF invoices into an Excel workbook, one invoice at a time', caption: '<b>100 invoices, one spreadsheet.</b> It reads each PDF and fills in the workbook.' %}
+          {% render 'tokkey-about-clip', name: 'tk-ab-meeting-notes', alt: 'The Tokkey app taking live meeting notes with a transcript during a beta launch review', caption: '<b>Meeting notes.</b> A live transcript, then decisions and follow-ups.' %}
+          {% render 'tokkey-about-clip', name: 'tk-ab-private-files', alt: 'A person at a monitor asking the Tokkey local agent about a folder of confidential documents', caption: '<b>Private files.</b> Ask questions about documents that never leave the Mac.' %}
+        </div>
+      </div>
+
+      <div class="quote">
+        <q>Whoso pulleth out this sword of this stone and anvil, is rightwise king born of all England.</q><span
+          >Inscription on the stone, Le Morte d'Arthur</span
+        >
+      </div>
+      <div class="faq">
+        <h4>Questions we hear</h4>
+        <details>
+          <summary>Does Tokkey send my data to the cloud?</summary>
+          <p>Only if you choose to. Local tasks stay on your Mac. If you send a task to a cloud model, Tokkey shows which model will get it and what will be sent, and keeps a record you can read later.</p>
+        </details>
+        <details>
+          <summary>What happens when I switch models or agents?</summary>
+          <p>Your Personal Memory stays on Tokkey, so your preferences and context carry over. Only the model or agent changes.</p>
+        </details>
+        <details>
+          <summary>Do I need to set anything up?</summary>
+          <p>No. Plug Tokkey into your Mac. It checks how much memory the Mac has, picks a model that fits, and connects it to the apps you already use.</p>
+        </details>
+        <details>
+          <summary>Which Macs does it work with?</summary>
+          <p>Apple Silicon Macs, such as a MacBook Air, MacBook Pro or Mac mini. We recommend 16 GB of memory or more. Larger models need more memory.</p>
+        </details>
+        <details>
+          <summary>Can I keep everything offline?</summary>
+          <p>Yes. Turn off the cloud route and every task runs on your Mac.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+</div>

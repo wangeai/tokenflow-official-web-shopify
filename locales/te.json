@@ -8,6 +8,14 @@
  * ------------------------------------------------------------
  */
 {
+  "tokkey_desk": {
+    "choose": "Choose a task preview",
+    "notes": "Meeting notes",
+    "contract": "Contracts",
+    "email": "Email",
+    "sensitive": "Sensitive tasks",
+    "calendar": "Calendar"
+  },
   "accessibility": {
     "account": "అకౌంట్",
     "active_filters": "యాక్టివ్ ఫిల్టర్‌లు:",

@@ -1,0 +1,20 @@
+<tokkey-gift-demo id="pick-up-tokkey">
+  <div class="gift-pair">
+    <div class="gift-photo">
+      <img src="{{ 'tk-gift-desk.webp' | asset_url }}" width="1254" height="1254" alt="Tokkey on a desk between three Apple devices">
+      <button type="button" class="gift-pick" aria-label="Connect Tokkey to the Mac mini" aria-pressed="false"></button>
+    </div>
+    <div class="gift-machine">
+    <div class="gift-photo">
+      <img src="{{ 'tk-gift-mini.webp' | asset_url }}" width="1254" height="1254" alt="Mac mini with two open ports">
+      <img class="gift-on" src="{{ 'tk-gift-connected.webp' | asset_url }}" width="1254" height="1254" alt="Tokkey connected to the Mac mini" hidden>
+      <button type="button" class="gift-unplug" aria-label="Disconnect Tokkey" hidden></button>
+    </div>
+    <div class="gift-report" hidden>
+      <span class="gift-spinner" aria-hidden="true" hidden></span>
+      <span role="status"></span>
+      <progress max="100" value="0" aria-label="Starting the local model"></progress>
+    </div>
+    </div>
+  </div>
+</tokkey-gift-demo>

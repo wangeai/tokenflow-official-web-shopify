@@ -1,0 +1,161 @@
+{% doc %}
+  Renders the scheduling-die block diagram, its three jobs, and the measured memory-budget
+  switch (RGE 1.0 / 0.5). Render it right after tokkey-coordinated-ai.
+  Styles live in assets/tokkey-hardware.css; behaviour in assets/tokkey-hardware.js.
+
+  @example
+  {% render 'tokkey-hw-inside' %}
+{% enddoc %}
+
+<section class="hw hw-inside" aria-labelledby="hw-inside-title">
+  <div class="hw-c">
+    <div class="hw-sched">
+      <div class="hw-sched__head" data-tk-reveal>
+        <h2 class="hw-h3" id="hw-inside-title">What the scheduling chip does on every token <span class="hw-tag hw-tag--green">Route → prefetch → reside</span></h2>
+      </div>
+
+      <figure class="hw-die hw-card" data-tk-reveal aria-labelledby="hw-die-cap">
+        <div class="hw-die__head"><span class="hw-mono">Functional block diagram</span><span class="hw-mono hw-dim">Not to scale</span></div>
+        <svg class="hw-die__svg" viewBox="0 18 760 378" role="img" aria-label="Scheduling die block diagram: token router, prefetch engine, memory scheduler, operator library and Personal Memory store, linked to the Mac's GPU, NPU, DRAM and SSD">
+          <g class="hw-die__wide">
+          <defs>
+            <linearGradient id="hw-pkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26272b"/><stop offset="1" stop-color="#101114"/></linearGradient>
+            <linearGradient id="hw-block" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33353a"/><stop offset="1" stop-color="#24262a"/></linearGradient>
+          </defs>
+          <g fill="#4b4d53">
+            <rect x="118" y="44" width="5" height="12" rx="1.5"/><rect x="148" y="44" width="5" height="12" rx="1.5"/><rect x="178" y="44" width="5" height="12" rx="1.5"/><rect x="208" y="44" width="5" height="12" rx="1.5"/><rect x="238" y="44" width="5" height="12" rx="1.5"/>
+            <rect x="118" y="374" width="5" height="12" rx="1.5"/><rect x="148" y="374" width="5" height="12" rx="1.5"/><rect x="178" y="374" width="5" height="12" rx="1.5"/><rect x="208" y="374" width="5" height="12" rx="1.5"/><rect x="238" y="374" width="5" height="12" rx="1.5"/>
+            <rect x="64" y="96" width="12" height="5" rx="1.5"/><rect x="64" y="146" width="12" height="5" rx="1.5"/><rect x="64" y="196" width="12" height="5" rx="1.5"/><rect x="64" y="246" width="12" height="5" rx="1.5"/><rect x="64" y="296" width="12" height="5" rx="1.5"/>
+            <rect x="684" y="96" width="12" height="5" rx="1.5"/><rect x="684" y="146" width="12" height="5" rx="1.5"/><rect x="684" y="196" width="12" height="5" rx="1.5"/><rect x="684" y="246" width="12" height="5" rx="1.5"/><rect x="684" y="296" width="12" height="5" rx="1.5"/>
+          </g>
+          <rect x="76" y="56" width="608" height="318" rx="22" fill="url(#hw-pkg)" stroke="rgba(255,255,255,.16)"/>
+          <rect x="92" y="72" width="576" height="286" rx="15" fill="#0d0e10" stroke="rgba(255,255,255,.08)"/>
+          <g font-family="'Geist Mono','JetBrains Mono',monospace" letter-spacing=".08em">
+            <rect x="110" y="92" width="200" height="92" rx="10" fill="url(#hw-block)" stroke="rgba(255,255,255,.14)"/>
+            <text x="126" y="120" fill="#fff" font-size="13" font-weight="600">TOKEN ROUTER</text>
+            <text x="126" y="140" fill="rgba(255,255,255,.5)" font-size="10">READ EXPERT GATE</text>
+            <text x="126" y="156" fill="rgba(255,255,255,.5)" font-size="10">PREDICT NEXT SET</text>
+            <rect x="330" y="92" width="200" height="92" rx="10" fill="url(#hw-block)" stroke="rgba(255,255,255,.14)"/>
+            <text x="346" y="120" fill="#fff" font-size="13" font-weight="600">PREFETCH ENGINE</text>
+            <text x="346" y="140" fill="rgba(255,255,255,.5)" font-size="10">STREAM FROM SSD</text>
+            <text x="346" y="156" fill="rgba(255,255,255,.5)" font-size="10">COMPUTE ∥ I/O</text>
+            <rect x="550" y="92" width="100" height="92" rx="10" fill="url(#hw-block)" stroke="rgba(255,255,255,.14)"/>
+            <text x="564" y="120" fill="#fff" font-size="13" font-weight="600">MEMORY</text>
+            <text x="564" y="140" fill="rgba(255,255,255,.5)" font-size="10">PERSONAL</text>
+            <text x="564" y="156" fill="rgba(255,255,255,.5)" font-size="10">ENCRYPTED</text>
+            <rect x="110" y="204" width="420" height="120" rx="10" fill="url(#hw-block)" stroke="rgba(255,255,255,.14)"/>
+            <text x="126" y="232" fill="#fff" font-size="13" font-weight="600">MEMORY SCHEDULER</text>
+            <text x="126" y="252" fill="rgba(255,255,255,.5)" font-size="10">BUDGETED RESIDENCY · EVICT BY REUSE</text>
+            <rect x="126" y="270" width="34" height="34" rx="4" fill="#9cf27a" opacity=".9"/><rect x="166" y="270" width="34" height="34" rx="4" fill="#9cf27a" opacity=".82"/><rect x="206" y="270" width="34" height="34" rx="4" fill="#9cf27a" opacity=".74"/><rect x="246" y="270" width="34" height="34" rx="4" fill="#9cf27a" opacity=".66"/><rect x="286" y="270" width="34" height="34" rx="4" fill="#9cf27a" opacity=".5"/><rect x="326" y="270" width="34" height="34" rx="4" fill="#9cf27a" opacity=".34"/><rect x="366" y="270" width="34" height="34" rx="4" fill="#3c3e44"/><rect x="406" y="270" width="34" height="34" rx="4" fill="#3c3e44"/><rect x="446" y="270" width="34" height="34" rx="4" fill="#3c3e44"/><rect x="486" y="270" width="34" height="34" rx="4" fill="#3c3e44"/>
+            <text x="126" y="318" fill="rgba(255,255,255,.42)" font-size="9">HOT · STAYS</text>
+            <text x="446" y="318" fill="rgba(255,255,255,.42)" font-size="9">COLD · SSD</text>
+            <rect x="550" y="204" width="100" height="120" rx="10" fill="url(#hw-block)" stroke="rgba(255,255,255,.14)"/>
+            <text x="562" y="232" fill="#fff" font-size="12" font-weight="600">OPERATORS</text>
+            <text x="562" y="250" fill="rgba(255,255,255,.5)" font-size="9">PHASE-AWARE</text>
+            <g fill="rgba(255,255,255,.35)"><rect x="562" y="266" width="16" height="16" rx="2"/><rect x="582" y="266" width="16" height="16" rx="2"/><rect x="602" y="266" width="16" height="16" rx="2"/><rect x="622" y="266" width="16" height="16" rx="2"/><rect x="562" y="288" width="16" height="16" rx="2"/><rect x="582" y="288" width="16" height="16" rx="2" fill="#9cf27a"/><rect x="602" y="288" width="16" height="16" rx="2"/><rect x="622" y="288" width="16" height="16" rx="2"/></g>
+            <text x="562" y="318" fill="rgba(255,255,255,.42)" font-size="9">METAL</text>
+            <rect x="110" y="338" width="540" height="1" fill="rgba(255,255,255,.1)"/>
+            <text x="110" y="356" fill="rgba(255,255,255,.4)" font-size="9">USB-C · 1 W</text>
+            <circle cx="648" cy="352" r="3" fill="#4abe18"/>
+          </g>
+          <g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.2"><path d="M76 130 H40 V80 H10"/><path d="M76 196 H40 V146 H10"/><path d="M76 262 H40 V212 H10"/></g>
+          <g fill="none" stroke="#4abe18" stroke-width="1.6" stroke-dasharray="6 8" opacity=".8">
+            <path d="M10 300 H40 V262 H76"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.4s" repeatCount="indefinite"/></path>
+            <path d="M684 130 H730 V80 H750"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.8s" repeatCount="indefinite"/></path>
+            <path d="M684 232 H730 V182 H750"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.6s" repeatCount="indefinite"/></path>
+          </g>
+          <g font-family="'Geist Mono','JetBrains Mono',monospace" font-size="9" fill="rgba(255,255,255,.4)" letter-spacing=".08em">
+            <text x="10" y="66">HOST</text><text x="10" y="76">MAC</text>
+            <text x="716" y="66">GPU</text><text x="716" y="76">NPU</text>
+            <text x="716" y="168">DRAM</text><text x="716" y="178">SSD</text>
+          </g>
+          </g>
+          {%- comment -%} Below 760px the diagram reads top to bottom instead of scrolling sideways {%- endcomment -%}
+          <g class="hw-die__tall" font-family="'Geist Mono','JetBrains Mono',monospace" letter-spacing=".08em">
+            <g fill="#4b4d53">
+              <rect x="198" y="0" width="5" height="10" rx="1.5"/><rect x="238" y="0" width="5" height="10" rx="1.5"/><rect x="278" y="0" width="5" height="10" rx="1.5"/><rect x="318" y="0" width="5" height="10" rx="1.5"/><rect x="358" y="0" width="5" height="10" rx="1.5"/>
+              <rect x="198" y="704" width="5" height="10" rx="1.5"/><rect x="238" y="704" width="5" height="10" rx="1.5"/><rect x="278" y="704" width="5" height="10" rx="1.5"/><rect x="318" y="704" width="5" height="10" rx="1.5"/><rect x="358" y="704" width="5" height="10" rx="1.5"/>
+              <rect x="146" y="120" width="10" height="5" rx="1.5"/><rect x="146" y="180" width="10" height="5" rx="1.5"/><rect x="146" y="240" width="10" height="5" rx="1.5"/><rect x="146" y="300" width="10" height="5" rx="1.5"/><rect x="146" y="360" width="10" height="5" rx="1.5"/>
+              <rect x="404" y="120" width="10" height="5" rx="1.5"/><rect x="404" y="180" width="10" height="5" rx="1.5"/><rect x="404" y="240" width="10" height="5" rx="1.5"/><rect x="404" y="300" width="10" height="5" rx="1.5"/><rect x="404" y="360" width="10" height="5" rx="1.5"/>
+            </g>
+            <rect x="156" y="12" width="248" height="690" rx="22" fill="url(#hw-pkg)" stroke="rgba(255,255,255,.16)"/>
+            <rect x="168" y="26" width="224" height="662" rx="15" fill="#0d0e10" stroke="rgba(255,255,255,.08)"/>
+            <rect x="180" y="44" width="200" height="100" rx="10" fill="url(#hw-block)" stroke="rgba(255,255,255,.14)"/>
+            <text x="196" y="78" fill="#fff" font-size="15" font-weight="600">TOKEN ROUTER</text>
+            <text x="196" y="102" fill="rgba(255,255,255,.5)" font-size="11">READ EXPERT GATE</text>
+            <text x="196" y="122" fill="rgba(255,255,255,.5)" font-size="11">PREDICT NEXT SET</text>
+            <rect x="180" y="160" width="200" height="100" rx="10" fill="url(#hw-block)" stroke="rgba(255,255,255,.14)"/>
+            <text x="196" y="194" fill="#fff" font-size="15" font-weight="600">PREFETCH ENGINE</text>
+            <text x="196" y="218" fill="rgba(255,255,255,.5)" font-size="11">STREAM FROM SSD</text>
+            <text x="196" y="238" fill="rgba(255,255,255,.5)" font-size="11">COMPUTE ∥ I/O</text>
+            <rect x="180" y="276" width="200" height="196" rx="10" fill="url(#hw-block)" stroke="rgba(255,255,255,.14)"/>
+            <text x="196" y="306" fill="#fff" font-size="15" font-weight="600">MEMORY SCHEDULER</text>
+            <text x="196" y="328" fill="rgba(255,255,255,.5)" font-size="11">BUDGETED RESIDENCY</text>
+            <text x="196" y="346" fill="rgba(255,255,255,.5)" font-size="11">EVICT BY REUSE</text>
+            <g>
+              <rect x="196" y="362" width="34" height="34" rx="4" fill="#9cf27a" opacity=".9"/><rect x="236" y="362" width="34" height="34" rx="4" fill="#9cf27a" opacity=".82"/><rect x="276" y="362" width="34" height="34" rx="4" fill="#9cf27a" opacity=".74"/><rect x="316" y="362" width="34" height="34" rx="4" fill="#9cf27a" opacity=".66"/>
+              <rect x="196" y="402" width="34" height="34" rx="4" fill="#9cf27a" opacity=".5"/><rect x="236" y="402" width="34" height="34" rx="4" fill="#9cf27a" opacity=".34"/><rect x="276" y="402" width="34" height="34" rx="4" fill="#3c3e44"/><rect x="316" y="402" width="34" height="34" rx="4" fill="#3c3e44"/>
+            </g>
+            <text x="196" y="456" fill="rgba(255,255,255,.42)" font-size="10">HOT · STAYS</text>
+            <text x="308" y="456" fill="rgba(255,255,255,.42)" font-size="10" text-anchor="end">COLD · SSD</text>
+            <rect x="180" y="488" width="200" height="116" rx="10" fill="url(#hw-block)" stroke="rgba(255,255,255,.14)"/>
+            <text x="196" y="518" fill="#fff" font-size="15" font-weight="600">OPERATORS</text>
+            <text x="196" y="540" fill="rgba(255,255,255,.5)" font-size="11">PHASE-AWARE</text>
+            <g fill="rgba(255,255,255,.35)"><rect x="196" y="552" width="18" height="18" rx="2"/><rect x="220" y="552" width="18" height="18" rx="2"/><rect x="244" y="552" width="18" height="18" rx="2"/><rect x="268" y="552" width="18" height="18" rx="2"/><rect x="292" y="552" width="18" height="18" rx="2"/><rect x="316" y="552" width="18" height="18" rx="2"/><rect x="340" y="552" width="18" height="18" rx="2"/><rect x="364" y="552" width="18" height="18" rx="2" fill="#9cf27a"/></g>
+            <text x="196" y="590" fill="rgba(255,255,255,.42)" font-size="10">METAL</text>
+            <rect x="180" y="624" width="200" height="1" fill="rgba(255,255,255,.1)"/>
+            <text x="180" y="660" fill="rgba(255,255,255,.4)" font-size="11">USB-C · 1 W</text>
+            <circle cx="364" cy="656" r="4" fill="#4abe18"/>
+            <g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.2">
+              <path d="M156 190 H128 V150 H112"/><path d="M156 300 H128 V260 H112"/><path d="M156 410 H128 V370 H112"/>
+            </g>
+            <g fill="none" stroke="#4abe18" stroke-width="1.6" stroke-dasharray="6 8" opacity=".8">
+              <path d="M112 520 H128 V470 H156"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.4s" repeatCount="indefinite"/></path>
+              <path d="M404 190 H432 V150 H448"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.8s" repeatCount="indefinite"/></path>
+              <path d="M404 300 H432 V260 H448"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.6s" repeatCount="indefinite"/></path>
+            </g>
+            <g font-size="10" fill="rgba(255,255,255,.4)">
+              <text x="112" y="136" text-anchor="end">HOST</text><text x="112" y="148" text-anchor="end">MAC</text>
+              <text x="448" y="136">GPU</text><text x="448" y="148">NPU</text>
+              <text x="448" y="246">DRAM</text><text x="448" y="258">SSD</text>
+              <text x="448" y="500">PERSONAL</text><text x="448" y="512">MEMORY</text>
+            </g>
+          </g>
+        </svg>
+        <figcaption id="hw-die-cap" class="hw-die__cap"><span>One loop per token: route, prefetch, keep the hot experts, compute.</span><span class="hw-mono hw-dim">Illustrative</span></figcaption>
+      </figure>
+
+      <div class="hw-steps">
+        <article class="hw-step" data-tk-reveal>
+          <h4>Route <em>predict, reserve</em></h4>
+          <p>A sparse MoE uses a small slice of its parameters per token. The scheduling chip reads the router and picks the next layer's experts before that layer runs.</p>
+        </article>
+        <article class="hw-step" data-tk-reveal>
+          <h4>Prefetch <em>compute ∥ I/O</em></h4>
+          <p>While the GPU works on layer N, layer N+1's experts stream in from the SSD. Compute and loading overlap instead of taking turns.</p>
+        </article>
+        <article class="hw-step" data-tk-reveal>
+          <h4>Reside <em>evict by reuse</em></h4>
+          <p>Hot experts stay, cold ones leave first. With less memory the model slows down gradually rather than stalling on page faults.</p>
+        </article>
+      </div>
+
+      <div class="hw-budget" data-tk-reveal>
+        <div class="hw-budget__head">
+          <div><span class="hw-mono hw-dim">Measured on a Mac</span><p>Qwen3.6-35B-A3B at 4-bit on an M5 Pro with 48 GB. Switch the expert-memory budget to compare prompt processing and generation.</p></div>
+          <div class="hw-seg" role="group" aria-label="Memory budget">
+            <button type="button" data-rge="1" aria-pressed="true">Full</button>
+            <button type="button" data-rge="0.5" aria-pressed="false">Half</button>
+          </div>
+        </div>
+        <div class="hw-budget__nums" aria-live="polite">
+          <div><span>Prefill</span><b><span data-rge-prefill>2,828</span><em>tok/s</em></b><i data-rge-prefill-sub>full budget</i></div>
+          <div><span>Decode</span><b><span data-rge-decode>114.0</span><em>tok/s</em></b><i data-rge-decode-sub>full budget</i></div>
+          <div><span>Prefill kept</span><b><span data-rge-kept>100</span><em>%</em></b><i data-rge-kept-sub>baseline</i></div>
+        </div>
+        <div class="hw-budget__bar" aria-hidden="true"><i data-rge-bar style="width:100%"></i></div>
+        <p class="hw-budget__note" data-rge-note>Full budget: every expert the run touched fits in memory. Apple M5 Pro, 48 GB, Qwen3.6-35B-A3B, 4-bit.</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -9,6 +9,9 @@
  */
 {
   "names": {
+    "tokkey_landing": "Tokkey landing page",
+    "tokkey_about": "Tokkey about page",
+    "tokkey_blog": "Tokkey blog page",
     "404": "404",
     "colors": "จานสี",
     "custom_section": "ส่วนที่กำหนดเอง",
@@ -171,6 +174,7 @@
     "disclosures": "การเปิดเผยข้อมูล"
   },
   "settings": {
+    "tokkey_quickstart_url": "Quickstart link",
     "alignment": "การจัดตำแหน่ง",
     "autoplay": "เล่นอัตโนมัติ",
     "background": "พื้นหลัง",
@@ -1093,6 +1097,7 @@
     "disclosures": "การเปิดเผยข้อมูล"
   },
   "info": {
+    "tokkey_quickstart_url": "Used by the quickstart buttons, the header pill and the Docs links. Leave blank to use the Docs page.",
     "video_alt_text": "โปรดอธิบายวิดีโอสำหรับผู้ใช้เทคโนโลยีความช่วยเหลือพิเศษ",
     "video_autoplay": "วิดีโอจะถูกปิดเสียงตามค่าเริ่มต้น",
     "video_external": "ใช้ URL ของ YouTube หรือ Vimeo",
@@ -1156,6 +1161,8 @@
       "link_everyday": "Everyday link label",
       "link_products": "Products link label",
       "link_tokkey": "Tokkey link label",
+      "link_about": "About link label",
+      "link_blog": "Blog link label",
       "cta_label": "CTA button label",
       "link_software": "Software drawer link",
       "link_stories": "Use cases drawer link",

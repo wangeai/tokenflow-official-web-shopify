@@ -1,0 +1,261 @@
+/* ============================================================
+   TOKENFLOW NAV · shared by the TokenFlow and Tokkey layouts
+   Loaded by sections/tokenflow-nav.liquid.
+============================================================ */
+
+/* The floating bar's bottom edge, for Tokkey content that sits or sticks under it */
+:root {
+  --tk-topnav-h: 74px;
+}
+
+/* Tokens and resets the nav needs on layouts that don't load tokenflow.css */
+.tf-section-nav {
+  --white: #FFFFFF;
+  --ink: #111110;
+  --font-display: Geist, Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: var(--font-display);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.tf-section-nav *, .tf-section-nav *::before, .tf-section-nav *::after {
+  box-sizing: border-box;
+}
+
+.tf-section-nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tf-section-nav button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.tf-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ============================================================
+   TOP NAVIGATION · FLOATING LIQUID GLASS CAPSULE
+============================================================ */
+.nav {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - clamp(16px, 3vw, 48px)), clamp(1040px, 84vw, 1380px));
+  z-index: 100;
+  height: clamp(46px, 3.2vw + 20px, 54px);
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  background: linear-gradient(
+    180deg,
+    rgba(224, 230, 238, 0.34) 0%,
+    rgba(244, 246, 250, 0.16) 48%,
+    rgba(255, 255, 255, 0.36) 100%
+  );
+  backdrop-filter: blur(12px) saturate(220%) contrast(1.04) brightness(1.03);
+  -webkit-backdrop-filter: blur(12px) saturate(220%) contrast(1.04) brightness(1.03);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow:
+    0 12px 30px rgba(17, 17, 16, 0.09),
+    0 2px 6px rgba(17, 17, 16, 0.045),
+    0 0 0 1px rgba(17, 17, 16, 0.08),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1.5px 2px rgba(17, 17, 16, 0.10),
+    inset 0 -5px 12px rgba(255, 255, 255, 0.52),
+    inset 2px 0 3px rgba(255, 255, 255, 0.78),
+    inset -2px 0 3px rgba(255, 255, 255, 0.62);
+  overflow: hidden;
+  transition: box-shadow 0.35s ease, background 0.35s ease, background-color 0.35s ease;
+}
+
+.cinema #siteNav {
+  background-color: rgba(255, 255, 255, 0.82);
+}
+
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(240px circle at var(--gx, 24%) var(--gy, 18%), rgba(255, 255, 255, 0.72), transparent 62%),
+    linear-gradient(
+      112deg,
+      rgba(255, 255, 255, 0.56) 0%,
+      rgba(255, 255, 255, 0.06) 28%,
+      rgba(196, 212, 232, 0.14) 56%,
+      rgba(255, 255, 255, 0.42) 100%
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nav::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.96) 20%, rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 0.96) 80%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.nav.scrolled {
+  background: linear-gradient(
+    180deg,
+    rgba(220, 226, 236, 0.42) 0%,
+    rgba(242, 245, 250, 0.22) 48%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+  box-shadow:
+    0 14px 36px rgba(17, 17, 16, 0.115),
+    0 3px 8px rgba(17, 17, 16, 0.05),
+    0 0 0 1px rgba(17, 17, 16, 0.095),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 2px rgba(17, 17, 16, 0.12),
+    inset 0 -5px 12px rgba(255, 255, 255, 0.56),
+    inset 2px 0 3px rgba(255, 255, 255, 0.82),
+    inset -2px 0 3px rgba(255, 255, 255, 0.68);
+}
+
+.nav-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 0 7px 0 clamp(14px, 1.8vw, 22px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(14px, 0.35vw + 12px, 16px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.brand svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+  font-size: clamp(13px, 0.25vw + 11.5px, 15px);
+  font-weight: 500;
+  color: #2E2E2B;
+}
+
+.nav-right a {
+  white-space: nowrap;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.tf-section-nav .nav-right a:hover {
+  color: var(--ink);
+  opacity: 0.72;
+}
+
+.tf-section-nav .nav-right .nav-cta {
+  height: 36px;
+  padding: 0 clamp(12px, 1.2vw, 18px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background-color: var(--ink);
+  color: var(--white);
+  font-size: clamp(12.5px, 0.2vw + 11.5px, 14px);
+  font-weight: 500;
+  box-shadow:
+    0 3px 10px rgba(17, 17, 16, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: background-color 0.2s ease, transform 0.22s var(--ease);
+}
+
+.tf-section-nav .nav-right .nav-cta:hover {
+  color: var(--white);
+  opacity: 1;
+  background-color: #292927;
+  transform: translateY(-0.5px);
+}
+
+.hamb {
+  display: none;
+  border: none;
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+.hamb svg {
+  width: 18px;
+  height: 18px;
+}
+
+#links {
+  position: fixed;
+  top: calc(max(12px, env(safe-area-inset-top)) + 58px);
+  right: max(12px, env(safe-area-inset-right));
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(17, 17, 16, 0.08);
+  z-index: 100;
+  padding: 12px 24px;
+  border-radius: 16px;
+  box-shadow: 0 18px 44px rgba(17, 17, 16, 0.14);
+  min-width: 180px;
+}
+
+#links a {
+  display: block;
+  padding: 10px 0;
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 44px;
+  line-height: 24px;
+}
+
+/* Tokkey pages are mostly dark, so the glass needs a solid enough base for the ink labels */
+.tokkey-body #siteNav {
+  background-color: rgba(255, 255, 255, 0.82);
+}
+
+@media (max-width: 740px) {
+  .hamb {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 44px;
+  }
+  .nav-right {
+    gap: 4px;
+  }
+  .nav-right a:not(.nav-cta) {
+    display: none;
+  }
+  .nav-inner {
+    padding: 0 4px 0 14px;
+  }
+}

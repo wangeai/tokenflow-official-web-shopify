@@ -1,0 +1,95 @@
+{% doc %}
+  Renders "You decide what leaves.": the three privacy modes (Local only, Ask first, Cloud allowed) with
+  what each allows, a phone approval card that can be sent or rejected, the three remote steps, and the
+  unplug band ("Pull the key. New sends stop."). Mode wording follows the PRD: Local only never falls
+  back to the cloud, and sending always needs approval. Render it before tokkey-cost-compare.
+  Styles live in assets/tokkey-agent.css; the mode switch and approval card in assets/tokkey-agent.js.
+
+  @example
+  {% render 'tokkey-agent-trust' %}
+{% enddoc %}
+
+<section class="ag ag-trust" aria-labelledby="ag-trust-title">
+  <div class="ag-c">
+    <h2 class="ag-h" id="ag-trust-title" data-tk-words>
+      <span>You</span> <span>decide</span>
+      <span class="ag-obj ag-obj--ask" aria-hidden="true"><i></i>Send?</span>
+      <b>what</b> <b>leaves</b><i class="ag-dot">.</i>
+    </h2>
+    <p class="ag-lede" data-tk-reveal>Tokkey works on your Mac first. Before anything goes to the cloud or out of your Mac, you see what it is, where it's going and what it costs.</p>
+
+    <div class="ag-trust__grid">
+      <div class="ag-modes ag-card" data-tk-reveal data-ag-modes>
+        <div class="ag-modes__head">
+          <p>Pick a mode per task</p>
+          <div class="ag-seg" role="group" aria-label="Privacy mode">
+            <button type="button" data-mode="local" aria-pressed="false">Local only</button>
+            <button type="button" data-mode="ask" aria-pressed="true">Ask first</button>
+            <button type="button" data-mode="cloud" aria-pressed="false">Cloud allowed</button>
+          </div>
+        </div>
+        <p class="ag-modes__say" data-mode-say aria-live="polite">Work runs on this Mac. If a task needs the cloud, Tokkey shows what would go, where and the cost, then waits for you.</p>
+        <ul class="ag-flow">
+          <li>Your files<span class="ag-state ag-state--on" data-row="files">Stay on this Mac</span></li>
+          <li>Cloud models<span class="ag-state ag-state--ask" data-row="cloud">Asks first</span></li>
+          <li>Sensitive details<span class="ag-state ag-state--on" data-row="mask">Masked, with preview</span></li>
+          <li>Web lookups<span class="ag-state ag-state--ask" data-row="web">Asks first</span></li>
+          <li>Sending email<span class="ag-state ag-state--ask" data-row="send">You approve each one</span></li>
+        </ul>
+        <p class="ag-fine">In every mode, anything addressed to another person waits for your approval, and Local only never switches to the cloud on its own.</p>
+      </div>
+
+      <div class="ag-phone-wrap ag-card" data-tk-reveal>
+        <div class="ag-phone">
+          <p class="ag-bub ag-bub--me">Pull the Q4 numbers into a report and email it to Dana.</p>
+          <p class="ag-bub">On it. Working on your Mac.</p>
+          <div class="ag-ok" data-ag-approve data-state="waiting">
+            <h4>Ready to send to Dana?</h4>
+            <dl>
+              <div><dt>To</dt><dd>dana@northwind.co</dd></div>
+              <div><dt>Attachment</dt><dd>Q4-review.pdf · 3 pages</dd></div>
+              <div><dt>Ran on</dt><dd>Your Mac</dd></div>
+              <div><dt>Cloud cost</dt><dd>$0.00</dd></div>
+              <div><dt>Approval expires</dt><dd>in 5 min</dd></div>
+            </dl>
+            <div class="ag-ok__btns">
+              <button type="button" class="ag-ok__no" data-approve="rejected">Don't send</button>
+              <button type="button" class="ag-ok__yes" data-approve="sent">Send</button>
+            </div>
+            <p class="ag-ok__done" aria-live="polite" data-approve-done></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ag-remote">
+      <div class="ag-card" data-tk-reveal>
+        <span class="ag-remote__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2" stroke-linecap="round"/></svg></span>
+        <h4>Ask from anywhere</h4>
+        <p>Message your agent from your iPhone. The task goes to your own Mac, not to someone else's server.</p>
+      </div>
+      <div class="ag-card" data-tk-reveal>
+        <span class="ag-remote__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 19.5h20" stroke-linecap="round"/></svg></span>
+        <h4>Your Mac does the work</h4>
+        <p>It reads only the folders you allowed and drafts the result. Your Mac needs to be awake and online.</p>
+      </div>
+      <div class="ag-card" data-tk-reveal>
+        <span class="ag-remote__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        <h4>You make the call</h4>
+        <p>You see the recipient, text and attachments. If anything changes, it asks again, and it never sends twice.</p>
+      </div>
+    </div>
+
+    <div class="ag-pull ag-card" data-tk-reveal>
+      <div class="ag-pull__vis" aria-hidden="true">
+        <span class="ag-pull__port"></span>
+        <span class="ag-pull__key"><i></i></span>
+        <span class="ag-pull__tag"><span class="is-on">Agent ready</span><span class="is-off">New sends paused</span></span>
+      </div>
+      <div>
+        <h3 class="ag-h"><span>Pull</span> <span>the</span> <span>key.</span> <b>New</b> <b>sends</b> <b>stop</b><i class="ag-dot">.</i></h3>
+        <p>Unplug Tokkey and within seconds your agent stops starting anything that leaves your Mac, and your memory locks. Work it has already saved stays saved. If something was already sent, the app shows exactly what went.</p>
+      </div>
+    </div>
+  </div>
+</section>

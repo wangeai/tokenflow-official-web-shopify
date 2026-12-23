@@ -1,0 +1,85 @@
+{% doc %}
+  Renders "Your agent, built in. Even offline.": the four things the built-in model handles from the
+  first launch (chat, searching a chosen folder, summaries with sources, notes from a meeting
+  transcript), each as a small app window. Only list tasks here that pass with the built-in model;
+  anything that needs a bigger model belongs in the everyday-tasks gallery with that badge.
+  Render it after tokkey-plug-hero. Styles live in assets/tokkey-agent.css.
+
+  @example
+  {% render 'tokkey-agent-own' %}
+{% enddoc %}
+
+<section class="ag ag-own" aria-labelledby="ag-own-title">
+  <div class="ag-c">
+    <h2 class="ag-h" id="ag-own-title" data-tk-words>
+      <span>Your</span> <span>agent,</span> <span>built</span> <span>in.</span>
+      <span class="ag-obj ag-obj--off" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.4a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/><path d="M3 3l18 18" stroke="#ff7a7a"/></svg>Wi-Fi off</span>
+      <b>Even</b> <b>offline</b><i class="ag-dot">.</i>
+    </h2>
+    <p class="ag-lede" data-tk-reveal>Tokkey ships with a model on the key. Once your Mac has set it up, these work right away, with no model to download and no account to create.</p>
+
+    <div class="ag-own__grid">
+      <article class="ag-tile ag-card" data-tk-reveal>
+        <div class="ag-tile__cap"><h3>Just talk. <span>No tabs, no sign-up.</span></h3><span class="ag-badge ag-badge--built">Built in</span></div>
+        <div class="ag-win" aria-hidden="true">
+          <div class="ag-win__bar"><span class="ag-win__dots"><i></i><i></i><i></i></span>Tokkey<em>Offline</em></div>
+          <div class="ag-win__body">
+            <p class="ag-bub ag-bub--me">hi</p>
+            <p class="ag-bub">Hi. I'm running on this Mac, offline. What are we working on today?</p>
+            <p class="ag-bub ag-bub--me">Help me plan this week's three priorities.</p>
+            <p class="ag-bub"><span class="ag-typing"><i></i><i></i><i></i></span></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="ag-tile ag-card" data-tk-reveal>
+        <div class="ag-tile__cap"><h3>Find it. <span>In the folders you choose.</span></h3><span class="ag-badge ag-badge--built">Built in</span></div>
+        <div class="ag-win" aria-hidden="true">
+          <div class="ag-win__bar"><span class="ag-win__dots"><i></i><i></i><i></i></span>Search · Projects folder<em class="ag-on">4 found</em></div>
+          <div class="ag-win__body">
+            <p class="ag-query"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg>the Lisbon venue quotes from October</p>
+            <ul class="ag-list">
+              <li><span class="ag-ico">PDF</span>Venue-quote-Alfama.pdf<small>Oct 14</small></li>
+              <li><span class="ag-ico">XLS</span>Lisbon-budget-v3.xlsx<small>Oct 18</small></li>
+              <li><span class="ag-ico">EML</span>Re: revised catering quote<small>Oct 21</small></li>
+              <li><span class="ag-ico">DOC</span>Offsite-notes.docx<small>Oct 22</small></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="ag-tile ag-card" data-tk-reveal>
+        <div class="ag-tile__cap"><h3>Summarize it. <span>Every point shows its source.</span></h3><span class="ag-badge ag-badge--built">Built in</span></div>
+        <div class="ag-win" aria-hidden="true">
+          <div class="ag-win__bar"><span class="ag-win__dots"><i></i><i></i><i></i></span>Summary · 5 documents<em>On this Mac</em></div>
+          <div class="ag-win__body">
+            <p class="ag-k">Key points</p>
+            <ul class="ag-list">
+              <li>Renewal moves to March 1, not January.<span class="ag-src">Contract.pdf · p.4</span></li>
+              <li>Two quotes conflict on delivery dates.<span class="ag-src">Quote-B.pdf · §2</span></li>
+              <li>Budget is 8% over the approved total.<span class="ag-src">Budget.xlsx · C14</span></li>
+            </ul>
+            <p class="ag-k" style="margin-top:12px">Skipped · 1 encrypted file</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="ag-tile ag-card" data-tk-reveal>
+        <div class="ag-tile__cap"><h3>Notes from the meeting. <span>Straight from your transcript.</span></h3><span class="ag-badge ag-badge--built">Built in</span></div>
+        <div class="ag-win" aria-hidden="true">
+          <div class="ag-win__bar"><span class="ag-win__dots"><i></i><i></i><i></i></span>weekly-sync-transcript.txt<em>On this Mac</em></div>
+          <div class="ag-win__body">
+            <p class="ag-k">Decisions</p>
+            <ul class="ag-list"><li>Beta launches next Friday.</li></ul>
+            <p class="ag-k" style="margin-top:10px">Next up</p>
+            <ul class="ag-list">
+              <li>Prepare the onboarding flow<small>Maya</small></li>
+              <li>Share the revised brief<small>You</small></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="ag-fine" data-tk-reveal>After the Tokkey app is installed. macOS asks you to allow the accessory once, and the first setup copies the built-in model to your Mac. Live meeting transcription is coming in an update.</p>
+  </div>
+</section>

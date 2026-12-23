@@ -190,13 +190,11 @@
       }
     })();
 
-    /* 2. Hairline Navbar & Subtle Hero Weightless Parallax */
-    const nav = document.getElementById('siteNav');
+    /* 2. Subtle Hero Weightless Parallax */
     const heroBg = document.getElementById('heroBg');
 
     function onScroll() {
       const y = window.scrollY;
-      if (nav) nav.classList.toggle('scrolled', y > 24);
       if (heroBg && !prefersReducedMotion && y < window.innerHeight * 1.2) {
         heroBg.style.setProperty('--hero-py', (y * 0.08).toFixed(1) + 'px');
       }

@@ -1,0 +1,70 @@
+{% doc %}
+  Renders Chapter II of the Tokkey About page (Archimedes): the lever hero, the "Why is it so hard to run a large
+  model" mask, and the offline-build board. Behaviour: TokkeySceneFx (lever) and TokkeyBoardMocks in assets/tokkey-about.js.
+
+  @example
+  {% render 'tokkey-about-archimedes' %}
+{% enddoc %}
+<div class="chapter" id="ch2" data-img="{{ 'tk-about-archimedes-sketch.webp' | asset_url }}">
+  <section class="scene" data-fx="lever">
+    <img class="color" data-src="{{ 'tk-about-archimedes.webp' | asset_url }}" alt="" draggable="false" decoding="async" />
+    <img class="charcoal" data-src="{{ 'tk-about-archimedes-sketch.webp' | asset_url }}" alt="" draggable="false" decoding="async" />
+    <div class="veil"></div>
+    <canvas class="fx-canvas"></canvas>
+    <div class="spot"></div>
+    {% render 'tokkey-about-focus-box', up: true, label: 'The fulcrum, on your desk', px: 0.423, py: 0.836, pw: 0.093, ph: 0.046 %}
+  </section>
+  <div class="copy">
+    <div class="headline">
+      <div class="eyebrow">Bigger models, same Mac</div>
+      <h1>A lever, long enough <em>for the world</em><span class="p">.</span></h1>
+      <p class="lede">
+        Archimedes asked for one firm place to stand. Tokkey gives your Mac one: it lets the Mac run AI models larger
+        than its memory would normally hold, and your work never goes to the cloud.
+      </p>
+      <p class="own">Give me a point to stand, and I will move it.</p>
+    </div>
+    <div class="foot"><span>Move to tilt the scene.</span><span><em>Scroll</em></span></div>
+  </div>
+  <div class="hold" aria-hidden="true"></div>
+
+  <section class="mask">
+    {% render 'tokkey-about-tear' %}
+    <div class="inner">
+      <div class="kicker" id="local-ai-lab">Inside local inference</div>
+      <h2>Why is it so hard to run a large model <em>on your Mac?</em></h2>
+      <p class="sub">
+        A chip can multiply numbers only as fast as memory delivers them. Follow one token through your Mac, then see what changes when the model outgrows its memory.
+      </p>
+      {% render 'tokkey-about-inference' %}
+    </div>
+  </section>
+
+  <div class="run" aria-hidden="true"></div>
+  <div class="row">
+    <section class="board" id="journal">
+      <div class="kicker">What it can do</div>
+      <h2>Build real things <em>with the Wi-Fi off</em><span class="p">.</span></h2>
+      <p class="intro">One prompt, one playable game, written by a large local model on a 48 GB Mac with no internet connection.</p>
+      <div class="journal-local-build">
+        {% render 'tokkey-local-build' %}
+      </div>
+      <div class="tiles">
+        <article class="tile wide journal-chart-tile">
+          <a class="journal-chart" href="{{ 'tk-laptop-capability.webp' | asset_url }}" target="_blank" rel="noopener" aria-label="Open the full-size laptop capability chart">
+            <img src="{{ 'tk-laptop-capability.webp' | asset_url }}" width="2100" height="1180" loading="lazy" decoding="async" alt="Timeline comparing cloud model releases with broadly comparable laptop models. Dashed lines indicate projections.">
+          </a>
+          <div>
+            <span class="meta-line">Where this is heading</span>
+            <h3>When does the frontier reach your laptop?</h3>
+            <p>A community analysis estimates that laptop-sized models have trailed the best cloud models by about 25 months on average, across four past comparisons. If that pace holds, its author expects GPT-5 or Claude 4-class capability on a laptop by June 2027.</p>
+            <a class="chip-link" href="https://www.reddit.com/r/LocalLLaMA/comments/1uoij3s/if_trends_hold_mythosclass_capability_may_be/" target="_blank" rel="noopener">Read the analysis on Reddit <span>↗</span></a>
+          </div>
+        </article>
+      </div>
+      <div class="quote">
+        <q>Give me a place to stand, and I will move the earth.</q><span>Archimedes, as told by Pappus of Alexandria</span>
+      </div>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,85 @@
+{% doc %}
+  Archimedes' inference walkthrough, capacity ruler and hardware evidence.
+  @example
+  {% render 'tokkey-about-inference' %}
+{% enddoc %}
+{{ 'tokkey-hardware.css' | asset_url | stylesheet_tag }}
+{{ 'tokkey-inference.css' | asset_url | stylesheet_tag }}
+<tokkey-inference class="inference-lab">
+  <section class="lab-spread">
+    <header><small>Inference</small><h3>When memory fills up, the GPU waits.</h3></header>
+    <div class="lab-flow" data-phase="0">
+      <div class="lab-pressure">
+        <div><b>70B model</b><span>≈ 40 GB needed</span></div>
+        <div class="lab-pressure-bar" aria-hidden="true"><i></i><i></i></div>
+        <div><b>16 GB memory ceiling</b><strong>24 GB over budget</strong></div>
+      </div>
+      <div class="lab-route" aria-hidden="true">
+        <div><i class="lab-bank"></i><b>Unified memory</b></div>
+        <span class="lab-link"><i></i></span>
+        <div><i class="lab-chip">GPU</i><b data-chip-state>Waiting for weights</b></div>
+        <span class="lab-link"><i></i></span>
+        <div><i class="lab-token">▸</i><b data-token-state>Token on hold</b></div>
+      </div>
+      <div class="lab-select" role="group" aria-label="Inference step">
+        <button type="button" aria-pressed="true" data-phase="0">Read weights</button>
+        <button type="button" aria-pressed="false" data-phase="1">Compute</button>
+        <button type="button" aria-pressed="false" data-phase="2">Emit token</button>
+      </div>
+      <ol class="lab-captions">
+        <li><b>Waiting for the next layer.</b> With a 40 GB model and only 16 GB of memory, some weights must stay on SSD. A runtime that streams them can continue once the missing weights arrive.</li>
+        <li><b>Apply the weights.</b> The GPU multiplies them by the current activations. Later layers repeat the process. Processing a long prompt takes substantial compute.</li>
+        <li><b>Choose the next token.</b> The final layer produces scores for possible tokens. The runtime selects one, keeps the attention cache, and starts another pass.</li>
+      </ol>
+      <div class="lab-timing">
+        <div class="lab-timing-label">Two layers of a token pass <span>Illustrative timing →</span></div>
+        <div class="lab-lane"><b>Memory</b><div><i>Read L1</i><i>Read L2</i></div></div>
+        <div class="lab-lane gpu"><b>GPU</b><div><i>Wait</i><i>Math</i><i>Wait</i><i>Math</i></div></div>
+        <p>During decoding, a large dense model reads its active weights again for each new token. The gaps on the compute lane show time spent waiting for those reads.</p>
+      </div>
+    </div>
+  </section>
+  <section class="lab-spread lab-scroll" id="model-capacity">
+    <div class="lab-pin">
+      <header><small>Capacity</small><h3>How much model fits in memory?</h3></header>
+      <div class="lab-ruler">
+        <div class="lab-chart-head"><b>Model memory at 4-bit</b><span>Approx. GB</span></div>
+        <div class="lab-plot">
+          <i class="lab-limit" aria-hidden="true"></i>
+          <b>8B parameters · ≈ 5 GB</b><div class="lab-weight small-weight"></div>
+          <b>70B parameters · ≈ 40 GB</b><div class="lab-weight large-weight"></div>
+          <div class="lab-axis"><span>0</span><span>12</span><span>24</span><span>36</span><span>48 GB</span></div>
+        </div>
+        <div class="lab-select" role="group" aria-label="Mac unified memory">
+          {% assign capacities = '16,24,36' | split: ',' %}
+          {% for gb in capacities %}<button type="button" data-gb="{{ gb }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ gb }} GB</button>{% endfor %}
+        </div>
+        <p class="lab-reading" data-reading>On a 16 GB Mac, the 8B model fits. The 70B model needs about 24 GB more.</p>
+        <details class="lab-details"><summary>How memory is estimated</summary><p>Figures include weights and approximate runtime overhead at 4-bit. Longer contexts need more cache, and macOS shares the same memory.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="lab-spread lab-price" id="mac-price-gap">
+    <header><small>Upgrade cost</small><h3>What does the extra memory cost?</h3></header>
+    <div class="lab-price-panel">
+      <div class="lab-price-hero"><div><span>Mac mini price difference</span><b aria-label="1,700 US dollars">$<span data-price-roll aria-hidden="true">1,700</span></b></div><p>Between the 16 GB and 48 GB configurations.</p></div>
+      <div class="lab-price-row">
+        <img src="{{ 'tk-gift-mini.webp' | asset_url }}" width="100" height="80" loading="lazy" alt="">
+        <div><div class="lab-price-line"><b>48 GB Mac mini</b><strong>$2,599</strong></div><div class="lab-price-track"><i></i></div></div>
+      </div>
+      <div class="lab-price-row">
+        <img src="{{ 'tk-gift-connected.webp' | asset_url }}" width="100" height="80" loading="lazy" alt="">
+        <div><div class="lab-price-line"><b>16 GB Mac mini + Tokkey</b><strong>$899 <em>+ ?</em></strong></div><div class="lab-price-track base-mac"><i></i><span>Tokkey&nbsp; ?</span></div></div>
+      </div>
+      <details class="lab-details"><summary>Price comparison details</summary><p>Illustrative US prices from the design comparison. The 48 GB configuration includes 1 TB of storage and the 16 GB configuration includes 256 GB. The $1,700 difference compares the two computers before adding Tokkey. Its price is still under wraps.</p></details>
+    </div>
+  </section>
+  <section class="lab-hardware">
+    <header><small>How Tokkey makes room</small><h3>Keep the whole model on disk. Bring the active experts to the chip.</h3>
+    <p>In a sparse mixture-of-experts model, each token uses a subset of the experts. Tokkey schedules those reads while your Mac computes the current layer.</p></header>
+    {% render 'tokkey-coordinated-ai' %}
+    {% render 'tokkey-hw-inside' %}
+  </section>
+</tokkey-inference>
+<script src="{{ 'tokkey-hardware.js' | asset_url }}" defer></script>
+<script src="{{ 'tokkey-inference.js' | asset_url }}" defer></script>

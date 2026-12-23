@@ -1,0 +1,34 @@
+{% doc %}
+  Shows how a cloud request becomes on-device inference before the Three Gifts spread.
+  @example
+  {% render 'tokkey-about-compute' %}
+{% enddoc %}
+{{ 'tokkey-compute.css' | asset_url | stylesheet_tag }}
+<tokkey-compute id="local-ai" aria-label="Where your AI runs" role="region">
+  <div class="compute-frame">
+    <div class="compute-art" aria-hidden="true">
+      <div class="compute-route"></div>
+      <div class="compute-card compute-device">
+        <span>Your device</span>
+        <svg viewBox="0 0 100 70"><rect x="15" y="10" width="70" height="45" rx="4"/><path d="M6 56h88l-4 5H10z"/></svg>
+      </div>
+      <div class="compute-card compute-server">
+        <span>Data center</span>
+        <svg viewBox="0 0 90 130"><path d="M24 49a10 10 0 0 1 0-20 14 14 0 0 1 27-6 10 10 0 0 1 15 10 8 8 0 0 1-2 16Z"/><rect x="12" y="64" width="66" height="14" rx="4"/><rect x="12" y="84" width="66" height="14" rx="4"/><rect x="12" y="104" width="66" height="14" rx="4"/><path stroke-dasharray="1 4" d="M58 71h14m-14 20h14m-14 20h14"/></svg>
+      </div>
+      <div class="compute-orbit"></div>
+    </div>
+    <div class="compute-copy">
+      <article>
+        <h2>Cloud AI runs on <em>someone else’s computer</em><b>.</b></h2>
+        <p>Ask a cloud assistant a question and your prompt travels to a data center. A processor there runs the model and sends the answer back. That computing time is part of what your subscription or per-token fee pays for.</p>
+      </article>
+      <article>
+        <h2>What if the answer came from <em>your computer</em><b>?</b></h2>
+        <p>Your computer already has processing power. With a local model, it can answer on your desk. Your prompt stays with you, and each reply uses your own compute.</p>
+        <aside><img class="compute-key" src="{{ 'tk-gift-key.webp' | asset_url }}" alt="" width="56" height="58"> Tokkey, lets AI belong to you</aside>
+      </article>
+    </div>
+  </div>
+</tokkey-compute>
+<script src="{{ 'tokkey-compute.js' | asset_url }}" defer></script>

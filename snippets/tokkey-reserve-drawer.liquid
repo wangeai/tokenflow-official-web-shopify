@@ -1,0 +1,334 @@
+{% doc %}
+  Renders the reserve drawer: a panel that opens from the left when any link to the deposit reservation product is
+  clicked, so visitors can review the $5 deposit and pay without leaving the page. At 1200px and up it sits in the
+  page's left gutter (--navw) as a non-modal panel; below that it slides over the page as a modal sheet.
+  Shopify checkout cannot be framed, so "Pay" uses a cart permalink to checkout, and the dynamic checkout buttons
+  (Shop Pay, Apple Pay, Google Pay) pay in a popup or system sheet. Behaviour: assets/tokkey-reserve-drawer.js.
+
+  @example
+  {% render 'tokkey-reserve-drawer' %}
+{% enddoc %}
+{%- liquid
+  assign reserve = all_products['tokkey-deposit-reservation']
+  assign variant = reserve.selected_or_first_available_variant
+  assign price = reserve.price | default: 500 | money_without_trailing_zeros
+-%}
+{%- if variant -%}
+<dialog class="rsv" id="tk-reserve" aria-labelledby="tk-reserve-title" data-reserve-drawer data-product-path="{{ reserve.url | default: '/products/tokkey-deposit-reservation' }}">
+  <div class="rsv-head">
+    <span class="rsv-eye"><i></i>Reservations open</span>
+    <button type="button" class="rsv-x" data-reserve-close aria-label="Close">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+    </button>
+  </div>
+
+  <div class="rsv-body">
+    {%- if reserve.featured_image -%}
+      <img class="rsv-img" data-src="{{ reserve.featured_image | image_url: width: 720 }}" width="720" height="450" decoding="async" alt="Tokkey plugged into a Mac">
+    {%- endif -%}
+
+    <h2 class="rsv-title" id="tk-reserve-title">Reserve Tokkey for <b>{{ price }}</b></h2>
+    <p class="rsv-lede">Your deposit locks in the <b>US$129</b> VIP price on Kickstarter. Retail will be US$189.</p>
+
+    <ol class="rsv-steps">
+      <li><b>Reserve for {{ price }} today</b><span>Keep the confirmation email.</span></li>
+      <li><b>Pledge on Kickstarter</b><span>We email you the link at launch. Use the same email.</span></li>
+      <li><b>Get US$25 back</b><span>Your deposit plus a US$20 VIP adjustment, after the campaign is funded.</span></li>
+    </ol>
+
+    <ul class="rsv-terms">
+      <li>Only {{ price }} is charged today.</li>
+      <li>Unused reservations can be canceled for a full refund.</li>
+      <li>This is a deposit, not a pledge. No device ships with it.</li>
+    </ul>
+  </div>
+
+  <div class="rsv-foot">
+    {%- form 'product', reserve, class: 'rsv-express', data-type: 'add-to-cart-form' -%}
+      <input type="hidden" name="id" value="{{ variant.id }}">
+      {{ form | payment_button }}
+    {%- endform -%}
+    <a class="rsv-pay" href="{{ routes.cart_url }}/{{ variant.id }}:1">
+      <span class="led" aria-hidden="true"></span>Pay {{ price }} deposit
+    </a>
+    <p class="rsv-fine">
+      Secure checkout by Shopify. <a href="/pages/reservation-terms">Reservation terms</a>
+    </p>
+  </div>
+</dialog>
+<script src="{{ 'tokkey-reserve-drawer.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% stylesheet %}
+  .rsv {
+    --rsv-w: min(400px, calc(100vw - 24px));
+    --rsv-ink: #16120e;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    width: var(--rsv-w);
+    max-width: none;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0 12px 12px 0;
+    background: #f3f0e8;
+    color: var(--rsv-ink);
+    font: 400 14px/1.5 Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    box-shadow: 0 30px 80px rgb(0 0 0 / 0.45);
+    transform: translateX(-104%);
+    transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.42s;
+    visibility: hidden;
+  }
+
+  .rsv:not([open]) {
+    display: none;
+  }
+
+  .rsv.is-in {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .rsv::backdrop {
+    background: rgb(10 8 7 / 0);
+    transition: background 0.3s;
+  }
+
+  .rsv.is-in::backdrop {
+    background: rgb(10 8 7 / 0.55);
+  }
+
+  /* Wide screens: the panel fills the page's left gutter, under the nav bar, without covering the content */
+  @media (min-width: 1200px) {
+    .rsv {
+      --rsv-w: calc(340px - 32px);
+      inset: calc(var(--tk-topnav-h, 76px) + 8px) auto 16px 16px;
+      border-radius: 8px;
+      box-shadow: 0 30px 70px rgb(0 0 0 / 0.4);
+    }
+  }
+
+  .rsv-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 14px 10px 18px;
+  }
+
+  .rsv-eye {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 500 11px 'Commit Mono', 'Courier New', monospace;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgb(22 18 14 / 0.55);
+  }
+
+  .rsv-eye i,
+  .rsv-pay .led {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4abe18;
+  }
+
+  .rsv-x {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(22 18 14 / 0.06);
+    color: var(--rsv-ink);
+    cursor: pointer;
+  }
+
+  .rsv-x:hover {
+    background: rgb(22 18 14 / 0.12);
+  }
+
+  .rsv-x svg {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .rsv-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 18px 12px;
+  }
+
+  .rsv-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #1d1b18;
+  }
+
+  .rsv-title {
+    margin: 16px 0 6px;
+    font: 600 24px/1.1 Inter, sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  .rsv-title b {
+    color: #c9500e;
+  }
+
+  .rsv-lede {
+    margin: 0;
+    color: rgb(22 18 14 / 0.7);
+  }
+
+  .rsv-lede b {
+    color: var(--rsv-ink);
+  }
+
+  .rsv-steps {
+    display: grid;
+    gap: 10px;
+    margin: 16px 0 0;
+    padding: 14px 0 0;
+    border-top: 1px solid rgb(22 18 14 / 0.1);
+    list-style: none;
+    counter-reset: rsv;
+  }
+
+  .rsv-steps li {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    column-gap: 10px;
+    counter-increment: rsv;
+  }
+
+  .rsv-steps li::before {
+    content: counter(rsv);
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #e4ddcf;
+    font: 500 11px 'Commit Mono', monospace;
+  }
+
+  .rsv-steps b {
+    font-weight: 600;
+  }
+
+  .rsv-steps span {
+    font-size: 13px;
+    color: rgb(22 18 14 / 0.6);
+  }
+
+  .rsv-terms {
+    display: grid;
+    gap: 4px;
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border-radius: 6px;
+    background: #e9e4d8;
+    list-style: none;
+    font-size: 13px;
+    color: rgb(22 18 14 / 0.72);
+  }
+
+  .rsv-terms li {
+    display: grid;
+    grid-template-columns: 16px 1fr;
+    gap: 6px;
+  }
+
+  .rsv-terms li::before {
+    content: '✓';
+    color: #3f7a2a;
+  }
+
+  .rsv-foot {
+    display: grid;
+    gap: 8px;
+    padding: 12px 18px 16px;
+    border-top: 1px solid rgb(22 18 14 / 0.08);
+  }
+
+  .rsv-express {
+    margin: 0;
+  }
+
+  .rsv-express:empty,
+  .rsv-express:not(:has(.shopify-payment-button)) {
+    display: none;
+  }
+
+  .rsv-express .shopify-payment-button__button {
+    min-height: 46px;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .rsv-express .shopify-payment-button__more-options {
+    display: none;
+  }
+
+  .rsv-pay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    border-radius: 999px;
+    background: #16120e;
+    color: #f4efe7;
+    font: 600 15px Inter, sans-serif;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .rsv-pay:hover {
+    background: #2f2a24;
+  }
+
+  .rsv-pay:focus-visible,
+  .rsv-x:focus-visible {
+    outline: 2px solid #c9500e;
+    outline-offset: 2px;
+  }
+
+  .rsv-fine {
+    margin: 0;
+    text-align: center;
+    font-size: 12px;
+    color: rgb(22 18 14 / 0.55);
+  }
+
+  .rsv-fine a {
+    color: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rsv,
+    .rsv.is-in,
+    .rsv::backdrop {
+      transition: none;
+    }
+  }
+{% endstylesheet %}

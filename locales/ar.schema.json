@@ -215,6 +215,7 @@
     "work_quickly_to_ship": "<p>سنعمل بسرعة لشحن طلبك في أقرب وقت ممكن. بمجرد شحن طلبك، ستتلقى رسالة بريد إلكتروني تحتوي على مزيد من المعلومات. تختلف أوقات التوصيل حسب موقعك.</p>"
   },
   "info": {
+    "tokkey_quickstart_url": "Used by the quickstart buttons, the header pill and the Docs links. Leave blank to use the Docs page.",
     "actions_display_style": "تُستخدم الأيقونات دائماً على الهاتف المحمول",
     "applies_on_image_only": "ينطبق على الصور فقط",
     "aspect_ratio_adjusted": "معدل في بعض التخطيطات",
@@ -246,6 +247,9 @@
     "show_physical_stores_help": "إدراج المواقع المحددة كواجهة متجر فعلية والتي يتوفر فيها المنتج في المخزون أيضًا، حتى عندما لا توفر استلام الطلب."
   },
   "names": {
+    "tokkey_landing": "Tokkey landing page",
+    "tokkey_about": "Tokkey about page",
+    "tokkey_blog": "Tokkey blog page",
     "column": "عمود",
     "product_title": "عنوان المنتج",
     "custom_liquid": "Liquid مخصص",
@@ -690,6 +694,7 @@
     "below_media": "أسفل الوسائط"
   },
   "settings": {
+    "tokkey_quickstart_url": "Quickstart link",
     "accordion": "أكورديون",
     "account": "حساب",
     "actions_display_style": "نمط القائمة",
@@ -1156,6 +1161,8 @@
       "link_everyday": "Everyday link label",
       "link_products": "Products link label",
       "link_tokkey": "Tokkey link label",
+      "link_about": "About link label",
+      "link_blog": "Blog link label",
       "cta_label": "CTA button label",
       "link_software": "Software drawer link",
       "link_stories": "Use cases drawer link",

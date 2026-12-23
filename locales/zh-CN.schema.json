@@ -9,6 +9,9 @@
  */
 {
   "names": {
+    "tokkey_landing": "Tokkey landing page",
+    "tokkey_about": "Tokkey about page",
+    "tokkey_blog": "Tokkey blog page",
     "404": "404",
     "colors": "调色板",
     "custom_section": "自定义分区",
@@ -171,6 +174,7 @@
     "disclosures": "披露信息"
   },
   "settings": {
+    "tokkey_quickstart_url": "Quickstart link",
     "alignment": "对齐方式",
     "autoplay": "自动播放",
     "background": "背景",
@@ -1093,6 +1097,7 @@
     "disclosures": "披露信息"
   },
   "info": {
+    "tokkey_quickstart_url": "Used by the quickstart buttons, the header pill and the Docs links. Leave blank to use the Docs page.",
     "video_alt_text": "为使用辅助技术的用户描述视频",
     "video_autoplay": "视频将默认静音",
     "video_external": "使用 YouTube 或 Vimeo URL",
@@ -1156,6 +1161,8 @@
       "link_everyday": "Everyday link label",
       "link_products": "Products link label",
       "link_tokkey": "Tokkey link label",
+      "link_about": "About link label",
+      "link_blog": "Blog link label",
       "cta_label": "CTA button label",
       "link_software": "Software drawer link",
       "link_stories": "Use cases drawer link",

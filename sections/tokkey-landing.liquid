@@ -1,0 +1,97 @@
+{% comment %}
+  Section contract.
+  Tokkey homepage landing page, ordered as the Personal Agent Key story: own (works on first use),
+  delegate (tasks, then bigger models), stay in charge (privacy, approvals, remote, cost), yours
+  (memory), why a key, film, deposit, and specs. The agent blocks share assets/tokkey-agent.css and
+  assets/tokkey-agent.js, loaded once here.
+  Images live in Shopify Admin > Files and are referenced with `file_url`.
+  Styles come from `assets/tokkey.css`, loaded by `layout/tokkey.liquid`.
+  @example
+  <!-- templates/page.tokkey.json renders this section with "layout": "tokkey" -->
+{% endcomment %}
+
+<div class="tokkey-landing">
+  {{ 'tokkey-agent.css' | asset_url | stylesheet_tag }}
+  <main class="lp">
+    {%- comment -%} Curtain wrapper: bounds the hero's sticky pin so it releases once the plug hero has covered it {%- endcomment -%}
+    <div class="tk-curtain">
+    {% render 'tokkey-agent-hero' %}
+    {% comment %} <section class="sec" id="deposit"> {% endcomment %}
+      {% comment %} <picture>
+        <source media="(max-width: 768px)" srcset="{{ 'tk17-m-02.jpg' | file_url }}" width="1080" height="1315">
+        <img src="{{ 'tk17-pc-02.jpg' | file_url }}" width="1920" height="762" alt="Pay $5 Deposit, Lock the VIP Exclusive $129">
+      </picture>
+      <div class="tx tx-pc">
+        <span style="left:17.552%;top:17.060%;width:64.948%;font-size:3.0208cqw;line-height:1.379;text-align:center">Pay $5 Deposit, Lock the VIP Exclusive $129</span>
+        <span style="left:40.573%;top:40.289%;width:22.240%;font-size:1.5625cqw;line-height:1.210;text-align:center">VIP ONLY</span>
+        <span style="left:40.573%;top:46.325%;width:10.312%;font-size:4.1667cqw;line-height:1.210;text-align:center">$129</span>
+        <span style="left:52.760%;top:49.541%;width:9.635%;font-size:2.0833cqw;line-height:1.210;text-align:center">Save $60</span>
+        <span style="left:40.573%;top:60.367%;width:22.240%;font-size:1.5625cqw;line-height:1.210;text-align:center">MSRP $189</span>
+        <span style="left:69.583%;top:41.076%;width:12.188%;font-size:1.5625cqw;line-height:1.210;text-align:center">Super Early Bird</span>
+        <span style="left:69.583%;top:47.113%;width:12.188%;font-size:3.6458cqw;line-height:1.210;text-align:center">$149</span>
+        <span style="left:69.583%;top:59.580%;width:12.188%;font-size:1.5625cqw;line-height:1.210;text-align:center">MSRP $189</span>
+        <span style="left:54.557%;top:75.197%;width:11.406%;font-size:1.5625cqw;line-height:1.210;text-align:left">Pay $5 Deposit</span>
+      </div>
+      <div class="tx tx-m">
+        <span style="left:7.407%;top:9.886%;width:85.185%;font-size:5.3704cqw;line-height:1.379;text-align:center">Pay $5 Deposit,<br>Lock the VIP Exclusive $129</span>
+        <span style="left:10.861%;top:65.331%;width:40.963%;font-size:2.8779cqw;line-height:1.210;text-align:center">VIP ONLY</span>
+        <span style="left:10.861%;top:69.011%;width:18.704%;font-size:7.6743cqw;line-height:1.210;text-align:center">$129</span>
+        <span style="left:33.019%;top:70.913%;width:17.778%;font-size:3.8372cqw;line-height:1.210;text-align:center">Save $60</span>
+        <span style="left:10.861%;top:77.407%;width:40.963%;font-size:2.8779cqw;line-height:1.210;text-align:center">MSRP $189</span>
+        <span style="left:64.296%;top:65.901%;width:22.444%;font-size:2.8779cqw;line-height:1.210;text-align:center">Super Early Bird</span>
+        <span style="left:64.296%;top:69.582%;width:22.444%;font-size:6.4815cqw;line-height:1.210;text-align:center">$149</span>
+        <span style="left:64.296%;top:76.837%;width:22.444%;font-size:2.8779cqw;line-height:1.210;text-align:center">MSRP $189</span>
+        <span style="left:37.083%;top:86.844%;width:20.278%;font-size:2.7778cqw;line-height:1.210;text-align:left">Pay $5 Deposit</span>
+      </div>
+      <a class="hot hot-pay" href="/products/tokkey-deposit-reservation" aria-label="Pay $5 Deposit"></a> {% endcomment %}
+    {% comment %} </section> {% endcomment %}
+    {% render 'tokkey-plug-hero' %}
+    </div>
+    {% render 'tokkey-agent-own' %}
+    {% render 'tokkey-plug-in' %}
+    {% render 'tokkey-everyday-tasks' %}
+    {% render 'tokkey-bigger-models' %}
+    {% render 'tokkey-coordinated-ai' %}
+    {% render 'tokkey-local-build' %}
+    {% render 'tokkey-agent-trust' %}
+    {% render 'tokkey-cost-compare' %}
+    {% render 'tokkey-agent-memory' %}
+    {% render 'tokkey-agent-why-key' %}
+    {% render 'tokkey-film' %}
+    {% render 'tokkey-agent-footage' %}
+    {% comment %} {% render 'tokkey-features' %} {% endcomment %}
+    {% comment %} {% render 'tokkey-router-compare' %} {% endcomment %}
+    {% comment %} {% render 'tokkey-early-access' %} {% endcomment %}
+    {% render 'tokkey-deposit' %}
+    {% render 'tokkey-agent-specs' %}
+  </main>
+  {% render 'tokkey-footer' %}
+  {% render 'tokkey-motion' %}
+  <script src="{{ 'tokkey-agent.js' | asset_url }}" defer></script>
+</div>
+
+{% stylesheet %}
+  /* The homepage spans the full viewport; lift the 1920px cap tokkey.css sets for other pages */
+  .tokkey-landing .lp {
+    max-width: none;
+  }
+
+  /* Curtain: the hero stays pinned while the plug hero scrolls up over it */
+  .tokkey-landing .tk-curtain {
+    position: relative;
+  }
+
+  .tokkey-landing #hero {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.tokkey_landing",
+  "tag": "section",
+  "class": "tokkey-landing-section"
+}
+{% endschema %}

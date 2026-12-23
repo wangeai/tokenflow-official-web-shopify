@@ -1,0 +1,86 @@
+{% doc %}
+  Renders the end-of-page reference: preliminary key specs, what it works with, what's available at
+  launch versus in an update, and a short FAQ for technical buyers. Values follow PRD/Spec v0.9;
+  size, weight, current and temperature are not frozen there, so they are not published here. Confirm
+  box contents and warranty with supply chain before launch. Render it after tokkey-deposit.
+  Styles live in assets/tokkey-agent.css.
+
+  @example
+  {% render 'tokkey-agent-specs' %}
+{% enddoc %}
+
+<section class="ag ag-specs" id="specs" aria-labelledby="ag-specs-title">
+  <div class="ag-c">
+    <h2 class="ag-h" id="ag-specs-title" data-tk-words>
+      <span>Small</span> <span>enough</span> <span>to</span> <span>forget.</span>
+      <b>Specified</b> <b>enough</b> <b>to</b> <b>trust</b><i class="ag-dot">.</i>
+    </h2>
+
+    <div class="ag-specs__grid">
+      <div class="ag-spec ag-card" data-tk-reveal>
+        <h4>The key <span class="ag-badge ag-badge--later">Preliminary</span></h4>
+        <dl>
+          <div><dt>Connector</dt><dd>USB-C, plugs straight in</dd></div>
+          <div><dt>Power</dt><dd>From your Mac's port, no battery</dd></div>
+          <div><dt>Storage</dt><dd>4 GB for the built-in model and your encrypted memory</dd></div>
+          <div><dt>Compute</dt><dd>None on the key; models run on your Mac</dd></div>
+          <div><dt>Status light</dt><dd>Ready, working, needs you, issue, updating</dd></div>
+          <div><dt>Controls</dt><dd>None on the key; everything is in the app</dd></div>
+          <div><dt>Not inside</dt><dd>Microphone, speaker, radio, screen</dd></div>
+          <div><dt>Updates</dt><dd>Signed firmware with a recovery copy</dd></div>
+          <div><dt>Size</dt><dd>Fingertip-sized; final dimensions at production</dd></div>
+          <div><dt>In the box</dt><dd>Tokkey, quick start guide</dd></div>
+          <div><dt>Warranty</dt><dd>One-year limited</dd></div>
+        </dl>
+      </div>
+
+      <div class="ag-spec ag-card" data-tk-reveal>
+        <h4>Works with</h4>
+        <dl>
+          <div><dt>Mac</dt><dd>Apple silicon Mac</dd></div>
+          <div><dt>Memory</dt><dd>16 GB or more; 24 GB recommended</dd></div>
+          <div><dt>macOS</dt><dd>macOS 14 Sonoma or later</dd></div>
+          <div><dt>Space on your Mac</dt><dd>About 1 GB for the app and built-in model; bigger models on demand</dd></div>
+          <div><dt>iPhone</dt><dd>App for remote tasks and approvals</dd></div>
+          <div><dt>Offline</dt><dd>Yes, once set up</dd></div>
+          <div><dt>Account</dt><dd>Not needed for local use</dd></div>
+          <div><dt>Local API</dt><dd>OpenAI-compatible endpoint</dd></div>
+          <div><dt>Cost per token</dt><dd class="ag-green">$0 for local tasks</dd></div>
+          <div><dt>Windows</dt><dd>Planned</dd></div>
+        </dl>
+      </div>
+
+      <div class="ag-spec ag-spec--scope ag-card" data-tk-reveal>
+        <h4>At launch</h4>
+        <ul class="ag-scope">
+          <li>Chat, folder search, summaries with sources<span class="ag-badge ag-badge--built">Built-in model</span></li>
+          <li>Notes from meeting transcripts<span class="ag-badge ag-badge--built">Built-in model</span></li>
+          <li>Reports, file clean-ups, budget checks, email drafts<span class="ag-badge ag-badge--bigger">Bigger local model</span></li>
+          <li>Tasks and approvals from iPhone<span class="ag-mono ag-dim">iPhone app</span></li>
+          <li>Memory, restored on a second Mac<span class="ag-mono ag-dim">On the key</span></li>
+          <li>Local only, Ask first, Cloud allowed<span class="ag-mono ag-dim">Per task</span></li>
+        </ul>
+        <p class="ag-k">Coming in an update</p>
+        <ul class="ag-scope">
+          <li>Live meeting transcription<span class="ag-badge ag-badge--later">Update</span></li>
+          <li>Finding photos by what's in them<span class="ag-badge ag-badge--later">Update</span></li>
+          <li>Reading scanned invoices<span class="ag-badge ag-badge--later">Update</span></li>
+          <li>Operating other apps on screen<span class="ag-badge ag-badge--later">Update</span></li>
+          <li>Windows, and running directly on iPhone<span class="ag-badge ag-badge--later">Later</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ag-faq ag-card" data-tk-reveal>
+      <h4>Straight answers</h4>
+      <details><summary>Does the AI run on the key?</summary><p>No. Your Mac's chip does all the compute. The key carries the built-in model, your encrypted memory and your agent's identity.</p></details>
+      <details><summary>Which model is built in?</summary><p>A compact model for chat, search and summaries. The app lists it by name with its license, and bigger models are an optional download.</p></details>
+      <details><summary>Why not just use a free app?</summary><p>If a free app already does what you need, keep it. Tokkey is for people who want one agent that works across their Macs, keeps its memory with them, and asks before anything leaves.</p></details>
+      <details><summary>Does it work offline?</summary><p>Yes, once it's set up. In Local only mode, web lookups and cloud models are switched off for that task.</p></details>
+      <details><summary>What leaves my Mac?</summary><p>In Local only, nothing from the task. In the other modes, only what you approve, and you see it before it goes. Remote messages from your iPhone pass through our relay encrypted.</p></details>
+      <details><summary>Can it operate any app on my Mac?</summary><p>Not at launch. It works through supported actions: files, reports, calculations and email drafts. More apps come in updates.</p></details>
+      <details><summary>What if I lose the key?</summary><p>Your memory is stored encrypted, so it can't be read straight off the key. Restore it to a new key from your recovery backup. Without a backup, it can't be recovered.</p></details>
+      <details><summary>Does it keep working when my Mac sleeps?</summary><p>No. Tasks run while your Mac is awake. Remote tasks also need it online.</p></details>
+      <a class="ag-faq__more" href="https://tokkey.ai/pages/faq">More questions →</a>
+    </div>
+  </div>
+</section>

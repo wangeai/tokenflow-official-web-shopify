@@ -1,0 +1,31 @@
+{% doc %}
+  Renders one looping product clip for the About page: a muted MP4 from Shopify Admin > Content > Files with a
+  WebP poster from the theme assets. The video only loads when it nears the viewport and only plays while visible
+  (initClips in assets/tokkey-about.js); with reduced motion it shows the poster and native controls.
+
+  @param {string} name - Clip name without extension: tk-ab-*.mp4 in Files, tk-ab-*.webp in assets
+  @param {string} alt - What the clip shows, for screen readers
+  @param {string} [caption] - Short caption under the clip
+  @param {string} [class] - Extra classes on the figure
+
+  @example
+  {% render 'tokkey-about-clip', name: 'tk-ab-key-hand', alt: 'Tokkey held between two fingers', caption: 'Actual size' %}
+{% enddoc %}
+{%- assign clip_mp4 = name | append: '.mp4' -%}
+{%- assign clip_poster = name | append: '.webp' -%}
+<figure class="clip{% if class %} {{ class }}{% endif %}">
+  <div class="clip-frame">
+    <video
+      data-clip
+      data-src="{{ clip_mp4 | file_url }}"
+      poster="{{ clip_poster | asset_url }}"
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-label="{{ alt | escape }}"></video>
+  </div>
+  {%- if caption != blank -%}
+    <figcaption>{{ caption }}</figcaption>
+  {%- endif -%}
+</figure>

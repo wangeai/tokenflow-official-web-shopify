@@ -223,6 +223,7 @@
     "work_quickly_to_ship": "<p>We will work quickly to ship your order as soon as possible. Once your order has shipped, you will receive an email with further information. Delivery times vary depending on your location.</p>"
   },
   "info": {
+    "tokkey_quickstart_url": "Used by the quickstart buttons, the header pill and the Docs links. Leave blank to use the Docs page.",
     "actions_display_style": "Icons are always used on mobile",
     "applies_on_image_only": "Applies to images only",
     "aspect_ratio_adjusted": "Adjusted in some layouts",
@@ -254,6 +255,9 @@
     "show_physical_stores_help": "Also list locations marked as a physical storefront that have the product in stock, even when they don't offer pickup."
   },
   "names": {
+    "tokkey_landing": "Tokkey landing page",
+    "tokkey_about": "Tokkey about page",
+    "tokkey_blog": "Tokkey blog page",
     "column": "Column",
     "product_title": "Product title",
     "custom_liquid": "Custom Liquid",
@@ -748,6 +752,7 @@
     "below_media": "Below media"
   },
   "settings": {
+    "tokkey_quickstart_url": "Quickstart link",
     "accordion": "Accordion",
     "account": "Account",
     "actions_display_style": "Menu style",
@@ -1254,6 +1259,8 @@
       "link_everyday": "Everyday link label",
       "link_products": "Products link label",
       "link_tokkey": "Tokkey link label",
+      "link_about": "About link label",
+      "link_blog": "Blog link label",
       "cta_label": "CTA button label",
       "link_software": "Software drawer link",
       "link_stories": "Use cases drawer link",

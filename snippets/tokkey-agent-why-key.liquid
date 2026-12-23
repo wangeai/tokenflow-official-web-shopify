@@ -1,0 +1,103 @@
+{% doc %}
+  Renders "Why a key, not just an app?" for technical buyers: four reasons that only the physical key
+  provides, what lives on the key versus on the Mac, and a closed fold with runtime benchmarks and their
+  test conditions. Spec v0.9 rules: the key adds no compute and has no proven secure element, and any
+  speed-up is credited to the runtime until the with/without-key comparison (Spec 16.3) says otherwise.
+  Styles live in assets/tokkey-agent.css; benchmark bars in assets/tokkey-agent.js.
+
+  @example
+  {% render 'tokkey-agent-why-key' %}
+{% enddoc %}
+
+<section class="ag ag-why" aria-labelledby="ag-why-title">
+  <div class="ag-c">
+    <h2 class="ag-h" id="ag-why-title" data-tk-words>
+      <span>Why</span> <span>a</span> <span>key,</span>
+      <span class="ag-obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="5" width="13" height="14" rx="3" fill="#d9d9de"/><rect x="2" y="9.5" width="5" height="5" rx="1" fill="#8a8a90"/><circle cx="12.5" cy="12" r="2.4" fill="#4abe18"/></svg>USB-C</span>
+      <b>not</b> <b>just</b> <b>an</b> <b>app?</b>
+    </h2>
+    <p class="ag-lede" data-tk-reveal>The thinking happens on your Mac. The key holds what makes the agent yours, and gives you something you can see and unplug.</p>
+
+    <div class="ag-why__grid">
+      <figure class="ag-shot" data-tk-reveal data-tk-spot>
+        <div class="ag-shot__stage">
+          <img src="{{ 'tk-dp-key.webp' | asset_url }}" width="900" height="795" alt="Tokkey: an aluminum USB-C key with a window over its status light" loading="lazy" decoding="async">
+          <span class="ag-call ag-call--a" aria-hidden="true"><i></i>Status light</span>
+          <span class="ag-call ag-call--b" aria-hidden="true"><i></i>Model + memory</span>
+          <span class="ag-call ag-call--c" aria-hidden="true"><i></i>USB-C · bus power</span>
+        </div>
+        <figcaption><span>Tokkey</span><span class="ag-mono">No battery · no radio · no fan</span></figcaption>
+      </figure>
+
+      <div class="ag-reasons">
+        <div class="ag-reason ag-card" data-tk-reveal><h4>It carries your agent.</h4><p>Your memory and preferences live on the key, encrypted. Plug into another Mac, unlock, and pick up where you left off.</p></div>
+        <div class="ag-reason ag-card" data-tk-reveal><h4>It comes with a model.</h4><p>The built-in model ships on the key, so your first task doesn't wait on a download.</p></div>
+        <div class="ag-reason ag-card" data-tk-reveal>
+          <h4>It shows what it's doing.</h4><p>One light, a few clear patterns. You can tell from across the room whether it's working or waiting for you.</p>
+          <div class="ag-leds" aria-label="Status light patterns"><span><i></i>Ready</span><span><i class="ag-led--work"></i>Working</span><span><i class="ag-led--ask"></i>Needs you</span><span><i class="ag-led--err"></i>Issue</span></div>
+        </div>
+        <div class="ag-reason ag-card" data-tk-reveal><h4>It stops when you pull it.</h4><p>Unplug it and new sends and memory access pause. There's no setting to hunt for.</p></div>
+      </div>
+    </div>
+
+    <div class="ag-split">
+      <div class="ag-card" data-tk-reveal>
+        <h4>On the key</h4>
+        <ul>
+          <li>Built-in model<small>Copied to your Mac and checked before it runs</small></li>
+          <li>Your memory<small>Encrypted: preferences, people you add, task summaries</small></li>
+          <li>Your agent's identity<small>How your Mac and iPhone know it's yours</small></li>
+          <li>Signed firmware<small>Updates keep a recovery copy</small></li>
+        </ul>
+      </div>
+      <div class="ag-card" data-tk-reveal>
+        <h4>On your Mac</h4>
+        <ul>
+          <li>Every model runs here<small>Your Mac's chip does all the compute</small></li>
+          <li>Bigger models<small>Downloaded only when you want them</small></li>
+          <li>Your files and search index<small>Only the folders you choose</small></li>
+          <li>Task history<small>What ran, what it read, what it sent</small></li>
+        </ul>
+      </div>
+      <div class="ag-card ag-split__none" data-tk-reveal>
+        <h4>Not in the key</h4>
+        <ul>
+          <li>A battery, microphone, speaker, radio or screen</li>
+          <li>A GPU or extra memory</li>
+          <li>Your files or big models</li>
+        </ul>
+      </div>
+    </div>
+    <details class="ag-tech ag-card" data-tk-reveal>
+      <summary><span><b>For the technical</b> · runtime benchmarks and test conditions</span><span class="ag-mono">Open</span></summary>
+      <div class="ag-tech__body">
+        <p>These numbers measure <b>Tokkey's runtime on the Mac</b>; in every run the model executes on the Mac's chip. A comparison of the same runtime with and without the key is planned for the hardware validation build, and we'll post it here.</p>
+        <div class="ag-charts">
+          <figure class="ag-chart">
+            <figcaption><span>Prompt processing (prefill)</span><span class="ag-mono ag-good">+26.2% vs Lily</span></figcaption>
+            <div class="ag-bar ag-bar--tk"><span>Tokkey</span><div class="ag-bar__track"><i style="--w:100%"></i></div><b>2,828</b></div>
+            <div class="ag-bar"><span>mlx-vlm</span><div class="ag-bar__track"><i style="--w:90.4%"></i></div><b>2,557</b></div>
+            <div class="ag-bar"><span>Lily</span><div class="ag-bar__track"><i style="--w:79.2%"></i></div><b>2,241</b></div>
+          </figure>
+          <figure class="ag-chart">
+            <figcaption><span>Generation (decode)</span><span class="ag-mono ag-good">+23.9% vs mlx-vlm</span></figcaption>
+            <div class="ag-bar ag-bar--tk"><span>Tokkey</span><div class="ag-bar__track"><i style="--w:100%"></i></div><b>114.0</b></div>
+            <div class="ag-bar"><span>Lily</span><div class="ag-bar__track"><i style="--w:94.7%"></i></div><b>108.0</b></div>
+            <div class="ag-bar"><span>mlx-vlm</span><div class="ag-bar__track"><i style="--w:80.8%"></i></div><b>92.1</b></div>
+          </figure>
+          <figure class="ag-chart ag-chart--gguf">
+            <figcaption><span>Same GGUF file, prefill</span><span class="ag-mono ag-good">2.2×</span></figcaption>
+            <div class="ag-bar ag-bar--tk"><span>Tokkey</span><div class="ag-bar__track"><i style="--w:100%"></i></div><b>2,314</b></div>
+            <div class="ag-bar"><span>Kapitsa</span><div class="ag-bar__track"><i style="--w:44.6%"></i></div><b>1,031</b></div>
+            <p class="ag-chart__note"><b>Where we lose:</b> on this GGUF path Kapitsa decodes faster, 73.8 vs 67.3 tok/s.</p>
+          </figure>
+        </div>
+        <ul class="ag-tech__cond">
+          <li><b>Machine:</b> Apple M5 Pro, 48 GB unified memory. <b>Model:</b> Qwen3.6-35B-A3B, 4-bit, batch 1, one run per runtime, tokens per second.</li>
+          <li><b>Formats:</b> each runtime used its own 4-bit format (MLX affine or GGUF Q4), so these compare whole systems, not identical weights.</li>
+          <li><b>Half the memory budget:</b> prefill 2,828 → 2,717 tok/s (96.1% kept), decode 114.0 → 82.2 tok/s (72.1% kept).</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>

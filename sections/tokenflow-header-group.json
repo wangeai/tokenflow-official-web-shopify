@@ -1,0 +1,13 @@
+{
+  "type": "custom.tokenflow",
+  "name": "TokenFlow header",
+  "sections": {
+    "tokenflow_nav": {
+      "type": "tokenflow-nav",
+      "settings": {}
+    }
+  },
+  "order": [
+    "tokenflow_nav"
+  ]
+}

@@ -1,0 +1,51 @@
+{% doc %}
+  Renders three footage slots under "Meet Tokkey": a teardown, one task run end to end (asked on the
+  phone, done on the Mac, approved and sent) and a power and thermal clip. Render it right after
+  tokkey-film. Each slot is a <figure data-media-slot>. When a clip is ready, replace the poster <img>
+  inside .ag-film__frame with the <video> (or GIF <img>), then remove the ag-film--pending class, the
+  play button and the "In production" pill from that figure. Styles live in assets/tokkey-agent.css.
+
+  @example
+  {% render 'tokkey-agent-footage' %}
+{% enddoc %}
+
+<section class="ag ag-footage" aria-labelledby="ag-footage-title">
+  <div class="ag-c">
+    <h2 class="ag-h" id="ag-footage-title" data-tk-words>
+      <span>Renders</span> <span>are</span> <span>easy.</span>
+      <b>Footage</b> <b>is</b> <b>proof</b><i class="ag-dot">.</i>
+      <span class="ag-obj ag-obj--rec" aria-hidden="true"><i></i>REC</span>
+    </h2>
+    <p class="ag-lede" data-tk-reveal>Three clips are being shot on real Macs, including one task from the first message on a phone to the email landing.</p>
+
+    <div class="ag-film__grid">
+      <figure class="ag-film__slot ag-film--pending" data-tk-reveal data-media-slot="teardown">
+        <div class="ag-film__frame">
+          <img src="{{ 'tk-dp-key.webp' | asset_url }}" width="900" height="795" alt="Poster for the teardown clip: the Tokkey key" loading="lazy">
+          <span class="ag-film__play" aria-hidden="true"><i></i></span>
+          <span class="ag-film__pending ag-mono">In production</span>
+          <span class="ag-film__time ag-mono">0:48</span>
+        </div>
+        <figcaption><span class="ag-mono">Teardown</span><b>What's inside the key, and what isn't.</b></figcaption>
+      </figure>
+      <figure class="ag-film__slot ag-film--pending" data-tk-reveal data-media-slot="task-run">
+        <div class="ag-film__frame">
+          <img src="{{ 'tk-s2-macro.webp' | asset_url }}" width="1680" height="1164" alt="Poster for the task clip: Tokkey plugged into a MacBook" loading="lazy">
+          <span class="ag-film__play" aria-hidden="true"><i></i></span>
+          <span class="ag-film__pending ag-mono">In production</span>
+          <span class="ag-film__time ag-mono">1:12</span>
+        </div>
+        <figcaption><span class="ag-mono">One task, start to finish</span><b>Asked on a phone, done on the Mac, approved, sent.</b></figcaption>
+      </figure>
+      <figure class="ag-film__slot ag-film--pending" data-tk-reveal data-media-slot="power">
+        <div class="ag-film__frame">
+          <img src="{{ 'tk-gl-desk.webp' | asset_url }}" width="1576" height="1051" alt="Poster for the power and thermal clip: a MacBook running Tokkey on a desk" loading="lazy">
+          <span class="ag-film__play" aria-hidden="true"><i></i></span>
+          <span class="ag-film__pending ag-mono">In production</span>
+          <span class="ag-film__time ag-mono">0:30</span>
+        </div>
+        <figcaption><span class="ag-mono">Power &amp; thermal</span><b>Wall meter and temperatures through a long task.</b></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

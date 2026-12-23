@@ -3,22 +3,37 @@
   Renders the top floating capsule navigation bar, mobile drawer menu, and
   Organization/WebPage JSON-LD structured data.
   @example
-  Included as the first section in templates/index.json using layout/tokenflow.liquid.
+  Rendered on every page through sections/tokenflow-header-group.json.
 {% endcomment %}
+
+{%- comment -%} The Tokkey link opens the Tokkey home page (templates/page.tokkey.json) {%- endcomment -%}
+{%- assign tokkey_page_url = '/pages/tokkey' -%}
+{%- comment -%} Anchors point at home page sections, so other pages need the home URL in front {%- endcomment -%}
+{%- liquid
+  assign home_url = ''
+  unless request.page_type == 'index'
+    assign home_url = routes.root_url
+  endunless
+-%}
+
+{{ 'tokenflow-nav.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'tokenflow-nav.js' | asset_url }}" defer></script>
 
 <nav id="siteNav" class="nav" aria-label="{{ 'tokenflow.nav.aria_primary' | t }}">
   <div class="nav-inner">
-    <a href="#hero" class="brand">
+    <a href="{{ home_url }}#hero" class="brand">
       <svg viewBox="0 0 111 111" width="20" height="20" aria-hidden="true"><use href="#tf-mark"></use></svg>
       <span>{{ section.settings.brand_name | escape }}</span>
     </a>
 
     <div class="nav-right">
-      <a href="#craft">{{ section.settings.link_hardware | escape }}</a>
-      <a href="#mobile" class="try">{{ section.settings.link_everyday | escape }}</a>
-      <a href="#family">{{ section.settings.link_products | escape }}</a>
-      <a href="#tokkey" data-open="tokkey">{{ section.settings.link_tokkey | escape }}</a>
-      <a href="#waitlist" class="nav-cta">{{ section.settings.cta_label | escape }}</a>
+      <a href="{{ home_url }}#craft">{{ section.settings.link_hardware | escape }}</a>
+      <a href="{{ home_url }}#mobile" class="try">{{ section.settings.link_everyday | escape }}</a>
+      <a href="{{ home_url }}#family">{{ section.settings.link_products | escape }}</a>
+      <a href="{{ tokkey_page_url }}">{{ section.settings.link_tokkey | escape }}</a>
+      <a href="/pages/about">{{ section.settings.link_about | escape }}</a>
+      <a href="/pages/blog">{{ section.settings.link_blog | escape }}</a>
+      <a href="{{ home_url }}#waitlist" class="nav-cta">{{ section.settings.cta_label | escape }}</a>
       <button
         type="button"
         class="hamb"
@@ -33,14 +48,16 @@
 </nav>
 
 <div id="links" hidden>
-  <a href="#craft">{{ section.settings.link_hardware | escape }}</a>
-  <a href="#mobile" class="try">{{ section.settings.link_everyday | escape }}</a>
-  <a href="#family">{{ section.settings.link_products | escape }}</a>
-  <a href="#tokkey" data-open="tokkey">{{ section.settings.link_tokkey | escape }}</a>
-  <a href="#waitlist" class="nav-cta">{{ section.settings.cta_label | escape }}</a>
-  <a href="#software">{{ section.settings.link_software | escape }}</a>
-  <a href="#stories">{{ section.settings.link_stories | escape }}</a>
-  <a href="#faq">{{ section.settings.link_faq | escape }}</a>
+  <a href="{{ home_url }}#craft">{{ section.settings.link_hardware | escape }}</a>
+  <a href="{{ home_url }}#mobile" class="try">{{ section.settings.link_everyday | escape }}</a>
+  <a href="{{ home_url }}#family">{{ section.settings.link_products | escape }}</a>
+  <a href="{{ tokkey_page_url }}">{{ section.settings.link_tokkey | escape }}</a>
+  <a href="/pages/about">{{ section.settings.link_about | escape }}</a>
+  <a href="/pages/blog">{{ section.settings.link_blog | escape }}</a>
+  <a href="{{ home_url }}#waitlist" class="nav-cta">{{ section.settings.cta_label | escape }}</a>
+  <a href="{{ home_url }}#software">{{ section.settings.link_software | escape }}</a>
+  <a href="{{ home_url }}#stories">{{ section.settings.link_stories | escape }}</a>
+  <a href="{{ home_url }}#faq">{{ section.settings.link_faq | escape }}</a>
 </div>
 
 <script type="application/ld+json">
@@ -99,7 +116,19 @@
       "type": "text",
       "id": "link_tokkey",
       "label": "t:tokenflow.nav.link_tokkey",
-      "default": "Tokkey ↗"
+      "default": "Tokkey"
+    },
+    {
+      "type": "text",
+      "id": "link_about",
+      "label": "t:tokenflow.nav.link_about",
+      "default": "About"
+    },
+    {
+      "type": "text",
+      "id": "link_blog",
+      "label": "t:tokenflow.nav.link_blog",
+      "default": "Blog"
     },
     {
       "type": "text",

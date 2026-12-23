@@ -8,6 +8,14 @@
  * ------------------------------------------------------------
  */
 {
+  "tokkey_desk": {
+    "choose": "Choose a task preview",
+    "notes": "Meeting notes",
+    "contract": "Contracts",
+    "email": "Email",
+    "sensitive": "Sensitive tasks",
+    "calendar": "Calendar"
+  },
   "accessibility": {
     "account": "Account",
     "active_filters": "Active filters:",
