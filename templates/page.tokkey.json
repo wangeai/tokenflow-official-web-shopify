@@ -10,12 +10,12 @@
 {
   "layout": "tokkey",
   "sections": {
-    "tokkey_landing": {
-      "type": "tokkey-landing",
+    "tokkey_about": {
+      "type": "tokkey-about",
       "settings": {}
     }
   },
   "order": [
-    "tokkey_landing"
+    "tokkey_about"
   ]
 }
