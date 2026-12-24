@@ -6,6 +6,7 @@
   @param {string} label - Label under "Tokkey"
   @param {boolean} [up] - Place the label above the device instead of below
   @param {boolean} [first] - Chapter 1 marker: hidden until the intro lights the scene
+  @param {boolean} [cta] - Show a "Reserve for $5" link under the label (opens the reserve drawer)
   @param {number} [px] - Device centre x as a fraction of the source painting
   @param {number} [py] - Device centre y as a fraction of the source painting
   @param {number} [pw] - Device width as a fraction of the source painting
@@ -25,5 +26,11 @@
 >
   <div class="box"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
   <span class="lead"></span>
-  <div class="lbl"><b>Tokkey</b>{{ label }}</div>
+  <div class="lbl">
+    <b>Tokkey</b>{{ label }}
+    {%- if cta -%}
+      {% # Deposit product link; assets/tokkey-reserve-drawer.js intercepts it and opens the drawer %}
+      <a class="cta" href="/products/tokkey-deposit-reservation">Reserve for $5</a>
+    {%- endif -%}
+  </div>
 </div>

@@ -373,6 +373,29 @@ html.about-intro {
     background: var(--green);
     margin: 0 7px 1px 0;
   }
+  /* Reserve link under the label: .hot ignores the pointer, so re-enable it here; hover scales it up */
+  .hot .lbl .cta {
+    display: block;
+    margin-top: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #fff;
+    color: #000;
+    font: 600 12px var(--sans);
+    text-align: center;
+    text-decoration: none;
+    pointer-events: auto;
+    transform-origin: center;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .hot .lbl .cta:hover,
+  .hot .lbl .cta:focus-visible {
+    transform: scale(1.12);
+  }
+  .hot .lbl .cta:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+  }
   .hot.up .lead {
     top: auto;
     bottom: var(--gap, 24px);
@@ -514,6 +537,14 @@ html.about-intro {
       rgba(227, 223, 211, 0.35) calc(100% - 12vh),
       rgba(227, 223, 211, 0) 100%
     );
+  }
+  /* The sheet's faded bottom padding shows the hero focus marker through it: let the pointer pass there so the
+     marker's reserve link stays hoverable, and keep the sheet's content interactive (.tear keeps its own none) */
+  .mask {
+    pointer-events: none;
+  }
+  .mask > * {
+    pointer-events: auto;
   }
   .mask .inner {
     max-width: 1180px;
@@ -2834,6 +2865,7 @@ html.about-intro {
     .marquee div,
     .grain,
     .hot .box,
+    .hot .lbl .cta,
     .viz *,
     .mac-screen {
       animation: none !important;
