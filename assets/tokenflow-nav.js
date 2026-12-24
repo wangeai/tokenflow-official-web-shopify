@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  /** Behaviour of the shared TokenFlow nav: the mobile drawer and the scrolled state of the bar. */
+  /** Behaviour of the shared TokenFlow nav: the mobile drawer, the Products dropdown and the scrolled state of the bar. */
   class TokenflowNav {
     /** @type {AbortController | null} */
     #controller = null;
@@ -27,15 +27,30 @@
       button.setAttribute('aria-expanded', String(open));
     }
 
-    /** The menu button toggles the drawer; a click anywhere else closes it. */
+    /** Closes the Products dropdown; returns whether it was open. */
+    #closeDropdown() {
+      const menu = document.querySelector('.nav-menu[open]');
+      if (!menu) return false;
+      menu.open = false;
+      return true;
+    }
+
+    /** The menu button toggles the drawer; a click anywhere else closes it. A click outside the dropdown closes it. */
     #onClick(event) {
       const links = document.getElementById('links');
       this.#setMenu(Boolean(event.target.closest('.hamb')) && Boolean(links?.hidden));
+      if (!event.target.closest('.nav-menu')) this.#closeDropdown();
     }
 
+    /** Escape closes the open dropdown or drawer and returns focus to its toggle. */
     #onKeydown(event) {
+      if (event.key !== 'Escape') return;
+      if (this.#closeDropdown()) {
+        document.querySelector('.nav-menu summary')?.focus();
+        return;
+      }
       const links = document.getElementById('links');
-      if (event.key !== 'Escape' || !links || links.hidden) return;
+      if (!links || links.hidden) return;
       this.#setMenu(false);
       document.querySelector('.hamb')?.focus();
     }

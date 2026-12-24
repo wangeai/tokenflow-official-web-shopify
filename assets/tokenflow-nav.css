@@ -73,7 +73,7 @@
     inset 0 -5px 12px rgba(255, 255, 255, 0.52),
     inset 2px 0 3px rgba(255, 255, 255, 0.78),
     inset -2px 0 3px rgba(255, 255, 255, 0.62);
-  overflow: hidden;
+  /* No overflow clipping: the Products dropdown hangs below the capsule; the ::before/::after layers stay inside it */
   transition: box-shadow 0.35s ease, background 0.35s ease, background-color 0.35s ease;
 }
 
@@ -176,6 +176,84 @@
   opacity: 0.72;
 }
 
+/* ---------- Products dropdown (details/summary) ---------- */
+.nav-menu {
+  position: relative;
+}
+
+.nav-menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Chevron that flips when the menu is open */
+.nav-menu summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.22s var(--ease);
+}
+
+.nav-menu[open] summary::after {
+  transform: translateY(1px) rotate(-135deg);
+}
+
+.tf-section-nav .nav-menu summary:hover {
+  color: var(--ink);
+  opacity: 0.72;
+}
+
+.nav-menu summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.nav-sub {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 190px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(17, 17, 16, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 18px 44px rgba(17, 17, 16, 0.14);
+}
+
+.tf-section-nav .nav-sub a {
+  padding: 10px 14px;
+  border-radius: 10px;
+  line-height: 24px;
+}
+
+.tf-section-nav .nav-sub a:hover,
+.tf-section-nav .nav-sub a:focus-visible {
+  background: rgba(17, 17, 16, 0.06);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-menu summary::after {
+    transition: none;
+  }
+}
+
 .tf-section-nav .nav-right .nav-cta {
   height: 36px;
   padding: 0 clamp(12px, 1.2vw, 18px);
@@ -237,6 +315,20 @@
   line-height: 24px;
 }
 
+/* Products group in the mobile drawer: a heading with its links indented under it */
+#links .links-heading {
+  display: block;
+  padding: 10px 0 2px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 24px;
+  color: rgba(17, 17, 16, 0.55);
+}
+
+#links .links-group a {
+  padding-inline-start: 12px;
+}
+
 /* Tokkey pages are mostly dark, so the glass needs a solid enough base for the ink labels */
 .tokkey-body #siteNav {
   background-color: rgba(255, 255, 255, 0.82);
@@ -252,7 +344,8 @@
   .nav-right {
     gap: 4px;
   }
-  .nav-right a:not(.nav-cta) {
+  .nav-right a:not(.nav-cta),
+  .nav-right .nav-menu {
     display: none;
   }
   .nav-inner {

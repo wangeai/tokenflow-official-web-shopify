@@ -6,7 +6,7 @@
   Rendered on every page through sections/tokenflow-header-group.json.
 {% endcomment %}
 
-{%- comment -%} The Tokkey link opens the Tokkey home page (templates/page.tokkey.json) {%- endcomment -%}
+{%- comment -%} The Explore Tokkey link opens the Tokkey home page (templates/page.tokkey.json) {%- endcomment -%}
 {%- assign tokkey_page_url = '/pages/tokkey' -%}
 {%- comment -%} Anchors point at home page sections, so other pages need the home URL in front {%- endcomment -%}
 {%- liquid
@@ -29,8 +29,14 @@
     <div class="nav-right">
       <a href="{{ home_url }}#craft">{{ section.settings.link_hardware | escape }}</a>
       <a href="{{ home_url }}#mobile" class="try">{{ section.settings.link_everyday | escape }}</a>
-      <a href="{{ home_url }}#family">{{ section.settings.link_products | escape }}</a>
-      <a href="{{ tokkey_page_url }}">{{ section.settings.link_tokkey | escape }}</a>
+      {%- comment -%} Products opens a dropdown (native details/summary) with the two product pages {%- endcomment -%}
+      <details class="nav-menu">
+        <summary>{{ section.settings.link_products | escape }}</summary>
+        <div class="nav-sub">
+          <a href="{{ tokkey_page_url }}">{{ section.settings.link_tokkey | escape }}</a>
+          <a href="{{ routes.root_url }}">{{ section.settings.link_tokenflow | escape }}</a>
+        </div>
+      </details>
       <a href="/pages/blog">{{ section.settings.link_blog | escape }}</a>
       <a href="{{ home_url }}#waitlist" class="nav-cta">{{ section.settings.cta_label | escape }}</a>
       <button
@@ -49,8 +55,12 @@
 <div id="links" hidden>
   <a href="{{ home_url }}#craft">{{ section.settings.link_hardware | escape }}</a>
   <a href="{{ home_url }}#mobile" class="try">{{ section.settings.link_everyday | escape }}</a>
-  <a href="{{ home_url }}#family">{{ section.settings.link_products | escape }}</a>
-  <a href="{{ tokkey_page_url }}">{{ section.settings.link_tokkey | escape }}</a>
+  {%- comment -%} Any click closes the drawer, so Products is a plain group heading here rather than a toggle {%- endcomment -%}
+  <div class="links-group" role="group" aria-labelledby="links-products">
+    <span id="links-products" class="links-heading">{{ section.settings.link_products | escape }}</span>
+    <a href="{{ tokkey_page_url }}">{{ section.settings.link_tokkey | escape }}</a>
+    <a href="{{ routes.root_url }}">{{ section.settings.link_tokenflow | escape }}</a>
+  </div>
   <a href="/pages/blog">{{ section.settings.link_blog | escape }}</a>
   <a href="{{ home_url }}#waitlist" class="nav-cta">{{ section.settings.cta_label | escape }}</a>
   <a href="{{ home_url }}#software">{{ section.settings.link_software | escape }}</a>
@@ -114,7 +124,13 @@
       "type": "text",
       "id": "link_tokkey",
       "label": "t:tokenflow.nav.link_tokkey",
-      "default": "Tokkey"
+      "default": "Explore Tokkey"
+    },
+    {
+      "type": "text",
+      "id": "link_tokenflow",
+      "label": "t:tokenflow.nav.link_tokenflow",
+      "default": "Explore TokenFlow"
     },
     {
       "type": "text",
