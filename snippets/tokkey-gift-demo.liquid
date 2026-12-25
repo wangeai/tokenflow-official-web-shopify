@@ -1,13 +1,14 @@
+{%- comment -%} Phones (≤768px) load 540px -m copies of the photos; each column is under 200 CSS px there {%- endcomment -%}
 <tokkey-gift-demo id="pick-up-tokkey">
   <div class="gift-pair">
     <div class="gift-photo">
-      <img src="{{ 'tk-gift-desk.webp' | asset_url }}" width="1254" height="1254" alt="Tokkey on a desk between three Apple devices">
+      <picture><source media="(max-width: 768px)" srcset="{{ 'tk-gift-desk-m.webp' | asset_url }}"><img src="{{ 'tk-gift-desk.webp' | asset_url }}" width="1254" height="1254" alt="Tokkey on a desk between three Apple devices"></picture>
       <button type="button" class="gift-pick" aria-label="Connect Tokkey to the Mac mini" aria-pressed="false"></button>
     </div>
     <div class="gift-machine">
     <div class="gift-photo">
-      <img src="{{ 'tk-gift-mini.webp' | asset_url }}" width="1254" height="1254" alt="Mac mini with two open ports">
-      <img class="gift-on" src="{{ 'tk-gift-connected.webp' | asset_url }}" width="1254" height="1254" alt="Tokkey connected to the Mac mini" hidden>
+      <picture><source media="(max-width: 768px)" srcset="{{ 'tk-gift-mini-m.webp' | asset_url }}"><img src="{{ 'tk-gift-mini.webp' | asset_url }}" width="1254" height="1254" alt="Mac mini with two open ports"></picture>
+      <picture><source media="(max-width: 768px)" srcset="{{ 'tk-gift-connected-m.webp' | asset_url }}"><img class="gift-on" src="{{ 'tk-gift-connected.webp' | asset_url }}" width="1254" height="1254" alt="Tokkey connected to the Mac mini" hidden></picture>
       <button type="button" class="gift-unplug" aria-label="Disconnect Tokkey" hidden></button>
     </div>
     <div class="gift-report" hidden>

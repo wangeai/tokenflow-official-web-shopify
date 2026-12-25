@@ -1,7 +1,8 @@
 {% doc %}
   Renders one looping product clip for the About page: an animated GIF from Shopify Admin > Content > Files with a
   WebP poster from the theme assets. The GIF lazy-loads near the viewport and the poster shows behind it until it
-  arrives; with reduced motion the browser picks the still poster instead of the GIF.
+  arrives. With reduced motion, and on phones (≤768px), the browser picks the still poster instead: the GIFs
+  decode to ~1.4 GB together, which crashes iOS Safari.
 
   @param {string} name - Clip name without extension: tk-ab-*.gif in Files, tk-ab-*.webp in assets
   @param {string} alt - What the clip shows, for screen readers
@@ -16,7 +17,7 @@
 <figure class="clip{% if class %} {{ class }}{% endif %}">
   <div class="clip-frame">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="{{ clip_poster }}">
+      <source media="(prefers-reduced-motion: reduce), (max-width: 768px)" srcset="{{ clip_poster }}">
       <img
         src="{{ clip_gif | file_url }}"
         alt="{{ alt | escape }}"

@@ -64,11 +64,12 @@
     <div class="lab-price-panel">
       <div class="lab-price-hero"><div><span>Mac mini price difference</span><b aria-label="1,700 US dollars">$<span data-price-roll aria-hidden="true">1,700</span></b></div><p>Between the 16 GB and 48 GB configurations.</p></div>
       <div class="lab-price-row">
-        <img src="{{ 'tk-gift-mini.webp' | asset_url }}" width="100" height="80" loading="lazy" alt="">
+        {%- comment -%} Thumbnails are at most 120 CSS px wide: the 540px -m copies are enough on every screen {%- endcomment -%}
+        <img src="{{ 'tk-gift-mini-m.webp' | asset_url }}" width="100" height="80" loading="lazy" alt="">
         <div><div class="lab-price-line"><b>48 GB Mac mini</b><strong>$2,599</strong></div><div class="lab-price-track"><i></i></div></div>
       </div>
       <div class="lab-price-row">
-        <img src="{{ 'tk-gift-connected.webp' | asset_url }}" width="100" height="80" loading="lazy" alt="">
+        <img src="{{ 'tk-gift-connected-m.webp' | asset_url }}" width="100" height="80" loading="lazy" alt="">
         <div><div class="lab-price-line"><b>16 GB Mac mini + Tokkey</b><strong>$899 <em>+ ?</em></strong></div><div class="lab-price-track base-mac"><i></i><span>Tokkey&nbsp; ?</span></div></div>
       </div>
       <details class="lab-details"><summary>Price comparison details</summary><p>Illustrative US prices from the design comparison. The 48 GB configuration includes 1 TB of storage and the 16 GB configuration includes 256 GB. The $1,700 difference compares the two computers before adding Tokkey. Its price is still under wraps.</p></details>

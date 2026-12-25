@@ -52,7 +52,8 @@
       <div class="tiles">
         <article class="tile wide journal-chart-tile">
           <a class="journal-chart" href="{{ 'tk-laptop-capability.webp' | asset_url }}" target="_blank" rel="noopener" aria-label="Open the full-size laptop capability chart">
-            <img src="{{ 'tk-laptop-capability.webp' | asset_url }}" width="2100" height="1180" loading="lazy" decoding="async" alt="Timeline comparing cloud model releases with broadly comparable laptop models. Dashed lines indicate projections.">
+            {%- comment -%} Phones show the chart 720px wide: a 1440px copy keeps the text sharp; the link still opens the full-size file {%- endcomment -%}
+            <picture><source media="(max-width: 768px)" srcset="{{ 'tk-laptop-capability-m.webp' | asset_url }}"><img src="{{ 'tk-laptop-capability.webp' | asset_url }}" width="2100" height="1180" loading="lazy" decoding="async" alt="Timeline comparing cloud model releases with broadly comparable laptop models. Dashed lines indicate projections."></picture>
           </a>
           <div>
             <span class="meta-line">Where this is heading</span>

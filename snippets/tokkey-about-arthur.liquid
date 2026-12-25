@@ -39,6 +39,9 @@
       <div class="xv-sheet">
         <section class="xv" data-xv aria-label="Inside Tokkey">
           <div class="xv-stage">
+            {%- comment -%} Phones load a 1080px copy with the same aspect ratio, so the hotspot percentages still line up {%- endcomment -%}
+            <picture>
+            <source media="(max-width: 768px)" srcset="{{ 'tk-arthur-exploded-m.webp' | asset_url }}">
             <img
               class="xv-img"
               src="{{ 'tk-arthur-exploded.webp' | asset_url }}"
@@ -47,6 +50,7 @@
               loading="lazy"
               decoding="async"
               alt="Exploded view of Tokkey: USB-C connector and shell, controller board with the scheduling chip, memory storage module, frame, and front cap with the status light">
+            </picture>
             <button type="button" class="xv-hot is-main" data-xv-part="scheduler" style="--x:50%;--y:41%" aria-pressed="true">
               <i aria-hidden="true">01</i><span>Scheduling chip</span>
             </button>
