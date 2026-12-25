@@ -1,9 +1,9 @@
 {% doc %}
-  Renders one looping product clip for the About page: a muted MP4 from Shopify Admin > Content > Files with a
-  WebP poster from the theme assets. The video only loads when it nears the viewport and only plays while visible
-  (initClips in assets/tokkey-about.js); with reduced motion it shows the poster and native controls.
+  Renders one looping product clip for the About page: an animated GIF from Shopify Admin > Content > Files with a
+  WebP poster from the theme assets. The GIF lazy-loads near the viewport and the poster shows behind it until it
+  arrives; with reduced motion the browser picks the still poster instead of the GIF.
 
-  @param {string} name - Clip name without extension: tk-ab-*.mp4 in Files, tk-ab-*.webp in assets
+  @param {string} name - Clip name without extension: tk-ab-*.gif in Files, tk-ab-*.webp in assets
   @param {string} alt - What the clip shows, for screen readers
   @param {string} [caption] - Short caption under the clip
   @param {string} [class] - Extra classes on the figure
@@ -11,19 +11,22 @@
   @example
   {% render 'tokkey-about-clip', name: 'tk-ab-key-hand', alt: 'Tokkey held between two fingers', caption: 'Actual size' %}
 {% enddoc %}
-{%- assign clip_mp4 = name | append: '.mp4' -%}
-{%- assign clip_poster = name | append: '.webp' -%}
+{%- assign clip_gif = name | append: '.gif' -%}
+{%- assign clip_poster = name | append: '.webp' | asset_url -%}
 <figure class="clip{% if class %} {{ class }}{% endif %}">
   <div class="clip-frame">
-    <video
-      data-clip
-      data-src="{{ clip_mp4 | file_url }}"
-      poster="{{ clip_poster | asset_url }}"
-      muted
-      loop
-      playsinline
-      preload="none"
-      aria-label="{{ alt | escape }}"></video>
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="{{ clip_poster }}">
+      <img
+        src="{{ clip_gif | file_url }}"
+        alt="{{ alt | escape }}"
+        width="1280"
+        height="720"
+        loading="lazy"
+        decoding="async"
+        style="--clip-poster: url({{ clip_poster }})"
+        draggable="false">
+    </picture>
   </div>
   {%- if caption != blank -%}
     <figcaption>{{ caption }}</figcaption>

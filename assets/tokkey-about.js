@@ -1465,7 +1465,6 @@ class TokkeyAbout extends HTMLElement {
     new TokkeyBoardMocks(this, signal);
     this.lazyChapters(signal);
     this.initHardware(signal);
-    this.initClips(signal);
 
     const mobile = matchMedia(`(max-width: ${TokkeyAbout.MOBILE_MAX_WIDTH}px)`);
     const setMobile = () => {
@@ -1510,51 +1509,6 @@ class TokkeyAbout extends HTMLElement {
     );
     chapters.forEach((c) => io.observe(c));
     signal.addEventListener('abort', () => io.disconnect());
-  }
-
-  /** Product clips: fetch each MP4 when it nears the viewport, play only while it is on screen */
-  initClips(signal) {
-    const videos = [...this.querySelectorAll('video[data-clip]')];
-    if (!videos.length) return;
-    const load = (video) => {
-      if (!video.dataset.src) return;
-      video.src = video.dataset.src;
-      delete video.dataset.src;
-    };
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-      return videos.forEach((video) => {
-        video.controls = true;
-        video.preload = 'metadata';
-        load(video);
-      });
-    }
-    const near = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          near.unobserve(entry.target);
-          load(entry.target);
-        }),
-      { rootMargin: '80% 0px' }
-    );
-    const seen = new IntersectionObserver(
-      (entries) =>
-        entries.forEach(({ target, isIntersecting }) => {
-          if (isIntersecting) {
-            load(target);
-            target.play().catch(() => {});
-          } else target.pause();
-        }),
-      { threshold: 0.25 }
-    );
-    videos.forEach((video) => {
-      near.observe(video);
-      seen.observe(video);
-    });
-    signal.addEventListener('abort', () => {
-      near.disconnect();
-      seen.disconnect();
-    });
   }
 
   /** Exploded view: each hotspot selects its part and shows the matching detail panel */
